@@ -133,5 +133,62 @@ await t('a non-png is rejected', new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9]), SP
   }
 }
 
+// A strip drawn one frame at a time: split into frames, stacked back, and the last save wins.
+{
+  const fs = await import('node:fs');
+  const { join } = await import('node:path');
+  const { tmpdir } = await import('node:os');
+  const { parsePNG, loadPalette } = await import('../lib/validate.mjs');
+  const F = await import('../lib/frames.mjs');
+  const dir = fs.mkdtempSync(join(tmpdir(), 'frames-'));
+  fs.mkdirSync(join(dir, 'palette'));
+  fs.mkdirSync(join(dir, 'art'));
+  fs.copyFileSync('palette/resurrect-64.hex', join(dir, 'palette', 'resurrect-64.hex'));
+  const pal = [...loadPalette(fs.readFileSync('palette/resurrect-64.hex', 'utf8'))];
+  const rgb = (c) => [c >> 16 & 255, c >> 8 & 255, c & 255, 255];
+  const cls = { w: 8, h: 8, frames: 2, strip: true, colors: 16 };
+  const id = 'test.anim';
+  const strip = join(dir, 'art', `${id}@1x.png`);
+  // Frame 1 a dot at (2,2), frame 2 a dot at (5,5); the rest transparent.
+  const paint = (dots) => { const px = new Uint8Array(8 * 16 * 4); for (const [x, y, c] of dots) px.set(rgb(c), (y * 8 + x) * 4); return px; };
+  const read = async (f) => (await parsePNG(new Uint8Array(fs.readFileSync(f)))).px;
+  const at = (f, ms) => fs.utimesSync(f, new Date(ms), new Date(ms));
+  const ok = [];
+  const check = (name, cond) => { ok.push([name, cond]); };
+  const t0 = Date.now() - 60_000;
+
+  fs.writeFileSync(strip, await F.encodePixels(8, 16, paint([[2, 2, pal[0]], [5, 13, pal[1]]]), pal));
+  at(strip, t0);
+  check('frames are made from the strip', await F.syncFrames(id, cls, { dir }) === 'made');
+  const f1 = await read(F.frameFile(id, 0, dir)), f2 = await read(F.frameFile(id, 1, dir));
+  check('each frame is its slice of the strip', f1[(2 * 8 + 2) * 4 + 3] === 255 && f2[(5 * 8 + 5) * 4 + 3] === 255 && f1.length === 8 * 8 * 4);
+  check('frames made, nothing to do again', await F.syncFrames(id, cls, { dir }) === 'same');
+
+  // A save of frame 2 is stacked into the strip; frame 1's half is unchanged.
+  fs.writeFileSync(F.frameFile(id, 1, dir), await F.encodePixels(8, 8, paint([[1, 6, pal[2]]]).subarray(0, 8 * 8 * 4), pal));
+  check('a saved frame is stacked into the strip', await F.joinFrames(id, cls, dir) === true);
+  const s1 = await read(strip);
+  check('the strip has the new frame 2 and the old frame 1', s1[((8 + 6) * 8 + 1) * 4 + 3] === 255 && s1[((8 + 5) * 8 + 5) * 4 + 3] === 0 && s1[(2 * 8 + 2) * 4 + 3] === 255);
+  check('stacking the same frames again writes nothing', await F.joinFrames(id, cls, dir) === false);
+
+  // The strip saved after the frames wins: split again, the old frames kept.
+  fs.writeFileSync(strip, await F.encodePixels(8, 16, paint([[0, 0, pal[3]], [7, 15, pal[3]]]), pal));
+  at(F.frameFile(id, 0, dir), t0); at(F.frameFile(id, 1, dir), t0); at(strip, t0 + 10_000);
+  check('a desk starting up never splits', await F.syncFrames(id, cls, { dir, split: false }) === 'same' && (await read(F.frameFile(id, 0, dir)))[0 + 3] === 0);
+  check('a newer strip is split into the frames', await F.syncFrames(id, cls, { dir }) === 'split' && (await read(F.frameFile(id, 0, dir)))[3] === 255);
+  check('the frames it replaced are kept', fs.readdirSync(F.framesDir(id, dir)).some((n) => n.startsWith('replaced-')));
+
+  // Frames saved after the strip win: stacked into it.
+  fs.writeFileSync(F.frameFile(id, 0, dir), await F.encodePixels(8, 8, paint([[4, 4, pal[4]]]).subarray(0, 8 * 8 * 4), pal));
+  at(strip, t0); at(F.frameFile(id, 0, dir), t0 + 20_000);
+  check('newer frames are stacked into the strip', await F.syncFrames(id, cls, { dir }) === 'joined' && (await read(strip))[(4 * 8 + 4) * 4 + 3] === 255);
+
+  fs.writeFileSync(join(F.framesDir(id, dir), 'frame-3.png'), fs.readFileSync(F.frameFile(id, 0, dir)));
+  check('a frame beyond the class is named, never stacked', F.extraFrames(id, cls, dir).join() === 'frame-3.png');
+  check('only strips of frames are drawn frame by frame', F.isFramed(cls) && !F.isFramed({ ...cls, frames: 1 }) && !F.isFramed({ w: 8, h: 8, frames: 1 }));
+  fs.rmSync(dir, { recursive: true, force: true });
+  for (const [name, good] of ok) { console.log(`${good ? 'ok   ' : 'FAIL '} ${name}`); good ? pass++ : fail++; }
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -72,6 +72,7 @@
       "h": 24,
       "frames": 2,
       "strip": true,
+      "fps": 2,
       "colors": 16,
       "anchor": "centre: the 16x16 tomato sits at (4,4) in each frame",
       "use": "a looping state of the pet, two frames stacked top to bottom"
@@ -81,6 +82,7 @@
       "h": 16,
       "frames": 4,
       "strip": true,
+      "fps": 10,
       "colors": 12,
       "anchor": "centre (8,8)",
       "use": "an icon in motion, four frames stacked top to bottom"

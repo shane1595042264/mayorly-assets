@@ -107,11 +107,16 @@ Every slot the app shows falls back to what it showed before (the plain tomato, 
 
 ```bash
 npm run desk       # or tf desk: http://127.0.0.1:4780, opened in your browser
+npm run shortcut   # once, on Windows: an Art desk shortcut on the desktop and in Start
 ```
+
+With the shortcut, the desk opens with a click (or the Windows key and "Art desk"): no folder, no terminal. Started that way it runs hidden, writes to `.desk/desk.log`, and stops by itself ten minutes after its last page closes once nothing is being saved; clicking it while one runs just opens the page.
 
 Every slot on one page, live: what you are drawing now, what is up next in the order to draw it, what can wait, what is done. Pick one and you see your drawing beside its sketch at a whole scale, the brief, where it shows in the app, and every check the validator makes, red for what blocks and amber for advice. Each save in Aseprite lands on the page within a moment, re-checked.
 
-**Start working** makes the canvas (the right size, indexed, the palette built in; a pet state's already has your tomato on it, where it sits, in every frame) and opens it in Aseprite with the sketch as a second tab, ready to draw. **Open in Aseprite** does the same for one you have started. **Mark done** appears once it passes. Keys: j and k (or the arrows) to move, Enter to open, d to mark done.
+**Start working** makes the canvas (the right size, indexed, the palette built in; a pet state's already has your tomato on it, where it sits, in every frame) and opens it in Aseprite with the sketch as a second tab, ready to draw. **Open in Aseprite** does the same for one you have started.
+
+A strip of frames (a pet state that moves, the coin turning) is drawn one frame at a time, the way animators draw: Start working opens `work/<id>/frame-1.png`, a canvas the size of one frame with its middle at the middle, and Aseprite asks to load the numbered frames as one animation (Agree: every frame on one timeline, F3 for onion skin, Enter to play). Save, Agree to write each frame's file, and the desk stacks them into `art/<id>@1x.png` at once, top to bottom, which is what is checked, committed and copied into the app. The page plays the strip at the speed the app plays it (`fps` in `classes.json`) and shows each frame. `work/` is ignored by git; whichever side was saved last wins when they differ (frames saved with no desk running are stacked when it starts; a strip changed since, by a pull, is split again on Open, the old frames kept in `work/<id>/replaced-*`). `tf watch` stacks frames too, and `npm run frames -- <id>` does it for one slot with no desk. **Mark done** appears once it passes. Keys: j and k (or the arrows) to move, Enter to open, d to mark done.
 
 With the app checked out beside this repo, the desk also runs the app's `npm run art -- --watch`, so every passing save is in the app straight away (`--no-app` turns that off). It replaces `tf scaffold` and `tf watch` while you draw alone; they still work.
 

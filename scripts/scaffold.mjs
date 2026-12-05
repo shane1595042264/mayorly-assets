@@ -13,7 +13,8 @@ import { newCanvas } from '../lib/base.mjs';
 import { loadPalette } from '../lib/validate.mjs';
 import { canvasOf } from '../lib/validate.mjs';
 import { loadQueue } from '../lib/queue.mjs';
-import { openInAseprite, findAseprite } from '../lib/open.mjs';
+import { openAseprite } from '../lib/open.mjs';
+import { frameFile, isFramed, syncFrames } from '../lib/frames.mjs';
 import { printSlot } from '../lib/print.mjs';
 import { compose, renderSketch } from '../lib/sketch.mjs';
 import { finish, openIssues } from './done.mjs';
@@ -78,12 +79,22 @@ else {
   console.log(`${file}  ${w}x${h}, indexed with the palette built in${slot.base ? `, ${slot.base.from} placed to draw from` : ', transparent'}`);
 }
 
+// A strip of frames is drawn one frame at a time (lib/frames.mjs): its frames, in step with the strip.
+let target = file;
+if (isFramed(cls)) {
+  const did = await syncFrames(id, cls);
+  target = frameFile(id, 0);
+  console.log(`work/${id}/frame-1.png...  ${cls.frames} frames of ${w}x${h / cls.frames}${did === 'split' ? ' (the strip was newer: split again, the old frames kept in replaced-*)' : did === 'joined' ? ' (newer than the strip: stacked into it)' : ''}`);
+  console.log(D(`  Aseprite asks to load them as an animation: Agree. While \`tf watch\` or the desk runs,`));
+  console.log(D(`  every save is stacked into ${file}.`));
+}
+
 // The brief and the sketch, right here, so you can start without another command.
 printSlot(slot, classes, { grid: compose(slot, classes) });
 const ref = slot.sketch ? await renderSketch(slot, classes) : null;
 console.log(ref ? `\n  ${ref}   the reference. it opens as a second tab; your canvas is the active one.` : '');
 console.log('  leave `tf watch` running and every save is checked.');
 if (!process.argv.includes('--no-open')) {
-  const ok = openInAseprite(ref ? [ref, file] : [file]);
+  const ok = openAseprite(ref ? [ref, target] : [target]);
   if (!ok) console.log('  (Aseprite not found; opened with the default app instead. Set ASEPRITE=/path/to/Aseprite.app)');
 }

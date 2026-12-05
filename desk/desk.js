@@ -38,14 +38,27 @@ function groups(slots) {
   ].filter((g) => g.rows.length);
 }
 
-/** A drawing (or its sketch) at a whole scale that fits `box`, first frame only, over a checkerboard. */
-function pic(src, s, box, { max = 16, bays = false } = {}) {
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * A drawing (or its sketch) at a whole scale that fits `box`, over a checkerboard: one frame of a
+ * strip (`frame`), or with `play` the strip looping at the speed the app plays it.
+ */
+function pic(src, s, box, { max = 16, bays = false, frame = 0, play = false } = {}) {
   const fh = s.strip ? s.h / s.frames : s.h;
   const k = Math.max(1, Math.min(max, Math.floor(Math.min(box / s.w, box / fh))));
   const w = s.w * k, h = fh * k;
-  const img = src ? `<div class="px" style="width:${w}px;height:${h}px;background-image:url('${src}');background-size:${w}px ${s.h * k}px"></div>` : '';
+  const loop = play && s.framed && s.frames > 1 && !still;
+  const motion = loop ? `;--travel:${-s.h * k}px;animation-duration:${s.frames / s.framed.fps}s;animation-timing-function:steps(${s.frames})` : '';
+  const img = src ? `<div class="px${loop ? ' play' : ''}" style="width:${w}px;height:${h}px;background-image:url('${src}');background-size:${w}px ${s.h * k}px;background-position:0 ${-frame * h}px${motion}"></div>` : '';
   const overlay = bays && s.bays ? s.bays.rects.map(([x, y, bw, bh]) => `<i class="bay" style="left:${x * k}px;top:${y * k}px;width:${bw * k}px;height:${bh * k}px"></i>`).join('') : '';
   return { html: `<div class="frame checker" style="width:${w}px;height:${h}px">${img}${overlay}</div>`, k };
+}
+
+/** Every frame of a strip on its own, numbered as its file is. */
+function framesHtml(src, s) {
+  return `<div class="frames">${Array.from({ length: s.frames }, (_, f) => `
+    <figure>${pic(src, s, 100, { frame: f }).html}<figcaption>frame-${f + 1}.png</figcaption></figure>`).join('')}</div>`;
 }
 
 const artUrl = (s) => (s.mtime ? `/art/${s.id}.png?v=${s.mtime}` : null);
@@ -58,7 +71,7 @@ function primary(s) {
 
 function rowHtml(s, n) {
   const [label, cls] = PHASE[s.phase];
-  const thumb = s.mtime && (s.phase !== 'blank' || s.base) ? pic(artUrl(s), s, 64).html : s.sketch ? pic(`/sketch/${s.id}.png`, s, 64).html : `<span class="none">${s.w}x${s.h}</span>`;
+  const thumb = s.mtime && (s.phase !== 'blank' || s.base) ? pic(artUrl(s), s, 64, { play: true }).html : s.sketch ? pic(`/sketch/${s.id}.png`, s, 64).html : `<span class="none">${s.w}x${s.h}</span>`;
   const p = primary(s);
   const bad = s.phase === 'drawing' && s.checks ? `${s.checks.blocking.length} to fix` : label;
   return `
@@ -71,6 +84,7 @@ function rowHtml(s, n) {
           ${s.id === state.working ? '<span class="chip working">on your desk</span>' : ''}
           <span class="chip ${cls}">${esc(bad)}</span>
           <span class="chip">${esc(s.class)} ${s.w}x${s.h}${s.frames > 1 ? `, ${s.frames} frames` : ''}</span>
+          ${s.framed ? '<span class="chip">frame by frame</span>' : ''}
           ${s.inApp === false ? '<span class="chip">not in the app yet</span>' : s.inApp ? '<span class="chip done">in the app</span>' : ''}
         </div>
       </div>
@@ -117,9 +131,21 @@ function renderDetail() {
   const [label, cls] = PHASE[s.phase];
   const p = primary(s);
   const box = 220;
-  const drawn = s.mtime ? pic(artUrl(s), s, box, { bays: showBays }) : null;
+  const drawn = s.mtime ? pic(artUrl(s), s, box, { bays: showBays, play: true }) : null;
   const sketch = s.sketch ? pic(`/sketch/${s.id}.png`, s, box, { bays: showBays }) : null;
   const k = drawn?.k ?? sketch?.k;
+  const looping = drawn && s.framed && !still;
+  const framesPane = s.framed && drawn
+    ? `<div class="pane"><div class="pane-label"><span>Each frame</span></div><div class="pane-box">${framesHtml(artUrl(s), s)}</div></div>`
+    : '';
+  const fh = s.h / s.frames;
+  const extra = s.framed?.extra.length
+    ? `<p class="note bad">${s.framed.extra.map(esc).join(', ')} ${s.framed.extra.length === 1 ? 'is' : 'are'} beyond this slot's ${s.frames} frames and left out of the strip. Delete the extra frame in Aseprite's timeline, then save.</p>`
+    : '';
+  const framed = s.framed
+    ? `<div class="d-section"><h3>Drawn one frame at a time</h3>
+        <p>${s.phase === 'todo' ? 'Start working' : 'Open in Aseprite'} opens <code>${esc(s.framed.dir)}/frame-1.png</code>, one ${s.w}x${fh} frame with its middle at the canvas's middle. Aseprite asks to load the ${s.frames} numbered frames as an animation: <b>Agree</b>, and they sit on one timeline. <kbd>F3</kbd> shows the other frames faintly while you draw, <kbd>Enter</kbd> plays the loop. Save with <kbd>Ctrl+S</kbd> and Agree to write the ${s.frames} files: the desk stacks them into <code>art/${esc(s.id)}@1x.png</code> at once, top to bottom, and checks it here.</p>${extra}</div>`
+    : '';
   const actions = [
     `<button class="btn ${p.cls}" data-act="${p.verb}" data-id="${esc(s.id)}">${p.label} <kbd>${p.verb === 'done' ? 'D' : 'Enter'}</kbd></button>`,
     p.verb === 'done' ? `<button class="btn ghost" data-act="start" data-id="${esc(s.id)}">Open in Aseprite</button>` : '',
@@ -141,14 +167,16 @@ function renderDetail() {
       </div>
       <div class="d-actions">${actions}</div>
     </div>
-    <div class="stage ${sketch ? '' : 'one'}">
+    <div class="stage ${sketch || framesPane ? '' : 'one'}">
       <div class="pane">
-        <div class="pane-label"><span>Your drawing${k ? `, ${k}x` : ''}</span></div>
+        <div class="pane-label"><span>Your drawing${k ? `, ${k}x` : ''}${looping ? `, at the app's ${s.framed.fps} fps` : ''}</span></div>
         <div class="pane-box">${drawn ? drawn.html : '<span class="dim">No canvas yet</span>'}</div>
         ${savedLine(s)}
       </div>
+      ${framesPane}
       ${sketch ? `<div class="pane"><div class="pane-label"><span>The layout sketch</span>${s.bays ? `<label class="toggle" title="Outline the areas the app draws on"><input type="checkbox" id="bays" ${showBays ? 'checked' : ''}> areas</label>` : ''}</div><div class="pane-box">${sketch.html}</div></div>` : ''}
     </div>
+    ${framed}
     <div class="d-section"><h3>Where it shows</h3><p>${esc(s.use)}</p></div>
     ${s.base ? `<div class="d-section"><h3>Starts from</h3><p>${esc(s.base)}, your drawing, placed on every new canvas where it sits in this one, so you draw over it.</p></div>` : ''}
     <div class="d-section"><h3>The brief</h3><p>${esc(s.brief)}</p></div>
@@ -212,7 +240,8 @@ async function act(verb, id) {
     const res = await fetch(`/api/${verb}/${encodeURIComponent(id)}`, { method: 'POST' });
     const body = await res.json();
     if (!res.ok) return toast(body.error ?? 'That did not work.', true);
-    if (verb === 'start') toast(body.created ? `${id}: a fresh canvas, opening in Aseprite` : `${id}: opening in Aseprite`);
+    if (verb === 'start' && body.frames) toast(`${id}: opening frame-1.png in Aseprite. Agree to load the ${body.frames} frames as an animation${body.split ? ' (the strip was newer, so the frames were made from it again)' : ''}`);
+    else if (verb === 'start') toast(body.created ? `${id}: a fresh canvas, opening in Aseprite` : `${id}: opening in Aseprite`);
     if (verb === 'start' && !body.opened) toast('Aseprite was not found, so it opened with the default app. Set ASEPRITE to its path.', true);
     if (verb === 'done') toast(`${id} is done${body.issue ? `, issue #${body.issue} closed` : ''}`);
     if (verb === 'reopen') toast(`${id} is back on the list`);
@@ -248,8 +277,18 @@ document.addEventListener('keydown', (e) => {
 function connect() {
   const live = $('live');
   const es = new EventSource('/events');
-  es.onopen = () => { live.classList.add('on'); live.lastElementChild.textContent = 'live'; };
+  let gone = 0;
+  es.onopen = () => { clearTimeout(gone); gone = 0; live.classList.add('on'); live.lastElementChild.textContent = 'live'; };
   es.onmessage = (m) => { state = JSON.parse(m.data); render(); };
-  es.onerror = () => { live.classList.remove('on'); live.lastElementChild.textContent = 'reconnecting'; };
+  es.onerror = () => {
+    live.classList.remove('on');
+    if (gone) return;
+    live.lastElementChild.textContent = 'reconnecting';
+    // Still gone a few seconds on: the desk stopped (it does by itself ten minutes after its last page closed).
+    gone = setTimeout(() => {
+      live.lastElementChild.textContent = 'stopped';
+      toast('The desk has stopped. Open it again from the Art desk shortcut, or npm run desk.', true);
+    }, 5000);
+  };
 }
 connect();

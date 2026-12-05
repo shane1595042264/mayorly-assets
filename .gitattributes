@@ -6,3 +6,5 @@
 art/*.png     binary
 palette/*     binary
 bin/*         text eol=lf
+# Windows Script Host reads these; the Art desk shortcut runs bin/art-desk.vbs. Later lines win.
+*.vbs         text eol=crlf

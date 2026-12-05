@@ -21,7 +21,8 @@
     "done": "node scripts/done.mjs",
     "brief": "node scripts/brief.mjs",
     "sketch": "node scripts/sketch.mjs",
-    "frames": "node scripts/frames.mjs"
+    "frames": "node scripts/frames.mjs",
+    "shortcut": "node scripts/shortcut.mjs"
   },
   "bin": {
     "tf": "bin/tf.mjs",

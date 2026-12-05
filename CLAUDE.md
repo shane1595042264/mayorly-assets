@@ -19,8 +19,10 @@ npm run scaffold    asks "did you finish X?" about any passing-but-unclosed slot
 npm run watch       validates on every save and names the fix for any failure
 npm run done        validates, closes the GitHub issue, refreshes the tracker
 npm run next        shows the ranked queue without touching anything
-npm run frames -- <id>   a strip as one PNG per frame in work/<id>/, opened in
-                    Aseprite and stacked back into art/ on every save
+npm run frames -- <id>   one strip frame by frame without the desk (the desk, scaffold
+                    and watch do it for every strip)
+npm run shortcut    Windows: an Art desk shortcut on the desktop and in Start, the
+                    desk with no terminal (bin/art-desk.vbs, --quit-idle)
 ```
 
 The queue ranking lives in `lib/queue.mjs`: `today` before `later`, then each slot's `order` (the pet, the coin, then the icons), started before untouched.
@@ -39,7 +41,9 @@ The queue ranking lives in `lib/queue.mjs`: `today` before `later`, then each sl
 ## Things that look like bugs and are not
 
 - **A pet state's new canvas already has the tomato on it.** A slot with `base` (`{ "from": "icon.tomato", "at": [4, 4] }` on every `pet.tomato.*`) starts from that drawing, copied in at whole pixels in every frame (`lib/base.mjs`, `newCanvas`), so the founder draws over his own tomato. A canvas still exactly its base passes every check but is not a drawing yet (`isBaseOnly`): the queue calls it started, `tf watch` says it is waiting, the pre-commit hook leaves it out like an empty scaffold, and the app's `npm run art` does not copy it. A blank strip is untouched too (`isUntouched` ignores `frames.allDrawn`), not broken.
-- **The art desk opens Aseprite through Explorer on Windows.** `scripts/desk.mjs` writes a one-line `.desk/open-<time>.vbs` and hands it to `explorer.exe`, so Aseprite is never a child of the desk: a terminal inside a packaged app (the Claude desktop app's) gives its children a private copy of AppData, and Aseprite would come up without the founder's settings and palettes. Explorer's exit code is ignored. The desk's Mark done writes `status: done` and `blocks: app` into the slot and closes its issue only when `gh` answers; Reopen puts it back as `today`.
+- **A strip is drawn in `work/`, not in `art/`.** Every class with `strip` and more than one frame (`isFramed`, `lib/frames.mjs`) opens as `work/<id>/frame-1.png`... from the desk, `tf scaffold` and `npm run frames`; Aseprite loads the numbered files as one animation and writes each back on save, and the desk (or `tf watch`, or `npm run frames`) stacks them into `art/<id>@1x.png`, which stays the drawing: checked, committed, copied into the app. `work/` is ignored. `syncFrames` settles a difference by whichever side was saved last; a desk starting up only ever stacks (Aseprite may have the frames open), and only Start working or Open splits a newer strip again, keeping the frames it replaces in `work/<id>/replaced-*`. A class's `fps` is the speed the app plays it, for the desk's preview only.
+- **The desk started from the shortcut has no terminal.** `bin/art-desk.vbs` runs it hidden with `--quit-idle` (it stops ten minutes after its last page closes, once nothing is being saved) and `--log .desk/desk.log`; a second click finds the port taken and only opens the page. `npm run shortcut` makes the shortcuts through a script Explorer runs, since this terminal's AppData (where the Start menu lives) is a private copy.
+- **The art desk opens Aseprite through Explorer on Windows.** `openAseprite` in `lib/open.mjs` (the desk, `tf scaffold`, `npm run frames`) writes a one-line `.desk/open-<time>.vbs` and hands it to `explorer.exe`, so Aseprite is never a child of the desk: a terminal inside a packaged app (the Claude desktop app's) gives its children a private copy of AppData, and Aseprite would come up without the founder's settings and palettes. Explorer's exit code is ignored. The desk's Mark done writes `status: done` and `blocks: app` into the slot and closes its issue only when `gh` answers; Reopen puts it back as `today`.
 - **The camera shows two sides, top and front, never a side face.** Vertical edges stay vertical. Isometric is wrong. See STANDARD.md, Camera and projection.
 - **Scaffolds are indexed PNGs with the palette baked in.** Colour type 3 with a tRNS transparent index 0 is the preferred format, not a mistake; the validator accepts 3 and 6 and rejects 2. Do not "fix" scaffold back to RGBA.
 - **A ground tile with no transparency is correct.** `tile` and `tile.anim` carry `opaque: true` in `classes.json`, which suppresses the transparency advisory.
