@@ -5,8 +5,9 @@
  *   npm run frames -- pet.tomato.work
  *
  * Splits art/<id>@1x.png into work/<id>/frame-1.png, frame-2.png... (once: a frame already there is
- * never overwritten), opens them in Aseprite, then stacks them back into art/<id>@1x.png on every
- * save, top to bottom, so the validator, the desk, the hook and the app read the strip as before.
+ * never overwritten), opens the first in Aseprite, which offers to load the numbered files as one
+ * animation (every frame on the timeline, onion skin, playback; saving writes each frame's file
+ * back), then stacks them back into art/<id>@1x.png on every save, top to bottom, so the validator, the desk, the hook and the app read the strip as before.
  * The frames are working copies (work/ is ignored by git); the strip in art/ is the drawing. Pixels
  * are moved whole, never changed. Ctrl+C stops it.
  */
@@ -103,8 +104,10 @@ function openAseprite(files) {
 await split();
 const files = Array.from({ length: cls.frames }, (_, f) => frameFile(f));
 if (!noOpen) {
-  openAseprite([...files].reverse());
-  log(`opened ${files.join(' and ')} in Aseprite; close the ${strip} tab if it is open, so it is not saved over`);
+  // The first frame only: Aseprite sees the numbered files and offers to load them as one animation,
+  // every frame on the timeline (Agree), with onion skin and playback; saving writes each frame back.
+  openAseprite([files[0]]);
+  log(`opened ${files[0]} in Aseprite: Agree to load the ${cls.frames} frames as an animation. Close the ${strip} tab if it is open, so it is not saved over`);
 }
 let timer = null;
 const run = async (tries = 3) => {
