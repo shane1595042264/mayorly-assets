@@ -10,9 +10,16 @@
  * stacked back into the strip in art/ (lib/frames.mjs). The page plays it at the app's speed and shows
  * each frame.
  *
+ * It keeps this clone and GitHub in step while it runs (lib/sync.mjs): pulls at start and every two
+ * minutes, commits and pushes what is finished (Mark done, Reopen, a done slot's art) to main, and
+ * sends drawings in progress to the branch desk-wip, so another computer carries on from them and
+ * shanejli.com/art-desk shows them. That page also talks to this desk directly when it runs on the
+ * same computer (the origins in ORIGINS, and only with the X-Art-Desk header).
+ *
  * Run: npm run desk   (or tf desk)        http://127.0.0.1:4780, opened in your browser
  *      --no-open      do not open the browser
  *      --no-app       do not copy into the app
+ *      --no-sync      leave git alone
  *      --quit-idle    stop once no page has been open, and nothing saved, for ten minutes
  *                     (the Art desk shortcut, bin/art-desk.vbs, starts it so, with no terminal)
  *      --log <file>   write what it says to this file instead of the terminal
@@ -22,13 +29,16 @@
 import { createServer } from 'node:http';
 import { appendFileSync, existsSync, readFileSync, statSync, truncateSync, watch, writeFileSync } from 'node:fs';
 import { execFile, spawn } from 'node:child_process';
+import { hostname } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { format } from 'node:util';
-import { canvasOf, isUntouched, loadPalette, validate } from '../lib/validate.mjs';
+import { isUntouched, loadPalette, validate } from '../lib/validate.mjs';
 import { isBaseOnly, newCanvas } from '../lib/base.mjs';
 import { extraFrames, frameFile, isFramed, syncFrames, watchFrames } from '../lib/frames.mjs';
 import { loadQueue } from '../lib/queue.mjs';
+import { slotStates } from '../lib/deskstate.mjs';
+import { createSync } from '../lib/sync.mjs';
 import { findAseprite, openAseprite, openFile } from '../lib/open.mjs';
 import { renderSketch } from '../lib/sketch.mjs';
 
@@ -52,6 +62,11 @@ if (logFile) {
 const time = () => new Date().toTimeString().slice(0, 8);
 const log = (...a) => console.log(`\x1b[2m${time()}\x1b[0m`, ...a);
 
+/** Pages elsewhere that may use this desk: the website's element, and its dev server. */
+const ORIGINS = new Set(['https://shanejli.com', 'https://www.shanejli.com', 'http://localhost:3000', ...(process.env.DESK_ORIGINS ?? '').split(',').filter(Boolean)]);
+const HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
+const sync = args.includes('--no-sync') ? null : createSync({ root, log, onChange: () => refresh(60) });
+
 /** The slot being drawn (the last one started or opened here), and the last save of each file. */
 let working = null;
 const saved = new Map();
@@ -62,45 +77,23 @@ let lastSeen = Date.now();
 
 const same = (a, b) => existsSync(a) && existsSync(b) && readFileSync(a).equals(readFileSync(b));
 
-/**
- * Every slot as the page shows it. `phase`: todo (no canvas), blank (a canvas nobody has drawn on),
- * drawing (started, not passing yet), passing (passes, not marked done), done.
- */
+/** Every slot as the page shows it (lib/deskstate.mjs), with what only this computer knows. */
 async function snapshot() {
-  const { state, queue } = await loadQueue();
-  const rank = new Map(queue.map((x, i) => [x.s.id, i + 1]));
-  const slots = state.map(({ s, cls, st, r }) => {
+  const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
+  const slots = (await slotStates()).map((s) => {
     const file = `art/${s.id}@1x.png`;
     const has = existsSync(file);
-    const { w, h } = canvasOf(cls);
-    const phase = st === 'todo' ? 'todo' : st === 'started' ? 'blank' : st === 'broken' ? 'drawing' : s.status === 'done' ? 'done' : 'passing';
-    const check = (c) => ({ label: c.label, value: c.value, fix: c.fix ?? null });
     return {
-      id: s.id,
-      class: s.class,
-      w, h,
-      frames: cls.frames ?? 1,
-      strip: !!cls.strip,
-      // Drawn one frame at a time: where the frames are, how fast the app plays them, any frame beyond the class's.
-      framed: isFramed(cls) ? { dir: `work/${s.id}`, fps: cls.fps ?? 4, extra: extraFrames(s.id, cls) } : null,
-      colors: cls.colors,
-      blocks: s.blocks,
-      order: s.order ?? null,
-      rank: rank.get(s.id) ?? null,
-      phase,
-      brief: s.brief ?? '',
-      use: s.use ?? '',
-      sketchNote: s.sketchNote ?? null,
-      sketch: !!s.sketch,
-      base: s.base?.from ?? null,
-      bays: s.bays ? { holds: s.bays.holds, rects: s.bays.rects } : null,
+      ...s,
+      // Any frame beyond the class's, sitting in work/ and left out of the strip.
+      framed: s.framed ? { ...s.framed, extra: extraFrames(s.id, classes[s.class]) } : null,
       mtime: has ? Math.round(statSync(file).mtimeMs) : 0,
       saved: saved.get(s.id) ?? null,
-      checks: r && phase !== 'blank' ? { ok: r.ok, blocking: r.blocking.map(check), warnings: r.warnings.map(check), used: r.palette?.length ?? null } : null,
-      inApp: withApp && (phase === 'passing' || phase === 'done') ? same(file, join(APP_ART, `${s.id}.png`)) : null,
+      inApp: withApp && (s.phase === 'passing' || s.phase === 'done') ? same(file, join(APP_ART, `${s.id}.png`)) : null,
     };
   });
-  return { at: Date.now(), working, aseprite: !!findAseprite(), app: withApp, slots };
+  const syncState = sync ? { ...sync.status } : { on: false, state: 'off', message: 'started with --no-sync', at: null, wip: [] };
+  return { at: Date.now(), host: hostname(), working, aseprite: !!findAseprite(), app: withApp, sync: syncState, slots };
 }
 
 // ---------------------------------------------------------------- live
@@ -138,6 +131,8 @@ watchDir('art', (name) => {
   const m = /^(.+)@1x\.png$/.exec(name);
   if (m) saved.set(m[1], Date.now());
   lastSeen = Date.now();
+  // Sent to GitHub once the saving stops for half a minute.
+  sync?.saveSoon(30_000);
 });
 watchDir('slots');
 watchDir('.', (name) => name === 'classes.json');
@@ -239,6 +234,8 @@ async function done(id) {
   slot.blocks = 'app';
   delete slot.order;
   writeFileSync(`slots/${id}.json`, JSON.stringify(slot, null, 2) + '\n');
+  sync?.touched(id, 'done');
+  sync?.saveSoon(1500);
   if (working === id) working = null;
   let issue = null;
   const list = await gh('issue', 'list', '--state', 'open', '--limit', '200', '--json', 'number,title');
@@ -257,6 +254,8 @@ function reopen(id) {
   slot.status = 'open';
   slot.blocks = 'today';
   writeFileSync(`slots/${id}.json`, JSON.stringify(slot, null, 2) + '\n');
+  sync?.touched(id, 'reopened');
+  sync?.saveSoon(1500);
   log(`reopened ${id}`);
   refresh(0);
   return { status: 200, body: { reopened: true } };
@@ -271,10 +270,38 @@ function send(res, status, body, type = 'application/json; charset=utf-8') {
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 }
 
+/**
+ * Who may ask what. Only this computer's own name for the desk (a page that renamed itself to
+ * 127.0.0.1 through DNS is turned away); reads for this desk's page and the website's; and anything
+ * that changes something only with X-Art-Desk, a header no page can send without the browser asking
+ * here first (the preflight below), which only those origins pass.
+ */
+function guard(req, res) {
+  if (!HOSTS.has(req.headers.host ?? '')) return send(res, 421, { error: 'not this desk' }), false;
+  const origin = req.headers.origin;
+  const allowed = !origin || origin === URL_ || ORIGINS.has(origin);
+  if (origin && ORIGINS.has(origin)) {
+    res.setHeader('access-control-allow-origin', origin);
+    res.setHeader('vary', 'Origin');
+  }
+  if (req.method === 'OPTIONS') {
+    if (!allowed) return send(res, 403, { error: 'origin not allowed' }), false;
+    const h = { 'access-control-allow-methods': 'GET, POST', 'access-control-allow-headers': 'X-Art-Desk, Content-Type', 'access-control-max-age': '600' };
+    // Chrome asks before a public page reaches this computer (Private Network Access).
+    if (req.headers['access-control-request-private-network']) h['access-control-allow-private-network'] = 'true';
+    res.writeHead(204, h);
+    res.end();
+    return false;
+  }
+  if (req.method === 'POST' && (!allowed || req.headers['x-art-desk'] !== '1')) return send(res, 403, { error: 'ask from the art desk page' }), false;
+  return true;
+}
+
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, URL_);
   const path = decodeURIComponent(url.pathname);
   try {
+    if (!guard(req, res)) return;
     if (req.method === 'GET' && path === '/events') {
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
       clients.add(res);
@@ -284,6 +311,11 @@ const server = createServer(async (req, res) => {
       return;
     }
     if (req.method === 'GET' && path === '/api/state') return send(res, 200, last ?? (last = await snapshot()));
+    if (req.method === 'POST' && path === '/api/sync') {
+      if (!sync) return send(res, 409, { error: 'This desk was started with --no-sync.' });
+      await sync.now();
+      return send(res, 200, sync.status);
+    }
     if (req.method === 'POST' && /^\/api\/(start|done|reopen)\/[\w.-]+$/.test(path)) {
       const [, , verb, id] = path.split('/');
       const out = verb === 'start' ? await start(id) : verb === 'done' ? await done(id) : reopen(id);
@@ -321,9 +353,14 @@ server.on('error', (e) => {
 });
 
 let appCopier = null;
-function stop(why) {
+let stopping = false;
+/** Stop: what is unsent goes to GitHub first (waiting at most 25 seconds). */
+async function stop(why) {
+  if (stopping) return;
+  stopping = true;
   if (why) log(why);
   appCopier?.kill();
+  await sync?.flush().catch(() => {});
   process.exit(0);
 }
 process.on('SIGINT', () => stop());
@@ -351,6 +388,10 @@ server.listen(PORT, '127.0.0.1', async () => {
     }, 30_000);
   } else {
     console.log('\x1b[2mCtrl+C to stop.\x1b[0m');
+  }
+  if (sync) {
+    console.log('\x1b[2mKeeping this clone and GitHub in step (pull, commit what is done, send what is in progress).\x1b[0m');
+    sync.start().then((on) => { if (!on) log(`sync off: ${sync.status.message}`); });
   }
   if (!args.includes('--no-open')) openFile(URL_);
 });

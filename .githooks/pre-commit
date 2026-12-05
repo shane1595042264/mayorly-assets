@@ -47,3 +47,9 @@ if ! git diff --quiet -- README.md; then
   git add README.md
   echo "pre-commit: refreshed the README status table"
 fi
+
+# 3. desk.json, what shanejli.com/art-desk shows, from what is staged so it describes this commit.
+node scripts/desk-state.mjs --staged > /dev/null
+if [ -n "$(git status --porcelain -- desk.json)" ]; then
+  git add desk.json
+fi

@@ -196,7 +196,27 @@ function renderTop() {
   $('aseprite').classList.toggle('off', !state.aseprite);
   $('app').textContent = state.app ? 'Copying into the app' : 'Not copying into the app';
   $('app').classList.toggle('off', !state.app);
+  const sy = state.sync;
+  const label = !sy || sy.state === 'off' ? `Not syncing${sy?.message ? `: ${sy.message}` : ''}`
+    : sy.state === 'busy' ? `Syncing: ${sy.message}`
+    : sy.state === 'error' ? `Not synced: ${sy.message}`
+    : `Synced ${sy.at ? new Date(sy.at).toTimeString().slice(0, 5) : ''}${sy.wip?.length ? `, ${sy.wip.length} in progress` : ''}`;
+  $('sync').textContent = label;
+  $('sync').title = sy?.on ? 'Pull from GitHub and send everything now' : 'This desk is not syncing with GitHub';
+  $('sync').classList.toggle('off', !sy || sy.state === 'off' || sy.state === 'error');
+  $('sync').disabled = !sy?.on;
 }
+
+$('sync').addEventListener('click', async () => {
+  toast('Syncing with GitHub');
+  try {
+    const res = await fetch('/api/sync', { method: 'POST', headers: { 'X-Art-Desk': '1' } });
+    const body = await res.json();
+    toast(res.ok && body.state !== 'error' ? 'In step with GitHub' : body.message ?? body.error ?? 'That did not work.', !(res.ok && body.state !== 'error'));
+  } catch {
+    toast('The desk is not answering.', true);
+  }
+});
 
 function render() {
   if (!state.slots.some((s) => s.id === sel)) {
@@ -237,7 +257,7 @@ async function act(verb, id) {
   const say = { start: `Opening ${id} in Aseprite`, done: `Marking ${id} done`, reopen: `Putting ${id} back on the list` }[verb];
   toast(say);
   try {
-    const res = await fetch(`/api/${verb}/${encodeURIComponent(id)}`, { method: 'POST' });
+    const res = await fetch(`/api/${verb}/${encodeURIComponent(id)}`, { method: 'POST', headers: { 'X-Art-Desk': '1' } });
     const body = await res.json();
     if (!res.ok) return toast(body.error ?? 'That did not work.', true);
     if (verb === 'start' && body.frames) toast(`${id}: opening frame-1.png in Aseprite. Agree to load the ${body.frames} frames as an animation${body.split ? ' (the strip was newer, so the frames were made from it again)' : ''}`);

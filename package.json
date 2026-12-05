@@ -22,7 +22,8 @@
     "brief": "node scripts/brief.mjs",
     "sketch": "node scripts/sketch.mjs",
     "frames": "node scripts/frames.mjs",
-    "shortcut": "node scripts/shortcut.mjs"
+    "shortcut": "node scripts/shortcut.mjs",
+    "desk-state": "node scripts/desk-state.mjs"
   },
   "bin": {
     "tf": "bin/tf.mjs",

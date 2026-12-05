@@ -190,5 +190,98 @@ await t('a non-png is rejected', new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9]), SP
   for (const [name, good] of ok) { console.log(`${good ? 'ok   ' : 'FAIL '} ${name}`); good ? pass++ : fail++; }
 }
 
+// The desk's sync between two clones of one remote: work in progress travels on desk-wip and comes
+// back on the other computer; a slot marked done goes to main; a drawing changed here is never
+// overwritten by the other computer's.
+{
+  const fs = await import('node:fs');
+  const { join } = await import('node:path');
+  const { tmpdir } = await import('node:os');
+  const { execFileSync } = await import('node:child_process');
+  const { loadPalette } = await import('../lib/validate.mjs');
+  const F = await import('../lib/frames.mjs');
+  const { createSync, WIP_BRANCH } = await import('../lib/sync.mjs');
+  const here = process.cwd();
+  const top = fs.mkdtempSync(join(tmpdir(), 'sync-'));
+  const remote = join(top, 'remote.git'), A = join(top, 'a'), B = join(top, 'b');
+  const id = ['-c', 'user.name=Test', '-c', 'user.email=test@example.com'];
+  const git = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  const ok = [];
+  const check = (name, good) => ok.push([name, !!good]);
+  const quiet = () => {};
+  try {
+    git(top, 'init', '--quiet', '--bare', '-b', 'main', remote);
+    fs.mkdirSync(join(A, 'slots'), { recursive: true });
+    fs.mkdirSync(join(A, 'art'));
+    fs.mkdirSync(join(A, 'palette'));
+    fs.copyFileSync('classes.json', join(A, 'classes.json'));
+    fs.copyFileSync('palette/resurrect-64.hex', join(A, 'palette', 'resurrect-64.hex'));
+    for (const s of ['icon.a', 'icon.b']) fs.writeFileSync(join(A, 'slots', `${s}.json`), JSON.stringify({ id: s, class: 'icon', status: 'open', blocks: 'today', brief: 'b', use: 'u' }, null, 2) + '\n');
+    fs.writeFileSync(join(A, '.gitignore'), '.desk/\n');
+    git(top, 'init', '--quiet', '-b', 'main', A);
+    git(A, 'add', '-A');
+    git(A, ...id, 'commit', '--quiet', '-m', 'start');
+    git(A, 'remote', 'add', 'origin', remote);
+    git(A, 'push', '--quiet', '-u', 'origin', 'main');
+    git(top, 'clone', '--quiet', remote, B);
+
+    const pal = [...loadPalette(fs.readFileSync('palette/resurrect-64.hex', 'utf8'))];
+    // A 5x5 block (more than the 3% a canvas needs to count as drawn on) at (x, y), in colours from the palette.
+    const draw = async (x0, y0, colours, alpha = 255) => {
+      const px = new Uint8Array(16 * 16 * 4);
+      for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
+        const c = colours[(x + y) % colours.length];
+        px.set([c >> 16 & 255, c >> 8 & 255, c & 255, alpha], ((y0 + y) * 16 + x0 + x) * 4);
+      }
+      return F.encodePixels(16, 16, px, pal);
+    };
+    const passing = await draw(4, 4, [pal[1], pal[2], pal[3]]);
+    const at = async (root, fn) => { process.chdir(root); try { return await fn(); } finally { process.chdir(here); } };
+    const syncA = createSync({ root: A, log: quiet });
+    const syncB = createSync({ root: B, log: quiet });
+
+    // A draws icon.a (passes, not marked done): in progress, so desk-wip, never main.
+    fs.writeFileSync(join(A, 'art', 'icon.a@1x.png'), passing);
+    await at(A, () => syncA.start());
+    const wipFiles = git(A, 'ls-tree', '-r', '--name-only', `origin/${WIP_BRANCH}`);
+    const wipDesk = JSON.parse(git(A, 'show', `origin/${WIP_BRANCH}:desk.json`));
+    check('sync: a drawing in progress goes to desk-wip with a desk.json naming it', syncA.status.state === 'ok' && wipFiles.includes('art/icon.a@1x.png') && wipDesk.wip.join() === 'icon.a' && wipDesk.slots.find((s) => s.id === 'icon.a').phase === 'passing');
+    check('sync: main never gets work in progress', !git(A, 'ls-tree', '-r', '--name-only', 'origin/main').includes('art/icon.a'));
+
+    // B starts: the drawing comes back, to carry on.
+    await at(B, () => syncB.start());
+    check('sync: another computer gets the drawing in progress', fs.existsSync(join(B, 'art', 'icon.a@1x.png')) && fs.readFileSync(join(B, 'art', 'icon.a@1x.png')).equals(passing));
+
+    // B marks it done: the slot and its art go to main.
+    const slotB = join(B, 'slots', 'icon.a.json');
+    fs.writeFileSync(slotB, JSON.stringify({ ...JSON.parse(fs.readFileSync(slotB, 'utf8')), status: 'done', blocks: 'app' }, null, 2) + '\n');
+    syncB.touched('icon.a', 'done');
+    await at(B, () => syncB.now());
+    const mainFiles = git(B, 'ls-tree', '-r', '--name-only', 'origin/main');
+    check('sync: Mark done commits the slot and its art to main', syncB.status.state === 'ok' && mainFiles.includes('art/icon.a@1x.png') && git(B, 'log', '-1', '--format=%s', 'origin/main') === 'Art desk: icon.a done');
+    check('sync: nothing is left in progress after', JSON.parse(git(B, 'show', `origin/${WIP_BRANCH}:desk.json`)).wip.length === 0);
+
+    // A still has its untracked copy: pulling moves it aside rather than failing or overwriting.
+    await at(A, () => syncA.now());
+    check('sync: a pull over an untracked copy keeps that copy aside', syncA.status.state === 'ok' && git(A, 'rev-parse', 'HEAD') === git(A, 'rev-parse', 'origin/main') && fs.existsSync(join(A, '.desk', 'kept')));
+
+    // A draws icon.b, not passing (soft alpha); B has drawn its own icon.b meanwhile: B's stays.
+    const broken = await draw(2, 2, [pal[5]], 128);
+    const mineB = await draw(8, 8, [pal[6], pal[7]]);
+    fs.writeFileSync(join(A, 'art', 'icon.b@1x.png'), broken);
+    await at(A, () => syncA.now());
+    check('sync: a drawing that does not pass yet travels too', git(A, 'ls-tree', '-r', '--name-only', `origin/${WIP_BRANCH}`).includes('art/icon.b@1x.png'));
+    fs.writeFileSync(join(B, 'art', 'icon.b@1x.png'), mineB);
+    await at(B, () => syncB.now());
+    check('sync: a drawing changed here is never replaced by the other computer\'s', fs.readFileSync(join(B, 'art', 'icon.b@1x.png')).equals(mineB));
+  } catch (e) {
+    check(`sync: ${e.message.split('\n')[0]}`, false);
+  } finally {
+    process.chdir(here);
+    fs.rmSync(top, { recursive: true, force: true });
+  }
+  for (const [name, good] of ok) { console.log(`${good ? 'ok   ' : 'FAIL '} ${name}`); good ? pass++ : fail++; }
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

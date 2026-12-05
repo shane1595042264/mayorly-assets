@@ -36,6 +36,9 @@ button { font: inherit; color: inherit; }
 .status { margin-left: auto; display: flex; align-items: center; gap: 10px; }
 .pill { padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
 .pill.off { color: var(--warn); border-color: rgb(251 107 29 / 0.4); }
+button.pill { background: none; cursor: pointer; font: inherit; font-size: 12px; max-width: 340px; overflow: hidden; text-overflow: ellipsis; }
+button.pill:hover:not(:disabled) { border-color: rgb(237 240 241 / 0.3); color: var(--ink); }
+button.pill:disabled { cursor: default; }
 .live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--dim); }
 .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); }
 .live.on i { background: var(--ok); box-shadow: 0 0 0 3px rgb(30 188 115 / 0.18); }

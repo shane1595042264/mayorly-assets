@@ -120,6 +120,20 @@ A strip of frames (a pet state that moves, the coin turning) is drawn one frame 
 
 With the app checked out beside this repo, the desk also runs the app's `npm run art -- --watch`, so every passing save is in the app straight away (`--no-app` turns that off). It replaces `tf scaffold` and `tf watch` while you draw alone; they still work.
 
+### On any computer, from the website
+
+[shanejli.com/art-desk](https://shanejli.com/art-desk) is this desk, read from GitHub: every slot, every drawing and every check, on any computer or phone, the desk running or not. On a Windows computer you draw on, set it up once, in PowerShell:
+
+```powershell
+irm https://shanejli.com/art-desk/install.ps1 | iex
+```
+
+That gets Git and Node.js if they are missing (winget asks first), finds this repo on the computer or clones it to `Documents\Mayorly\mayorly-assets`, signs git in to GitHub once, makes the Art desk shortcuts and registers the `mayorly-art://` link (`launcher/`). From then on **Start** on the website starts the desk hidden, and the page turns into it, live: the same buttons, Aseprite opening on this computer.
+
+The desk keeps the clone and GitHub in step by itself (`lib/sync.mjs`; `--no-sync` turns it off). It pulls when it starts and every two minutes. **Mark done** and **Reopen** are committed and pushed to `main` straight away, through the hook like any commit. A drawing in progress (on a slot not marked done, passing or not) never goes to `main`: half a minute after your last save it goes to the branch `desk-wip`, one commit on top of `main` that is replaced every time, so the website shows it and a desk starting on another computer puts it into its `art/` to carry on (only where that computer has not drawn on the file since). The header says where the sync is; click it to sync now. Hand edits to `slots/` are left for you to commit. `desk.json` is what the website reads: the hook writes it from what is staged, like the README table.
+
+The Mac has no launcher yet: clone the repo and `npm run desk` (the sync works the same).
+
 ## The four commands
 
 ```bash
