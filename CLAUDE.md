@@ -19,6 +19,8 @@ npm run scaffold    asks "did you finish X?" about any passing-but-unclosed slot
 npm run watch       validates on every save and names the fix for any failure
 npm run done        validates, closes the GitHub issue, refreshes the tracker
 npm run next        shows the ranked queue without touching anything
+npm run frames -- <id>   a strip as one PNG per frame in work/<id>/, opened in
+                    Aseprite and stacked back into art/ on every save
 ```
 
 The queue ranking lives in `lib/queue.mjs`: `today` before `later`, then each slot's `order` (the pet, the coin, then the icons), started before untouched.
