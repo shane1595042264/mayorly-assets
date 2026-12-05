@@ -36,6 +36,8 @@ You will be guessing at cell boundaries without the grid:
 
 **View &rarr; Grid &rarr; Grid Settings**, set **16 x 16** for strips or **16 x 32** for a `char` sheet, then **View &rarr; Show Grid** (`Cmd+'`).
 
+A `pet.anim` slot (the pet's states, `pet.tomato.*`) is a **24x48** strip of two **24x24** frames stacked, the tomato at 4 to 20 in each. Set **12 x 12** there: every line is then a middle or a frame's edge. x 12 is the tomato's middle; y 12 and y 36 are the middles of the two frames; y 24 is where the first frame ends. A 16 x 16 grid crosses this canvas off centre.
+
 `npm run next` prints the cell size for any slot that has one.
 
 ## Drawing settings
