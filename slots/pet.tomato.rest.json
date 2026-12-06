@@ -8,10 +8,9 @@
       4
     ]
   },
-  "status": "open",
-  "blocks": "today",
+  "status": "done",
+  "blocks": "app",
   "brief": "A breather: a tea cup, a stretch. Calm and pleased, never tired or sad.",
   "use": "the pet during a rest",
-  "submissions": [],
-  "order": 2
+  "submissions": []
 }

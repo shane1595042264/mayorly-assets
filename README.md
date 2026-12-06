@@ -56,7 +56,7 @@ Aseprite specifics, including the three settings to get right once: **[ASEPRITE.
 ## What to draw
 
 <!-- STATUS:START -->
-**18 of 35 drawn. 14 of today's still to draw.**
+**19 of 35 drawn. 13 of today's still to draw.**
 
 | | slot | canvas | frames | max colours | when | where it shows in the app | state |
 |---|---|---|---|---|---|---|---|
@@ -67,6 +67,7 @@ Aseprite specifics, including the three settings to get right once: **[ASEPRITE.
 | &#9745; | `icon.tomato` | **16&times;16** | 1 | 12 | app | the pet, the tray and menu bar, the app icon, a tomato beside every count, the pomodoro mode in the Plus menu, the Desk tab on the phone | 5/12 colours |
 | &#9745; | `pet.tomato.couch` | **24&times;24** | 1 | 16 | app | the pet while a couch item runs | 9/16 colours |
 | &#9745; | `pet.tomato.gaming` | **24&times;24** | 1 | 16 | app | the pet in gaming mode | 9/16 colours |
+| &#9745; | `pet.tomato.rest` | **24&times;24** | 1 | 16 | app | the pet during a rest | 9/16 colours |
 | &#9745; | `pet.tomato.work` | **24&times;48** | 2 stacked | 16 | app | the pet while a focus block runs | 7/16 colours |
 | &#9745; | `prop1x1.mailtray` | **16&times;16** | 1 | 20 | app | Capture in the Plus menu, and on the desk in the shelf scene while the tray holds entries | 4/20 colours |
 | &#9745; | `prop2x2.desk.idle` | **32&times;32** | 1 | 24 | app | the desk in the shelf scene, and the empty Flow | 8/24 colours |
@@ -94,7 +95,6 @@ Aseprite specifics, including the three settings to get right once: **[ASEPRITE.
 | &#9744; | `pet.tomato.hold` | **24&times;24** | 1 | 16 | **today** | the pet while the desk is on hold | not started |
 | &#9744; | `pet.tomato.hop` | **24&times;24** | 1 | 16 | **today** | the pet's hop when the pointer reaches it | not started |
 | &#9744; | `pet.tomato.idle` | **24&times;24** | 1 | 16 | **today** | the pet while the desk is idle | not started |
-| &#9744; | `pet.tomato.rest` | **24&times;24** | 1 | 16 | **today** | the pet during a rest | canvas ready, icon.tomato placed |
 <!-- STATUS:END -->
 
 ## The app is not waiting for you
