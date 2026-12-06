@@ -56,7 +56,7 @@ Aseprite specifics, including the three settings to get right once: **[ASEPRITE.
 ## What to draw
 
 <!-- STATUS:START -->
-**20 of 35 drawn. 12 of today's still to draw.**
+**20 of 34 drawn. 11 of today's still to draw.**
 
 | | slot | canvas | frames | max colours | when | where it shows in the app | state |
 |---|---|---|---|---|---|---|---|
@@ -93,7 +93,6 @@ Aseprite specifics, including the three settings to get right once: **[ASEPRITE.
 | &#9744; | `icon.market` | **16&times;16** | 1 | 12 | **today** | the Market tab | not started |
 | &#9744; | `icon.stamp` | **16&times;16** | 1 | 12 | **today** | Clear in the Plus menu: the stamp on a finished entry | not started |
 | &#9744; | `pet.tomato.held` | **24&times;24** | 1 | 16 | **today** | the pet while you drag it | canvas ready, icon.tomato placed |
-| &#9744; | `pet.tomato.hop` | **24&times;24** | 1 | 16 | **today** | the pet's hop when the pointer reaches it | canvas ready, icon.tomato placed |
 | &#9744; | `pet.tomato.idle` | **24&times;24** | 1 | 16 | **today** | the pet while the desk is idle | canvas ready, icon.tomato placed |
 <!-- STATUS:END -->
 
