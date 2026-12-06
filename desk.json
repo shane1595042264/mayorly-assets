@@ -1,6 +1,8 @@
 {
   "about": "Every slot of the art desk, for shanejli.com/art-desk. Written by scripts/desk-state.mjs (the pre-commit hook) and the desk's sync; never edit it by hand.",
   "repo": "mayorly-assets",
+  "wip": [],
+  "base": "95cda555bb94d3573cafd768e903361ea05bb799",
   "slots": [
     {
       "id": "char.clerk.stand",
@@ -473,14 +475,14 @@
       "order": 6,
       "rank": 2,
       "status": "open",
-      "phase": "todo",
+      "phase": "blank",
       "brief": "Dangling while you drag it: arms up, legs down.",
       "use": "the pet while you drag it",
       "sketchNote": null,
       "sketch": false,
       "base": "icon.tomato",
       "bays": null,
-      "drawn": false,
+      "drawn": true,
       "checks": null
     },
     {
@@ -524,14 +526,14 @@
       "order": 5,
       "rank": 1,
       "status": "open",
-      "phase": "todo",
+      "phase": "blank",
       "brief": "Off duty: dozing, feet up. Never wilting: no dying pet.",
       "use": "the pet while the desk is idle",
       "sketchNote": null,
       "sketch": false,
       "base": "icon.tomato",
       "bays": null,
-      "drawn": false,
+      "drawn": true,
       "checks": null
     },
     {
