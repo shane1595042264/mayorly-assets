@@ -8,10 +8,9 @@
       4
     ]
   },
-  "status": "open",
-  "blocks": "today",
+  "status": "done",
+  "blocks": "app",
   "brief": "Couch time: chips, a controller, a purple TV glow. The original spec had the craftsman on the couch with chips and the TV on; this is the tomato's turn.",
   "use": "the pet while a couch item runs",
-  "submissions": [],
-  "order": 3
+  "submissions": []
 }
