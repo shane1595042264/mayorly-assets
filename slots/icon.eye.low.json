@@ -1,0 +1,29 @@
+{
+  "id": "icon.eye.low",
+  "class": "icon",
+  "status": "open",
+  "blocks": "later",
+  "brief": "The same eye with its lid half down: the last two minutes before a break. Keep its corners where they are in icon.eye, so that it only shuts.",
+  "submissions": [],
+  "sketch": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "......----......",
+    "...----------...",
+    ".--------------.",
+    "################",
+    "++++++####++++++",
+    ".+++++####+++++.",
+    "...++++##++++...",
+    "......++++......",
+    "................",
+    "................",
+    "................",
+    "................"
+  ],
+  "sketchNote": "If you like: without it icon.eye shows, and only the bar says so.",
+  "use": "the eye stat in its last two minutes, when the bar turns amber",
+  "order": 1
+}

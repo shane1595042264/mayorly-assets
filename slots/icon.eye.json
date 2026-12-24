@@ -1,0 +1,29 @@
+{
+  "id": "icon.eye",
+  "class": "icon",
+  "status": "open",
+  "blocks": "today",
+  "brief": "An eye, open, in your own western manner: wide and flat, a few straight cuts. It stands on a small black disc, so draw it light and leave the rest empty; a pupil left empty lets the black through. Use the full 16 across. Over the tomato it is seen at its own size, so a few pixels have to say it.",
+  "submissions": [],
+  "sketch": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "......++++......",
+    "...++++##++++...",
+    ".+++++####+++++.",
+    "++++++#+##++++++",
+    "++++++####++++++",
+    ".+++++####+++++.",
+    "...++++##++++...",
+    "......++++......",
+    "................",
+    "................",
+    "................",
+    "................"
+  ],
+  "sketchNote": "The + is the light part, the # the pupil. The app draws the disc and the bar round it. This one is enough: where a look below is not drawn, this one shows.",
+  "use": "the eye stat over the tomato while the eye break is on, and on its black screen, in Immersive and on the phone's Desk",
+  "order": 1
+}

@@ -1,0 +1,29 @@
+{
+  "id": "icon.eye.due",
+  "class": "icon",
+  "status": "open",
+  "blocks": "later",
+  "brief": "The same eye with an X for a pupil: used up, a break is due.",
+  "submissions": [],
+  "sketch": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "......++++......",
+    "...++++++++++...",
+    ".++++#++++#++++.",
+    "++++++#++#++++++",
+    "+++++++##+++++++",
+    ".+++++#++#+++++.",
+    "...++#++++#++...",
+    "......++++......",
+    "................",
+    "................",
+    "................",
+    "................"
+  ],
+  "sketchNote": "If you like: without it icon.eye shows, with an empty bar.",
+  "use": "the eye stat while a break is due and waits",
+  "order": 2
+}

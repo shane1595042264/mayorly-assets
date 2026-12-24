@@ -1,0 +1,29 @@
+{
+  "id": "icon.eye.rest",
+  "class": "icon",
+  "status": "open",
+  "blocks": "later",
+  "brief": "The same eye shut, at ease: a rest is filling it up again.",
+  "submissions": [],
+  "sketch": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "+..............+",
+    ".++..........++.",
+    "...++++++++++...",
+    "....+..++..+....",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................"
+  ],
+  "sketchNote": "If you like: without it icon.eye shows.",
+  "use": "the eye stat while a rest fills the bar, in blue, and on the black screen of an eye break",
+  "order": 3
+}

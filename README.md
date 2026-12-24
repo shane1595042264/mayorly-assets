@@ -56,7 +56,7 @@ Aseprite specifics, including the three settings to get right once: **[ASEPRITE.
 ## What to draw
 
 <!-- STATUS:START -->
-**20 of 34 drawn. 11 of today's still to draw.**
+**20 of 38 drawn. 12 of today's still to draw.**
 
 | | slot | canvas | frames | max colours | when | where it shows in the app | state |
 |---|---|---|---|---|---|---|---|
@@ -82,6 +82,9 @@ Aseprite specifics, including the three settings to get right once: **[ASEPRITE.
 | &#9745; | `ui9.panel.wood` | **24&times;24** | 1 | 8 | app | the frames of the Keymap and What's New screens | 3/8 colours |
 | &#9744; | `char.clerk.stand` | **16&times;32** | 1 | 24 | later | beside the shelf in the Shelf tab | not started |
 | &#9744; | `font.digits` | **72&times;8** | 1 | 4 | later | the timer, the pet's number, the coin count | not started |
+| &#9744; | `icon.eye.due` | **16&times;16** | 1 | 12 | later | the eye stat while a break is due and waits | not started |
+| &#9744; | `icon.eye.low` | **16&times;16** | 1 | 12 | later | the eye stat in its last two minutes, when the bar turns amber | not started |
+| &#9744; | `icon.eye.rest` | **16&times;16** | 1 | 12 | later | the eye stat while a rest fills the bar, in blue, and on the black screen of an eye break | not started |
 | &#9744; | `prop2x2.desk.working` | **32&times;32** | 1 | 24 | later | the desk in the shelf scene while a block runs: the lamp lit | not started |
 | &#9744; | `glyph.barbell` | **16&times;16** | 1 | 12 | **today** | everywhere EXE shows its glyph | not started |
 | &#9744; | `glyph.briefcase` | **16&times;16** | 1 | 12 | **today** | everywhere CAR shows its glyph | not started |
@@ -89,11 +92,12 @@ Aseprite specifics, including the three settings to get right once: **[ASEPRITE.
 | &#9744; | `icon.clerk` | **16&times;16** | 1 | 12 | **today** | in place of the stock AI sparkle (Capture, Ask, Calendar, Flow, What's New), and at 3x on the clerk's question card | not started |
 | &#9744; | `icon.coin.spin` | **16&times;64** | 4 stacked | 12 | **today** | every coin in flight, in and out | not started |
 | &#9744; | `icon.couch` | **16&times;16** | 1 | 12 | **today** | the Couch tile in the Plus menu, the Leisure tab, the phone's Couch tab | not started |
+| &#9744; | `icon.eye` | **16&times;16** | 1 | 12 | **today** | the eye stat over the tomato while the eye break is on, and on its black screen, in Immersive and on the phone's Desk | not started |
 | &#9744; | `icon.letter` | **16&times;16** | 1 | 12 | **today** | Capture's prompt, and an unfiled entry in the tray | not started |
 | &#9744; | `icon.market` | **16&times;16** | 1 | 12 | **today** | the Market tab | not started |
 | &#9744; | `icon.stamp` | **16&times;16** | 1 | 12 | **today** | Clear in the Plus menu: the stamp on a finished entry | not started |
-| &#9744; | `pet.tomato.held` | **24&times;24** | 1 | 16 | **today** | the pet while you drag it | canvas ready, icon.tomato placed |
-| &#9744; | `pet.tomato.idle` | **24&times;24** | 1 | 16 | **today** | the pet while the desk is idle | canvas ready, icon.tomato placed |
+| &#9744; | `pet.tomato.held` | **24&times;24** | 1 | 16 | **today** | the pet while you drag it | not started |
+| &#9744; | `pet.tomato.idle` | **24&times;24** | 1 | 16 | **today** | the pet while the desk is idle | not started |
 <!-- STATUS:END -->
 
 ## The app is not waiting for you
