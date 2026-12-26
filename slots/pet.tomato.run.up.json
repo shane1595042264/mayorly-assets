@@ -10,13 +10,13 @@
   },
   "status": "open",
   "blocks": "later",
-  "brief": "Climbing away from you: its back, the leaf in front.",
+  "brief": "Running straight up, away from you: you see its back, so no face. The legs are your other runs, seen from behind.",
   "use": "the pet while you drag it straight up",
   "poses": [
-    "one leg out",
-    "legs pass, a pixel higher",
-    "the other leg out",
-    "legs pass, a pixel higher"
+    "wide apart: one leg in front, one behind",
+    "legs together under it, a pixel higher",
+    "wide apart again, the other leg in front",
+    "legs together again, a pixel higher"
   ],
   "ms": [
     120,
@@ -25,5 +25,16 @@
     120
   ],
   "submissions": [],
-  "order": 34
+  "order": 34,
+  "like": {
+    "pet": "dewey",
+    "frames": [
+      "running-right/0",
+      "running-right/2",
+      "running-right/4",
+      "running-right/6"
+    ],
+    "say": "No Codex pet runs this way, and none is ever seen from behind. The legs go like this; over them comes the back of yours, which is your plain tomato with no face.",
+    "near": true
+  }
 }

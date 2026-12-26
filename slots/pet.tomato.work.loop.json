@@ -18,10 +18,10 @@
   "brief": "The same tomato at its keys, with more to it: hands taking turns, eyes along the line, a blink. It starts from your two frames, 1, 2, 1, 2.",
   "use": "the pet while a focus block runs, in place of the two frames of pet.tomato.work",
   "poses": [
-    "left hand down",
-    "right hand down",
-    "left hand, eyes along the line",
-    "right hand, a blink"
+    "one hand on the keys",
+    "the other hand",
+    "the first hand again",
+    "the other hand, eyes shut: a blink"
   ],
   "ms": [
     180,
@@ -30,5 +30,16 @@
     280
   ],
   "submissions": [],
-  "order": 7
+  "order": 7,
+  "like": {
+    "pet": "dewey",
+    "action": "running",
+    "frames": [
+      "running/0",
+      "running/1",
+      "running/2",
+      "running/3"
+    ],
+    "say": "A Codex pet while it works. Only the hands move, and once the eyes."
+  }
 }

@@ -10,13 +10,13 @@
   },
   "status": "open",
   "blocks": "today",
-  "brief": "Your turn: it looks at you and waits. Expectant, never cross.",
+  "brief": "Your turn: the next block waits for you to start it. It looks at you and asks. Expectant, never cross.",
   "use": "the pet when a block waits for you to start it (pet.tomato.hold until then)",
   "poses": [
-    "looks up at you",
-    "leans in, a hand up",
-    "taps a foot",
-    "settles back"
+    "looks straight at you",
+    "a hand up: over here",
+    "hands together, hoping",
+    "the other hand up"
   ],
   "ms": [
     225,
@@ -25,5 +25,16 @@
     335
   ],
   "submissions": [],
-  "order": 8
+  "order": 8,
+  "like": {
+    "pet": "hoots",
+    "action": "waiting",
+    "frames": [
+      "waiting/0",
+      "waiting/1",
+      "waiting/2",
+      "waiting/5"
+    ],
+    "say": "A Codex pet that needs you before it can go on."
+  }
 }

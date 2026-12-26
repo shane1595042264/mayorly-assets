@@ -15,13 +15,13 @@
   ],
   "status": "open",
   "blocks": "later",
-  "brief": "Your waiting tomato, with a little life. Frame 1 is the one it stands still on.",
+  "brief": "Your tomato on hold, with a little life in it. Frame 1 is the one it stands still on.",
   "use": "the pet while the desk is on hold, in place of the still one: three times, then it stands still",
   "poses": [
     "as it is",
-    "looks aside",
-    "a blink",
-    "back"
+    "looks to one side",
+    "eyes shut: a blink",
+    "as frame 1: copy it"
   ],
   "ms": [
     225,
@@ -30,5 +30,16 @@
     335
   ],
   "submissions": [],
-  "order": 32
+  "order": 32,
+  "like": {
+    "pet": "dewey",
+    "frames": [
+      "idle/0",
+      "gaze/4",
+      "idle/1",
+      "idle/0"
+    ],
+    "say": "Codex has no hold. This is a look aside and a blink, from two of its other actions.",
+    "near": true
+  }
 }

@@ -6,5 +6,9 @@
   "brief": "Your PRO ledger's glyph, a metal briefcase.",
   "use": "everywhere PRO shows its glyph",
   "submissions": [],
-  "order": 48
+  "order": 48,
+  "like": {
+    "icon": "BriefcaseMetal",
+    "say": "The stock icon the app shows until yours is there."
+  }
 }

@@ -6,5 +6,13 @@
   "brief": "The clerk standing: the mute records-keeper, vest, spectacles, ink-stained cuffs.",
   "use": "beside the shelf in the Shelf tab",
   "submissions": [],
-  "order": 61
+  "order": 61,
+  "like": {
+    "pet": "hoots",
+    "frames": [
+      "review/0"
+    ],
+    "say": "Yours is a person, not an owl. But this is the idea: spectacles, a record book, and all business.",
+    "near": true
+  }
 }

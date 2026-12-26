@@ -386,5 +386,45 @@ await t('a non-png is rejected', new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9]), SP
   for (const [name, good] of ok) { console.log(`${good ? 'ok   ' : 'FAIL '} ${name}`); good ? pass++ : fail++; }
 }
 
+// ---- examples: what each drawing should show, beside its slot
+{
+  const fs = await import('node:fs');
+  const { join } = await import('node:path');
+  const { tmpdir } = await import('node:os');
+  const { execFileSync } = await import('node:child_process');
+  const { cell, example, lettersExample } = await import('../desk/examples.js');
+  const { petNames, petSheet, sheetsIn } = await import('../lib/codexpets.mjs');
+  const { slotStates } = await import('../lib/deskstate.mjs');
+  const say = (name, good) => { console.log(`${good ? 'ok   ' : 'FAIL '} ${name}`); good ? pass++ : fail++; };
+
+  const open = (await slotStates()).filter((s) => s.phase !== 'done');
+  const none = open.filter((s) => !s.like && !s.sketch && !lettersExample(s)).map((s) => s.id);
+  say(`examples: every slot still to draw has a picture of what it should show${none.length ? `, but ${none.join(', ')}` : ''}`, !none.length);
+  const pets = open.filter((s) => s.like?.pet);
+  const bad = pets.filter((s) => (s.framed && s.like.frames.length !== s.frames) || s.like.frames.concat(s.like.face ?? []).some((r) => { const c = cell(r); return !(c.row >= 0 && c.row < 11 && c.col >= 0 && c.col < 8); })).map((s) => s.id);
+  say(`examples: one cell of the sheet for every frame${bad.length ? `, but ${bad.join(', ')}` : ''}`, pets.length > 0 && !bad.length);
+  say('examples: a look past the eighth is on the row under, a ~ is a mirror', JSON.stringify([cell('gaze/10'), cell('jumping/2~')]) === JSON.stringify([{ col: 2, row: 10, flip: false }, { col: 2, row: 4, flip: true }]));
+  const idle = pets.find((s) => s.id === 'pet.tomato.idle') ?? pets[0];
+  say('examples: a computer without the app says so and breaks nothing', example(idle, { codex: [] }, false).missing === true && example(idle, { codex: ['dewey'] }, false).one(0, 100).includes('/codex/dewey.webp'));
+
+  // The packed file they come out of, made here: a header, then the bytes, the whole sheet beside its first row.
+  const dir = fs.mkdtempSync(join(tmpdir(), 'pets-'));
+  const small = Buffer.from('RIFF0000WEBPsmall'), big = Buffer.from('RIFF0000WEBPthe whole sheet');
+  const header = Buffer.from(JSON.stringify({ files: { webview: { files: { assets: { files: { 'null-signal-spritesheet-v5.0a1b.webp': { size: small.length, offset: '0' }, 'null-signal-spritesheet-v5.ffee.webp': { size: big.length, offset: String(small.length) }, 'other.webp': { size: 4, offset: '0' } } } } } } }));
+  const padded = Math.ceil(header.length / 4) * 4;
+  const head = Buffer.alloc(16);
+  head.writeUInt32LE(4, 0); head.writeUInt32LE(padded + 8, 4); head.writeUInt32LE(padded + 4, 8); head.writeUInt32LE(header.length, 12);
+  const file = join(dir, 'webview.asar');
+  fs.writeFileSync(file, Buffer.concat([head, header, Buffer.alloc(padded - header.length), small, big]));
+  const found = sheetsIn(file);
+  const at = found.get('null-signal');
+  say('examples: the whole sheet is found in the app, not its small one', found.size === 1 && fs.readFileSync(file).subarray(at.at, at.at + at.size).equals(big));
+  fs.rmSync(dir, { recursive: true, force: true });
+  if (petNames().length) say('examples: the pets of the ChatGPT app on this computer can be read', petNames().every((n) => petSheet(n)?.length > 100_000));
+
+  const kept = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' }).split('\n').filter((f) => /\.(webp|asar)$|spritesheet/i.test(f));
+  say(`examples: none of Codex's drawings is in this repository${kept.length ? `, but ${kept.join(', ')}` : ''}`, !kept.length);
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -19,13 +19,13 @@
   ],
   "status": "open",
   "blocks": "later",
-  "brief": "Running left, down the hill, leaning back.",
+  "brief": "Your run to the left, tipped forward as if down a hill, its face down and to the left.",
   "use": "the pet while you drag it down and to the left",
   "poses": [
-    "one leg out",
-    "legs pass, a pixel higher",
-    "the other leg out",
-    "legs pass, a pixel higher"
+    "wide apart: one leg in front, one behind",
+    "legs together under it, a pixel higher",
+    "wide apart again, the other leg in front",
+    "legs together again, a pixel higher"
   ],
   "ms": [
     120,
@@ -34,5 +34,17 @@
     120
   ],
   "submissions": [],
-  "order": 39
+  "order": 39,
+  "like": {
+    "pet": "dewey",
+    "frames": [
+      "running-left/0",
+      "running-left/2",
+      "running-left/4",
+      "running-left/6"
+    ],
+    "face": "gaze/10",
+    "say": "No Codex pet runs this way, so this is two pictures put together: the legs go like this, and it looks down and to the left, as in the last one.",
+    "near": true
+  }
 }

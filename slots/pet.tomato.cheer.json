@@ -13,10 +13,10 @@
   "brief": "A jump for joy. There are four pixels of air over the tomato: use them.",
   "use": "the pet when a task is done",
   "poses": [
-    "crouches, a pixel lower and wider",
-    "off the ground, arms up",
+    "down low, a pixel lower and wider, smiling",
+    "off the ground, an arm up, mouth open",
     "as high as it goes",
-    "lands, squashed a pixel"
+    "lands, still smiling"
   ],
   "ms": [
     175,
@@ -25,5 +25,16 @@
     315
   ],
   "submissions": [],
-  "order": 10
+  "order": 10,
+  "like": {
+    "pet": "dewey",
+    "action": "review",
+    "frames": [
+      "review/0",
+      "review/1",
+      "review/2",
+      "review/3"
+    ],
+    "say": "A Codex pet when its work is finished."
+  }
 }

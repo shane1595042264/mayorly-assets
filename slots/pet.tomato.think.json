@@ -10,13 +10,13 @@
   },
   "status": "open",
   "blocks": "today",
-  "brief": "Working something out: a hand at its chin, eyes going up.",
+  "brief": "Working out what you said: a hand at its chin, frowning at it. It goes round for as long as that takes.",
   "use": "the pet while an AI reads what you said to it",
   "poses": [
-    "eyes up",
-    "a hand at its chin",
-    "eyes to the other side",
-    "a blink"
+    "a hand at its chin, eyes to one side",
+    "leans the other way, not sure",
+    "frowns: hard at it",
+    "as frame 2: copy it"
   ],
   "ms": [
     225,
@@ -25,5 +25,16 @@
     355
   ],
   "submissions": [],
-  "order": 11
+  "order": 11,
+  "like": {
+    "pet": "fireball",
+    "action": "waiting",
+    "frames": [
+      "waiting/0",
+      "waiting/1",
+      "waiting/2",
+      "waiting/1"
+    ],
+    "say": "A Codex pet with a hand at its chin."
+  }
 }

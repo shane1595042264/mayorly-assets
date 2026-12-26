@@ -6,5 +6,9 @@
   "brief": "Your CAR ledger's glyph, a briefcase.",
   "use": "everywhere CAR shows its glyph",
   "submissions": [],
-  "order": 47
+  "order": 47,
+  "like": {
+    "icon": "Briefcase",
+    "say": "The stock icon the app shows until yours is there."
+  }
 }

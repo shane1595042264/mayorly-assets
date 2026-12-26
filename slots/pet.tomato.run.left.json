@@ -19,10 +19,10 @@
   "brief": "Running to the left. Once running right is drawn, this canvas starts as that one in a mirror: put the light back on the upper left and turn the leaf the way it should trail.",
   "use": "the pet while you drag it to the left",
   "poses": [
-    "front leg reaches out, the other trails",
-    "legs pass under it, a pixel higher",
-    "the other leg reaches out",
-    "legs pass again, a pixel higher"
+    "wide apart: one leg in front, one behind",
+    "legs together under it, a pixel higher",
+    "wide apart again, the other leg in front",
+    "legs together again, a pixel higher"
   ],
   "ms": [
     120,
@@ -31,5 +31,16 @@
     120
   ],
   "submissions": [],
-  "order": 4
+  "order": 4,
+  "like": {
+    "pet": "dewey",
+    "action": "running-left",
+    "frames": [
+      "running-left/0",
+      "running-left/2",
+      "running-left/4",
+      "running-left/6"
+    ],
+    "say": "What a Codex pet does while you drag it to the left."
+  }
 }

@@ -10,13 +10,13 @@
   },
   "status": "open",
   "blocks": "today",
-  "brief": "Off duty: dozing, feet up. Never wilting: no dying pet. Almost nothing moves: a breath, one eye. Frame 1 is the one it stands still on.",
+  "brief": "Off duty: standing about, nearly asleep. Almost nothing moves: its eyes shut, it sinks a pixel, it comes up again. Your plain tomato has no face yet: give it two eyes here, and use the same ones in all the others. Never wilting: no dying pet. Frame 1 is the one it stands still on.",
   "use": "the pet while the desk is idle",
   "poses": [
-    "asleep, breath out",
-    "breath in, a pixel taller",
-    "one eye opens",
-    "asleep again"
+    "stands there, eyes open",
+    "the same, eyes shut",
+    "sinks a pixel, a pixel wider, eyes shut",
+    "up again, eyes open"
   ],
   "ms": [
     2010,
@@ -25,5 +25,16 @@
     2340
   ],
   "submissions": [],
-  "order": 2
+  "order": 2,
+  "like": {
+    "pet": "dewey",
+    "action": "idle",
+    "frames": [
+      "idle/0",
+      "idle/1",
+      "idle/4",
+      "idle/5"
+    ],
+    "say": "What a Codex pet does when nothing is going on."
+  }
 }

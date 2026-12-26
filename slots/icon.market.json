@@ -6,5 +6,9 @@
   "brief": "A market stall: an awning over a counter.",
   "use": "the Market tab",
   "submissions": [],
-  "order": 45
+  "order": 45,
+  "like": {
+    "icon": "Storefront",
+    "say": "The stock icon the app shows until yours is there."
+  }
 }

@@ -1,5 +1,6 @@
 // The art desk's page: renders what scripts/desk.mjs pushes over /events, every time a file changes.
 import { createStage } from '/alive.js';
+import { example, lettersExample, turnExamples } from '/examples.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -70,15 +71,25 @@ function tick() {
     while (at >= ms[f]) at -= ms[f++];
     if (el.f !== f) { el.f = f; el.style.backgroundPositionY = `${-f * el.dataset.step}px`; }
   }
+  turnExamples(t);
   stage.draw();
 }
 
-/** Every frame of a strip on its own, numbered as its file is, with what it is for. */
-function framesHtml(src, s) {
+/** Every frame of a strip on its own, numbered as its file is, with what it is for: the example of it, and yours under it once there is one. */
+function framesHtml(src, s, ex) {
   const { poses, ms } = s.framed;
+  const face = ex?.face ? `<figure>${ex.face(104)}<figcaption>facing like this</figcaption></figure>` : '';
   return `<div class="frames">${Array.from({ length: s.frames }, (_, f) => `
-    <figure>${src ? pic(src, s, 100, { frame: f }).html : `<div class="frame checker empty">${f + 1}</div>`}
-      <figcaption><b>${f + 1}</b>${poses?.[f] ? ` ${esc(poses[f])}` : ''}${ms ? `<span>${s.framed.turns ? '' : `${ms[f]} ms`}</span>` : ''}</figcaption></figure>`).join('')}</div>`;
+    <figure>${ex?.one ? ex.one(f, 104) : ''}${src ? pic(src, s, 100, { frame: f }).html : ex?.one ? '' : `<div class="frame checker empty">${f + 1}</div>`}
+      <figcaption><b>${f + 1}</b>${poses?.[f] ? ` ${esc(poses[f])}` : ''}${ms ? `<span>${s.framed.turns ? '' : `${ms[f]} ms`}</span>` : ''}</figcaption></figure>`).join('')}${face}</div>`;
+}
+
+/** The example of a slot, playing, and what it is. */
+function exampleHtml(ex, box) {
+  if (!ex) return '';
+  return `<div class="pane"><div class="pane-label"><span>${esc(ex.title)}</span></div>
+    <div class="pane-box">${ex.missing ? '<span class="dim">Install the ChatGPT app on this computer to see it here.</span>' : ex.all(box)}</div>
+    <span class="saved">${esc(ex.say)}</span></div>`;
 }
 
 /** The words in the box, in the letters there are; one not drawn yet is dim, in the page's own type. */
@@ -118,7 +129,8 @@ function primary(s) {
 function rowHtml(s, n) {
   const [label, cls] = PHASE[s.phase];
   const face = { 'font.upper': 'AB', 'font.lower': 'ab', 'font.digits': '25', 'font.marks': '&!' }[s.id];
-  const thumb = face && s.mtime && s.phase !== 'blank' ? `<span class="yours-thumb">${face}</span>` : s.letters ? `<span class="none">${s.letters.total}<br>letters</span>` : s.mtime && (s.phase !== 'blank' || s.base) ? pic(artUrl(s), s, 64, { play: true }).html : s.sketch ? pic(`/sketch/${s.id}.png`, s, 64).html : `<span class="none">${s.w}x${s.h}</span>`;
+  const ex = s.phase === 'todo' ? example(s, state, still) : null;
+  const thumb = ex?.all ? `<div class="thumb-ex">${ex.all(66)}</div>` : face && s.mtime && s.phase !== 'blank' ? `<span class="yours-thumb">${face}</span>` : s.letters ? `<span class="none">${s.letters.total}<br>letters</span>` : s.mtime && (s.phase !== 'blank' || s.base) ? pic(artUrl(s), s, 64, { play: true }).html : s.sketch ? pic(`/sketch/${s.id}.png`, s, 64).html : `<span class="none">${s.w}x${s.h}</span>`;
   const p = primary(s);
   // A sheet with letters still to draw has nothing wrong with it.
   const going = s.letters && s.phase === 'drawing';
@@ -188,13 +200,14 @@ function renderDetail() {
   if (!s) { $('detail').innerHTML = '<p class="dim">Pick a slot.</p>'; return; }
   const [label, cls] = PHASE[s.phase];
   const p = primary(s);
-  const box = s.letters ? 480 : s.framed ? 200 : 220;
+  const box = s.letters ? 236 : s.framed ? 200 : 220;
   const drawn = s.mtime ? pic(artUrl(s), s, box, { bays: showBays, play: true }) : null;
   const sketch = s.sketch ? pic(`/sketch/${s.id}.png`, s, box, { bays: showBays }) : null;
   const k = drawn?.k ?? sketch?.k;
   const looping = drawn && s.framed && !still;
+  const ex = example(s, state, still);
   const framesPane = s.framed
-    ? `<div class="pane wide"><div class="pane-label"><span>${s.framed.turns ? 'Each way' : 'Each frame'}</span></div><div class="pane-box">${framesHtml(drawn && artUrl(s), s)}</div></div>`
+    ? `<div class="pane wide"><div class="pane-label"><span>${s.framed.turns ? 'Each way' : 'Each frame'}${ex?.one ? drawn ? ': the example over yours' : ': what to draw' : ''}</span></div><div class="pane-box">${framesHtml(drawn && artUrl(s), s, ex)}</div></div>`
     : '';
   const fh = s.h / s.frames;
   const extra = s.framed?.extra.length
@@ -225,13 +238,16 @@ function renderDetail() {
       </div>
       <div class="d-actions">${actions}</div>
     </div>
-    <div class="stage ${sketch || framesPane ? '' : 'one'}">
+    <div class="stage ${sketch || framesPane || ex || s.id.startsWith('font.') ? '' : 'one'}">
       <div class="pane">
         <div class="pane-label"><span>Your drawing${k ? `, ${k}x` : ''}${looping ? (s.framed.turns ? ', turning round' : ', at the app\'s own speed') : ''}</span></div>
         <div class="pane-box">${drawn ? drawn.html : '<span class="dim">No canvas yet</span>'}</div>
         ${savedLine(s)}
       </div>
+      ${exampleHtml(ex, box)}
+      ${lettersExample(s)}
       ${framesPane}
+      ${ex?.others ? `<div class="pane wide"><div class="pane-label"><span>The other pets doing the same, every frame of theirs</span></div><div class="pane-box others">${ex.others}</div></div>` : ''}
       ${sketch ? `<div class="pane"><div class="pane-label"><span>The layout sketch</span>${s.bays ? `<label class="toggle" title="Outline the areas the app draws on"><input type="checkbox" id="bays" ${showBays ? 'checked' : ''}> areas</label>` : ''}</div><div class="pane-box">${sketch.html}</div></div>` : ''}
     </div>
     ${framed}

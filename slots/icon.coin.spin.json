@@ -6,5 +6,15 @@
   "brief": "Your coin turning: front, three quarter, edge, three quarter from behind. Frame 1 is your coin as it is.",
   "use": "every coin in flight, in and out",
   "submissions": [],
-  "order": 40
+  "order": 40,
+  "like": {
+    "turn": "icon.coin",
+    "wide": [
+      1,
+      0.62,
+      0.16,
+      0.62
+    ],
+    "say": "Your own coin, squeezed by the page to show the turn. Drawn, the third is its edge and the fourth its back."
+  }
 }

@@ -6,5 +6,13 @@
   "brief": "The clerk's face: the mute records-keeper, spectacles, ink on the cuffs if they fit. Head and shoulders.",
   "use": "in place of the stock AI sparkle (Capture, Ask, Calendar, Flow, What's New), and at 3x on the clerk's question card",
   "submissions": [],
-  "order": 41
+  "order": 41,
+  "like": {
+    "pet": "hoots",
+    "frames": [
+      "review/3"
+    ],
+    "say": "Yours is a person, not an owl. But this is the idea: spectacles, and all business. Only the head and shoulders of it.",
+    "near": true
+  }
 }

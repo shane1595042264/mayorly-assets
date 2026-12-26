@@ -10,13 +10,13 @@
   },
   "status": "open",
   "blocks": "today",
-  "brief": "Running to the right, seen from the side, looking where it goes. Its own legs do it: no speed lines, no dust.",
+  "brief": "Running to the right, seen from the side, looking where it goes. Your plain tomato has no legs yet: two short ones fit in the four empty pixels under it. They do it alone: no speed lines, no dust. The two higher frames give it its bounce.",
   "use": "the pet while you drag it to the right (and up or down, until those are drawn)",
   "poses": [
-    "front leg reaches out, the other trails",
-    "legs pass under it, a pixel higher",
-    "the other leg reaches out",
-    "legs pass again, a pixel higher"
+    "wide apart: one leg in front, one behind",
+    "legs together under it, a pixel higher",
+    "wide apart again, the other leg in front",
+    "legs together again, a pixel higher"
   ],
   "ms": [
     120,
@@ -25,5 +25,16 @@
     120
   ],
   "submissions": [],
-  "order": 3
+  "order": 3,
+  "like": {
+    "pet": "dewey",
+    "action": "running-right",
+    "frames": [
+      "running-right/0",
+      "running-right/2",
+      "running-right/4",
+      "running-right/6"
+    ],
+    "say": "What a Codex pet does while you drag it to the right. Theirs has eight frames; these four are the ones that make it a run."
+  }
 }

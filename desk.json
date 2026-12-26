@@ -21,6 +21,14 @@
       "use": "beside the shelf in the Shelf tab",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "hoots",
+        "frames": [
+          "review/0"
+        ],
+        "say": "Yours is a person, not an owl. But this is the idea: spectacles, a record book, and all business.",
+        "near": true
+      },
       "base": null,
       "bays": null,
       "drawn": false,
@@ -45,6 +53,7 @@
       "use": "the timer, the pet's number, the coin count, and the numbers of your own font",
       "sketchNote": null,
       "sketch": false,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": false,
@@ -74,6 +83,7 @@
       "use": "your own font: the small letters",
       "sketchNote": null,
       "sketch": false,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": false,
@@ -103,6 +113,7 @@
       "use": "your own font: the marks",
       "sketchNote": null,
       "sketch": false,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": false,
@@ -132,6 +143,7 @@
       "use": "your own font: the capitals",
       "sketchNote": null,
       "sketch": false,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": false,
@@ -156,6 +168,10 @@
       "use": "everywhere EXE shows its glyph",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "icon": "Barbell",
+        "say": "The stock icon the app shows until yours is there."
+      },
       "base": null,
       "bays": null,
       "drawn": false,
@@ -180,6 +196,10 @@
       "use": "everywhere CAR shows its glyph",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "icon": "Briefcase",
+        "say": "The stock icon the app shows until yours is there."
+      },
       "base": null,
       "bays": null,
       "drawn": false,
@@ -204,6 +224,10 @@
       "use": "everywhere PRO shows its glyph",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "icon": "BriefcaseMetal",
+        "say": "The stock icon the app shows until yours is there."
+      },
       "base": null,
       "bays": null,
       "drawn": false,
@@ -228,6 +252,14 @@
       "use": "in place of the stock AI sparkle (Capture, Ask, Calendar, Flow, What's New), and at 3x on the clerk's question card",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "hoots",
+        "frames": [
+          "review/3"
+        ],
+        "say": "Yours is a person, not an owl. But this is the idea: spectacles, and all business. Only the head and shoulders of it.",
+        "near": true
+      },
       "base": null,
       "bays": null,
       "drawn": false,
@@ -252,6 +284,7 @@
       "use": "every coin: the counter, the flights, the market prices",
       "sketchNote": null,
       "sketch": false,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": true,
@@ -287,6 +320,16 @@
       "use": "every coin in flight, in and out",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "turn": "icon.coin",
+        "wide": [
+          1,
+          0.62,
+          0.16,
+          0.62
+        ],
+        "say": "Your own coin, squeezed by the page to show the turn. Drawn, the third is its edge and the fourth its back."
+      },
       "base": null,
       "bays": null,
       "drawn": false,
@@ -311,6 +354,10 @@
       "use": "the Couch tile in the Plus menu, the Leisure tab, the phone's Couch tab",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "icon": "Couch",
+        "say": "The stock icon the app shows until yours is there."
+      },
       "base": null,
       "bays": null,
       "drawn": false,
@@ -335,6 +382,7 @@
       "use": "the eye stat over the tomato while the eye break is on, and on its black screen, in Immersive and on the phone's Desk",
       "sketchNote": "The + is the light part, the # the pupil. The app draws the disc and the bar round it. This one is enough: where a look below is not drawn, this one shows.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": false,
@@ -359,6 +407,7 @@
       "use": "the eye stat while a break is due and waits",
       "sketchNote": "If you like: without it icon.eye shows, with an empty bar.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": false,
@@ -383,6 +432,7 @@
       "use": "the eye stat in its last two minutes, when the bar turns amber",
       "sketchNote": "If you like: without it icon.eye shows, and only the bar says so.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": false,
@@ -407,6 +457,7 @@
       "use": "the eye stat while a rest fills the bar, in blue, and on the black screen of an eye break",
       "sketchNote": "If you like: without it icon.eye shows.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": false,
@@ -431,6 +482,7 @@
       "use": "the spines on the shelf in the Shelf tab, the Ledgers tab on the phone",
       "sketchNote": "The spine: a 6-wide, 13-tall upright rectangle. Two label bands. Draw it in neutral brown; the game tints each ledger a different hue.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": true,
@@ -460,6 +512,7 @@
       "use": "the spine of a hand-written ledger on the shelf, and its lock on the Shelf tab's cards",
       "sketchNote": "The closed spine, darker leather, with a clasp poking out the right side. Same size and position as the plain spine so the shelf stays even.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": true,
@@ -489,6 +542,7 @@
       "use": "the Ledgers tab on the phone while it is open",
       "sketchNote": "Lying open, seen from above. Two pages with a gutter, a few text lines, the cover showing underneath.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": true,
@@ -518,6 +572,7 @@
       "use": "Capture's prompt, and an unfiled entry in the tray",
       "sketchNote": "An envelope seen from the front, flap folded down to a wax seal (the =) in the middle.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": false,
@@ -542,6 +597,10 @@
       "use": "the Market tab",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "icon": "Storefront",
+        "say": "The stock icon the app shows until yours is there."
+      },
       "base": null,
       "bays": null,
       "drawn": false,
@@ -566,6 +625,7 @@
       "use": "Clear in the Plus menu: the stamp on a finished entry",
       "sketchNote": "A rubber stamp: round wooden knob, thin neck, brass plate (the =), dark rubber underneath.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": false,
@@ -590,6 +650,7 @@
       "use": "the pet, the tray and menu bar, the app icon, a tomato beside every count, the pomodoro mode in the Plus menu, the Desk tab on the phone",
       "sketchNote": "A round tomato with a small stem and leaves on top, highlight top-left, shadow bottom-right.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": true,
@@ -617,10 +678,10 @@
           315
         ],
         "poses": [
-          "crouches, a pixel lower and wider",
-          "off the ground, arms up",
+          "down low, a pixel lower and wider, smiling",
+          "off the ground, an arm up, mouth open",
           "as high as it goes",
-          "lands, squashed a pixel"
+          "lands, still smiling"
         ],
         "turns": false
       },
@@ -635,6 +696,17 @@
       "use": "the pet when a task is done",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "dewey",
+        "action": "review",
+        "frames": [
+          "review/0",
+          "review/1",
+          "review/2",
+          "review/3"
+        ],
+        "say": "A Codex pet when its work is finished."
+      },
       "base": "icon.tomato",
       "bays": null,
       "drawn": false,
@@ -659,6 +731,7 @@
       "use": "the pet while a couch item runs",
       "sketchNote": null,
       "sketch": false,
+      "like": null,
       "base": "icon.tomato",
       "bays": null,
       "drawn": true,
@@ -687,9 +760,9 @@
         ],
         "poses": [
           "as it is",
-          "a hand goes down",
-          "up to its mouth",
-          "chews"
+          "an arm comes out with a cup",
+          "the cup at its mouth",
+          "the arm is back, eyes shut: good"
         ],
         "turns": false
       },
@@ -700,10 +773,21 @@
       "rank": 30,
       "status": "open",
       "phase": "todo",
-      "brief": "Your tomato on its couch: a handful of popcorn, a laugh. Frame 1 can stay as it is.",
+      "brief": "Your tomato in its armchair, having a drink, or popcorn. Only an arm comes out; the chair never moves. Frame 1 can stay as it is.",
       "use": "the pet while a couch item runs, in place of the still one",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "hoots",
+        "frames": [
+          "running/0",
+          "running/1",
+          "running/2",
+          "running/4"
+        ],
+        "say": "Codex has no couch. This is the owl at work, having a sip: the arm goes out, up to its mouth, and back.",
+        "near": true
+      },
       "base": "pet.tomato.couch",
       "bays": null,
       "drawn": false,
@@ -728,6 +812,7 @@
       "use": "the pet in gaming mode",
       "sketchNote": null,
       "sketch": false,
+      "like": null,
       "base": "icon.tomato",
       "bays": null,
       "drawn": true,
@@ -762,9 +847,9 @@
         ],
         "poses": [
           "as it is",
-          "a pixel down",
-          "as it is",
-          "a pixel to the side"
+          "a pixel lower: a nod",
+          "as frame 1: copy it",
+          "as frame 2: copy it"
         ],
         "turns": false
       },
@@ -775,10 +860,21 @@
       "rank": 32,
       "status": "open",
       "phase": "todo",
-      "brief": "Your tomato in its headset, nodding along. Frame 1 is the one it stands still on.",
+      "brief": "Your tomato in its headset, nodding to the beat. Headset and all goes down a pixel, and up. Frame 1 is the one it stands still on.",
       "use": "the pet in gaming mode, in place of the still one: three times, then it stands still",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "dewey",
+        "frames": [
+          "idle/3",
+          "idle/4",
+          "idle/3",
+          "idle/4"
+        ],
+        "say": "Codex has no headset. This only shows the nod: up, down, up, down.",
+        "near": true
+      },
       "base": "pet.tomato.gaming",
       "bays": null,
       "drawn": false,
@@ -799,8 +895,8 @@
           500
         ],
         "poses": [
-          "legs swing left",
-          "legs swing right"
+          "arms up, legs swing left",
+          "arms up, legs swing right"
         ],
         "turns": false
       },
@@ -811,10 +907,19 @@
       "rank": 5,
       "status": "open",
       "phase": "todo",
-      "brief": "Dangling from the pointer: arms up, legs swinging one way, then the other.",
+      "brief": "Picked up and dangling: arms up, feet off the ground, legs swinging one way, then the other.",
       "use": "the pet picked up and not going anywhere (and dragged, until running is drawn)",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "codex",
+        "frames": [
+          "jumping/2",
+          "jumping/2~"
+        ],
+        "say": "Codex has no picture for being held. This is the top of its jump, then the same in a mirror: it hangs, and its legs swing.",
+        "near": true
+      },
       "base": "icon.tomato",
       "bays": null,
       "drawn": false,
@@ -839,6 +944,7 @@
       "use": "the pet while the desk is on hold",
       "sketchNote": null,
       "sketch": false,
+      "like": null,
       "base": "icon.tomato",
       "bays": null,
       "drawn": true,
@@ -867,9 +973,9 @@
         ],
         "poses": [
           "as it is",
-          "looks aside",
-          "a blink",
-          "back"
+          "looks to one side",
+          "eyes shut: a blink",
+          "as frame 1: copy it"
         ],
         "turns": false
       },
@@ -880,10 +986,21 @@
       "rank": 31,
       "status": "open",
       "phase": "todo",
-      "brief": "Your waiting tomato, with a little life. Frame 1 is the one it stands still on.",
+      "brief": "Your tomato on hold, with a little life in it. Frame 1 is the one it stands still on.",
       "use": "the pet while the desk is on hold, in place of the still one: three times, then it stands still",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "dewey",
+        "frames": [
+          "idle/0",
+          "gaze/4",
+          "idle/1",
+          "idle/0"
+        ],
+        "say": "Codex has no hold. This is a look aside and a blink, from two of its other actions.",
+        "near": true
+      },
       "base": "pet.tomato.hold",
       "bays": null,
       "drawn": false,
@@ -906,10 +1023,10 @@
           2340
         ],
         "poses": [
-          "asleep, breath out",
-          "breath in, a pixel taller",
-          "one eye opens",
-          "asleep again"
+          "stands there, eyes open",
+          "the same, eyes shut",
+          "sinks a pixel, a pixel wider, eyes shut",
+          "up again, eyes open"
         ],
         "turns": false
       },
@@ -920,10 +1037,21 @@
       "rank": 1,
       "status": "open",
       "phase": "todo",
-      "brief": "Off duty: dozing, feet up. Never wilting: no dying pet. Almost nothing moves: a breath, one eye. Frame 1 is the one it stands still on.",
+      "brief": "Off duty: standing about, nearly asleep. Almost nothing moves: its eyes shut, it sinks a pixel, it comes up again. Your plain tomato has no face yet: give it two eyes here, and use the same ones in all the others. Never wilting: no dying pet. Frame 1 is the one it stands still on.",
       "use": "the pet while the desk is idle",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "dewey",
+        "action": "idle",
+        "frames": [
+          "idle/0",
+          "idle/1",
+          "idle/4",
+          "idle/5"
+        ],
+        "say": "What a Codex pet does when nothing is going on."
+      },
       "base": "icon.tomato",
       "bays": null,
       "drawn": false,
@@ -968,10 +1096,25 @@
       "rank": 4,
       "status": "open",
       "phase": "todo",
-      "brief": "Eyes, and maybe the leaf, turned eight ways, clockwise from straight up. The body stays where it is in all eight, or it will shake as the pointer goes round.",
+      "brief": "It looks at your pointer, eight ways, clockwise from straight up. Move the face that way on the body, or the leaf star if you give it no face. The outline stays where it is in all eight, or it will shake as the pointer goes round.",
       "use": "the pet while the pointer is near it: it looks at it",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "dewey",
+        "action": "gaze",
+        "frames": [
+          "gaze/0",
+          "gaze/2",
+          "gaze/4",
+          "gaze/6",
+          "gaze/8",
+          "gaze/10",
+          "gaze/12",
+          "gaze/14"
+        ],
+        "say": "How a Codex pet looks at your pointer: the body stays, the face moves. Theirs looks sixteen ways; yours needs these eight."
+      },
       "base": "icon.tomato",
       "bays": null,
       "drawn": false,
@@ -994,10 +1137,10 @@
           380
         ],
         "poses": [
-          "eyes wide",
-          "eyes shut, a wince",
-          "a shrug, hands out",
-          "a small smile back"
+          "oh no: eyes wide, hands at its mouth",
+          "a wince, eyes squeezed shut",
+          "hands out: a shrug",
+          "the same shrug, smiling"
         ],
         "turns": false
       },
@@ -1008,10 +1151,20 @@
       "rank": 11,
       "status": "open",
       "phase": "todo",
-      "brief": "A wince and a shrug, then all right again. Never wilting, never hurt: nothing in Mayorly punishes.",
+      "brief": "Something did not work: a fright, a wince, a shrug, and all right again. Never wilting, never hurt: nothing in Mayorly punishes.",
       "use": "the pet when something did not work: a shortcut another app holds, no coin for the couch",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "fireball",
+        "frames": [
+          "failed/1",
+          "failed/3",
+          "waiting/3",
+          "waiting/5"
+        ],
+        "say": "The first two are a Codex pet when something failed. Theirs stays sad; yours shrugs it off, so the last two are from another of its actions."
+      },
       "base": "icon.tomato",
       "bays": null,
       "drawn": false,
@@ -1034,10 +1187,10 @@
           335
         ],
         "poses": [
-          "looks up at you",
-          "leans in, a hand up",
-          "taps a foot",
-          "settles back"
+          "looks straight at you",
+          "a hand up: over here",
+          "hands together, hoping",
+          "the other hand up"
         ],
         "turns": false
       },
@@ -1048,10 +1201,21 @@
       "rank": 7,
       "status": "open",
       "phase": "todo",
-      "brief": "Your turn: it looks at you and waits. Expectant, never cross.",
+      "brief": "Your turn: the next block waits for you to start it. It looks at you and asks. Expectant, never cross.",
       "use": "the pet when a block waits for you to start it (pet.tomato.hold until then)",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "hoots",
+        "action": "waiting",
+        "frames": [
+          "waiting/0",
+          "waiting/1",
+          "waiting/2",
+          "waiting/5"
+        ],
+        "say": "A Codex pet that needs you before it can go on."
+      },
       "base": "icon.tomato",
       "bays": null,
       "drawn": false,
@@ -1076,6 +1240,7 @@
       "use": "the pet during a rest",
       "sketchNote": null,
       "sketch": false,
+      "like": null,
       "base": "icon.tomato",
       "bays": null,
       "drawn": true,
@@ -1104,9 +1269,9 @@
         ],
         "poses": [
           "as it is",
-          "breath in",
-          "fullest",
-          "breath out"
+          "breathes out: a pixel lower, a pixel wider",
+          "stays down: copy frame 2",
+          "up again: copy frame 1"
         ],
         "turns": false
       },
@@ -1117,10 +1282,21 @@
       "rank": 29,
       "status": "open",
       "phase": "todo",
-      "brief": "Your resting tomato, breathing. Frame 1 can stay as it is.",
+      "brief": "Your resting tomato in its mask, breathing. Frame 1 can stay as it is.",
       "use": "the pet during a rest, in place of the still one",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "dewey",
+        "frames": [
+          "idle/1",
+          "idle/4",
+          "idle/4",
+          "idle/1"
+        ],
+        "say": "Codex has no rest. This is its idle, asleep on its feet: down, and up again. That small is enough.",
+        "near": true
+      },
       "base": "pet.tomato.rest",
       "bays": null,
       "drawn": false,
@@ -1143,10 +1319,10 @@
           120
         ],
         "poses": [
-          "one leg out",
-          "legs pass, a pixel higher",
-          "the other leg out",
-          "legs pass, a pixel higher"
+          "wide apart: one leg in front, one behind",
+          "legs together under it, a pixel higher",
+          "wide apart again, the other leg in front",
+          "legs together again, a pixel higher"
         ],
         "turns": false
       },
@@ -1157,10 +1333,22 @@
       "rank": 34,
       "status": "open",
       "phase": "todo",
-      "brief": "Coming at you: face on, feet first.",
+      "brief": "Running straight down, at you: face on, feet first. The legs are your other runs, seen from the front.",
       "use": "the pet while you drag it straight down",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "dewey",
+        "frames": [
+          "running-right/0",
+          "running-right/2",
+          "running-right/4",
+          "running-right/6"
+        ],
+        "face": "gaze/8",
+        "say": "No Codex pet runs this way, so this is two pictures put together: the legs go like this, and it looks at you, down, as in the last one.",
+        "near": true
+      },
       "base": "icon.tomato",
       "bays": null,
       "drawn": false,
@@ -1183,10 +1371,10 @@
           120
         ],
         "poses": [
-          "one leg out",
-          "legs pass, a pixel higher",
-          "the other leg out",
-          "legs pass, a pixel higher"
+          "wide apart: one leg in front, one behind",
+          "legs together under it, a pixel higher",
+          "wide apart again, the other leg in front",
+          "legs together again, a pixel higher"
         ],
         "turns": false
       },
@@ -1197,10 +1385,22 @@
       "rank": 38,
       "status": "open",
       "phase": "todo",
-      "brief": "Running left, down the hill, leaning back.",
+      "brief": "Your run to the left, tipped forward as if down a hill, its face down and to the left.",
       "use": "the pet while you drag it down and to the left",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "dewey",
+        "frames": [
+          "running-left/0",
+          "running-left/2",
+          "running-left/4",
+          "running-left/6"
+        ],
+        "face": "gaze/10",
+        "say": "No Codex pet runs this way, so this is two pictures put together: the legs go like this, and it looks down and to the left, as in the last one.",
+        "near": true
+      },
       "base": "icon.tomato",
       "bays": null,
       "drawn": false,
@@ -1223,10 +1423,10 @@
           120
         ],
         "poses": [
-          "one leg out",
-          "legs pass, a pixel higher",
-          "the other leg out",
-          "legs pass, a pixel higher"
+          "wide apart: one leg in front, one behind",
+          "legs together under it, a pixel higher",
+          "wide apart again, the other leg in front",
+          "legs together again, a pixel higher"
         ],
         "turns": false
       },
@@ -1237,10 +1437,22 @@
       "rank": 37,
       "status": "open",
       "phase": "todo",
-      "brief": "Running right, down the hill, leaning back.",
+      "brief": "Your run to the right, tipped forward as if down a hill, its face down and to the right.",
       "use": "the pet while you drag it down and to the right",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "dewey",
+        "frames": [
+          "running-right/0",
+          "running-right/2",
+          "running-right/4",
+          "running-right/6"
+        ],
+        "face": "gaze/6",
+        "say": "No Codex pet runs this way, so this is two pictures put together: the legs go like this, and it looks down and to the right, as in the last one.",
+        "near": true
+      },
       "base": "icon.tomato",
       "bays": null,
       "drawn": false,
@@ -1263,10 +1475,10 @@
           120
         ],
         "poses": [
-          "front leg reaches out, the other trails",
-          "legs pass under it, a pixel higher",
-          "the other leg reaches out",
-          "legs pass again, a pixel higher"
+          "wide apart: one leg in front, one behind",
+          "legs together under it, a pixel higher",
+          "wide apart again, the other leg in front",
+          "legs together again, a pixel higher"
         ],
         "turns": false
       },
@@ -1281,6 +1493,17 @@
       "use": "the pet while you drag it to the left",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "dewey",
+        "action": "running-left",
+        "frames": [
+          "running-left/0",
+          "running-left/2",
+          "running-left/4",
+          "running-left/6"
+        ],
+        "say": "What a Codex pet does while you drag it to the left."
+      },
       "base": "icon.tomato",
       "bays": null,
       "drawn": false,
@@ -1303,10 +1526,10 @@
           120
         ],
         "poses": [
-          "front leg reaches out, the other trails",
-          "legs pass under it, a pixel higher",
-          "the other leg reaches out",
-          "legs pass again, a pixel higher"
+          "wide apart: one leg in front, one behind",
+          "legs together under it, a pixel higher",
+          "wide apart again, the other leg in front",
+          "legs together again, a pixel higher"
         ],
         "turns": false
       },
@@ -1317,10 +1540,21 @@
       "rank": 2,
       "status": "open",
       "phase": "todo",
-      "brief": "Running to the right, seen from the side, looking where it goes. Its own legs do it: no speed lines, no dust.",
+      "brief": "Running to the right, seen from the side, looking where it goes. Your plain tomato has no legs yet: two short ones fit in the four empty pixels under it. They do it alone: no speed lines, no dust. The two higher frames give it its bounce.",
       "use": "the pet while you drag it to the right (and up or down, until those are drawn)",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "dewey",
+        "action": "running-right",
+        "frames": [
+          "running-right/0",
+          "running-right/2",
+          "running-right/4",
+          "running-right/6"
+        ],
+        "say": "What a Codex pet does while you drag it to the right. Theirs has eight frames; these four are the ones that make it a run."
+      },
       "base": "icon.tomato",
       "bays": null,
       "drawn": false,
@@ -1343,10 +1577,10 @@
           120
         ],
         "poses": [
-          "one leg out",
-          "legs pass, a pixel higher",
-          "the other leg out",
-          "legs pass, a pixel higher"
+          "wide apart: one leg in front, one behind",
+          "legs together under it, a pixel higher",
+          "wide apart again, the other leg in front",
+          "legs together again, a pixel higher"
         ],
         "turns": false
       },
@@ -1357,10 +1591,21 @@
       "rank": 33,
       "status": "open",
       "phase": "todo",
-      "brief": "Climbing away from you: its back, the leaf in front.",
+      "brief": "Running straight up, away from you: you see its back, so no face. The legs are your other runs, seen from behind.",
       "use": "the pet while you drag it straight up",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "dewey",
+        "frames": [
+          "running-right/0",
+          "running-right/2",
+          "running-right/4",
+          "running-right/6"
+        ],
+        "say": "No Codex pet runs this way, and none is ever seen from behind. The legs go like this; over them comes the back of yours, which is your plain tomato with no face.",
+        "near": true
+      },
       "base": "icon.tomato",
       "bays": null,
       "drawn": false,
@@ -1383,10 +1628,10 @@
           120
         ],
         "poses": [
-          "one leg out",
-          "legs pass, a pixel higher",
-          "the other leg out",
-          "legs pass, a pixel higher"
+          "wide apart: one leg in front, one behind",
+          "legs together under it, a pixel higher",
+          "wide apart again, the other leg in front",
+          "legs together again, a pixel higher"
         ],
         "turns": false
       },
@@ -1397,10 +1642,22 @@
       "rank": 36,
       "status": "open",
       "phase": "todo",
-      "brief": "Running left, tipped up the hill.",
+      "brief": "Your run to the left, tipped back as if up a hill, its face up and to the left.",
       "use": "the pet while you drag it up and to the left",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "dewey",
+        "frames": [
+          "running-left/0",
+          "running-left/2",
+          "running-left/4",
+          "running-left/6"
+        ],
+        "face": "gaze/14",
+        "say": "No Codex pet runs this way, so this is two pictures put together: the legs go like this, and it looks up and to the left, as in the last one.",
+        "near": true
+      },
       "base": "icon.tomato",
       "bays": null,
       "drawn": false,
@@ -1423,10 +1680,10 @@
           120
         ],
         "poses": [
-          "one leg out",
-          "legs pass, a pixel higher",
-          "the other leg out",
-          "legs pass, a pixel higher"
+          "wide apart: one leg in front, one behind",
+          "legs together under it, a pixel higher",
+          "wide apart again, the other leg in front",
+          "legs together again, a pixel higher"
         ],
         "turns": false
       },
@@ -1437,10 +1694,22 @@
       "rank": 35,
       "status": "open",
       "phase": "todo",
-      "brief": "Running right, tipped up the hill.",
+      "brief": "Your run to the right, tipped back as if up a hill, its face up and to the right.",
       "use": "the pet while you drag it up and to the right",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "dewey",
+        "frames": [
+          "running-right/0",
+          "running-right/2",
+          "running-right/4",
+          "running-right/6"
+        ],
+        "face": "gaze/2",
+        "say": "No Codex pet runs this way, so this is two pictures put together: the legs go like this, and it looks up and to the right, as in the last one.",
+        "near": true
+      },
       "base": "icon.tomato",
       "bays": null,
       "drawn": false,
@@ -1463,10 +1732,10 @@
           355
         ],
         "poses": [
-          "eyes up",
-          "a hand at its chin",
-          "eyes to the other side",
-          "a blink"
+          "a hand at its chin, eyes to one side",
+          "leans the other way, not sure",
+          "frowns: hard at it",
+          "as frame 2: copy it"
         ],
         "turns": false
       },
@@ -1477,10 +1746,21 @@
       "rank": 10,
       "status": "open",
       "phase": "todo",
-      "brief": "Working something out: a hand at its chin, eyes going up.",
+      "brief": "Working out what you said: a hand at its chin, frowning at it. It goes round for as long as that takes.",
       "use": "the pet while an AI reads what you said to it",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "fireball",
+        "action": "waiting",
+        "frames": [
+          "waiting/0",
+          "waiting/1",
+          "waiting/2",
+          "waiting/1"
+        ],
+        "say": "A Codex pet with a hand at its chin."
+      },
       "base": "icon.tomato",
       "bays": null,
       "drawn": false,
@@ -1504,9 +1784,9 @@
         ],
         "poses": [
           "arm at its side",
-          "arm up",
-          "hand to the right",
-          "hand to the left"
+          "arm half way up",
+          "hand high",
+          "hand out to the side"
         ],
         "turns": false
       },
@@ -1521,6 +1801,17 @@
       "use": "the pet as Mayorly opens, and when a block has ended and the next one waits for you",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "dewey",
+        "action": "waving",
+        "frames": [
+          "waving/0",
+          "waving/1",
+          "waving/2",
+          "waving/3"
+        ],
+        "say": "A Codex pet's hello. Nothing moves but the arm."
+      },
       "base": "icon.tomato",
       "bays": null,
       "drawn": false,
@@ -1551,6 +1842,7 @@
       "use": "the pet while a focus block runs",
       "sketchNote": null,
       "sketch": false,
+      "like": null,
       "base": "icon.tomato",
       "bays": null,
       "drawn": true,
@@ -1578,10 +1870,10 @@
           280
         ],
         "poses": [
-          "left hand down",
-          "right hand down",
-          "left hand, eyes along the line",
-          "right hand, a blink"
+          "one hand on the keys",
+          "the other hand",
+          "the first hand again",
+          "the other hand, eyes shut: a blink"
         ],
         "turns": false
       },
@@ -1596,6 +1888,17 @@
       "use": "the pet while a focus block runs, in place of the two frames of pet.tomato.work",
       "sketchNote": null,
       "sketch": false,
+      "like": {
+        "pet": "dewey",
+        "action": "running",
+        "frames": [
+          "running/0",
+          "running/1",
+          "running/2",
+          "running/3"
+        ],
+        "say": "A Codex pet while it works. Only the hands move, and once the eyes."
+      },
       "base": "pet.tomato.work",
       "bays": null,
       "drawn": false,
@@ -1620,6 +1923,7 @@
       "use": "Capture in the Plus menu, and on the desk in the shelf scene while the tray holds entries",
       "sketchNote": "A shallow wooden in-tray with three letters stacked in it, each offset a little. Two small feet.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": true,
@@ -1649,6 +1953,7 @@
       "use": "the desk in the shelf scene, and the empty Flow",
       "sketchNote": "Heavy desk from the front: an unlit lamp on the left, a closed journal on the top, two drawers with handles, legs to the anchor row.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": true,
@@ -1678,6 +1983,7 @@
       "use": "the desk in the shelf scene while a block runs: the lamp lit",
       "sketchNote": "The idle desk with the lamp lit (glow in the shade, a halo below it) and the journal open to two pages. Everything else identical, so the swap does not jump.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": false,
@@ -1702,6 +2008,7 @@
       "use": "the Shelf tab: your ledgers stand on it as spines, up to the nine it holds",
       "sketchNote": "A layout, not a design. The yellow blocks are your ledger spines, placed by the game three per shelf, bottom left of each bay: never draw them. The three bays behind them (the flat dark panels, 26 wide by 15 tall) are the only pixels that belong to the game: keep each one a plain back panel, fully opaque, at most 3 colours. Everything else is yours. Want a fatter frame or a taller crown? Shrink or move the bays in the slot file and keep each one at least 22 wide by 14 tall; the validator checks both.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": {
         "holds": "icon.ledger.closed",
@@ -1759,6 +2066,7 @@
       "use": "the Shelf tab: the ledger you point at or pick, out of the shelf and open beside it, with its name and numbers written on the pages",
       "sketchNote": "A layout, not a design. The yellow blocks are the two pages the game writes on (24 wide by 33 tall each, from (5,6) and (35,6)): keep each one plain light paper, fully opaque, at most 3 colours, so dark words read on it. Everything around them is yours: the cover (o), the paper's edges and the gutter (+ and -), the stack of pages under them. Want a fatter cover or a curl at the page corners? Move or shrink the pages in this slot file, keep each at least 24 by 31, and the app follows.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": {
         "holds": "the ledger's words",
@@ -1810,6 +2118,7 @@
       "use": "the floor of the shelf scene",
       "sketchNote": "Four planks, four rows each: light edge, two mid rows, shadow edge. The # is the end seam between boards, staggered so the tile repeats without a visible grid.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": true,
@@ -1839,6 +2148,7 @@
       "use": "the path through the Leisure tab's band",
       "sketchNote": null,
       "sketch": false,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": true,
@@ -1868,6 +2178,7 @@
       "use": "the band along the top of the Leisure tab",
       "sketchNote": null,
       "sketch": false,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": true,
@@ -1897,6 +2208,7 @@
       "use": "the wall of the shelf scene",
       "sketchNote": "Fourteen rows of plaster with a few lighter specks, then a two-row skirting board at the bottom. Only tiles left to right.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": true,
@@ -1926,6 +2238,7 @@
       "use": "the frame of the clerk's question card",
       "sketchNote": "A nine-slice, same cuts as the wood panel, lighter because every journal entry is read on top of it. Outline, a mid inner border, then a flat fill. The four = dots are MARKERS showing the corners of the 8x8 centre that stretches the most. Do not paint them. Keep everything inside that square one flat colour or it smears when stretched.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": true,
@@ -1961,6 +2274,7 @@
       "use": "the frames of the Keymap and What's New screens",
       "sketchNote": "A nine-slice: the game cuts this 24x24 along the 8px lines into four corners (never stretch), four edges (stretch one way) and a centre (stretches both ways), then builds HUD chips and menus of any size from it. Outline, a light inner border, then a flat fill. The four = dots are MARKERS showing the corners of the 8x8 centre that stretches the most. Do not paint them. Keep everything inside that square one flat colour or it smears when stretched.",
       "sketch": true,
+      "like": null,
       "base": null,
       "bays": null,
       "drawn": true,

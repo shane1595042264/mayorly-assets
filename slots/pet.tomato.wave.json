@@ -14,9 +14,9 @@
   "use": "the pet as Mayorly opens, and when a block has ended and the next one waits for you",
   "poses": [
     "arm at its side",
-    "arm up",
-    "hand to the right",
-    "hand to the left"
+    "arm half way up",
+    "hand high",
+    "hand out to the side"
   ],
   "ms": [
     140,
@@ -25,5 +25,16 @@
     280
   ],
   "submissions": [],
-  "order": 9
+  "order": 9,
+  "like": {
+    "pet": "dewey",
+    "action": "waving",
+    "frames": [
+      "waving/0",
+      "waving/1",
+      "waving/2",
+      "waving/3"
+    ],
+    "say": "A Codex pet's hello. Nothing moves but the arm."
+  }
 }

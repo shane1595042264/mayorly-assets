@@ -6,5 +6,9 @@
   "brief": "Your EXE ledger's glyph, a barbell.",
   "use": "everywhere EXE shows its glyph",
   "submissions": [],
-  "order": 46
+  "order": 46,
+  "like": {
+    "icon": "Barbell",
+    "say": "The stock icon the app shows until yours is there."
+  }
 }

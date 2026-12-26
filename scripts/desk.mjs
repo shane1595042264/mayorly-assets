@@ -36,6 +36,7 @@ import { format } from 'node:util';
 import { isUntouched, loadPalette } from '../lib/validate.mjs';
 import { checkSlot } from '../lib/check.mjs';
 import { isBaseOnly, newCanvas } from '../lib/base.mjs';
+import { petNames, petSheet } from '../lib/codexpets.mjs';
 import { FONT_SLOTS, NEEDED, buildFont, loadFont } from '../lib/font.mjs';
 import { extraFrames, frameFile, isFramed, syncFrames, watchFrames } from '../lib/frames.mjs';
 import { loadQueue } from '../lib/queue.mjs';
@@ -52,6 +53,8 @@ const args = process.argv.slice(2);
 /** The app beside this repo, whatever its folder is called: `app` on the PC, `Mayorly` on the Mac. */
 const APP = [process.env.MAYORLY_APP, '../app', '../Mayorly', '../mayorly-app'].filter(Boolean).map((p) => resolve(root, p)).find((p) => existsSync(join(p, 'scripts', 'art.mjs'))) ?? resolve(root, '..', 'app');
 const APP_ART = join(APP, 'src', 'renderer', 'src', 'assets', 'art');
+/** The stock icons the app shows until one is drawn, where the app is beside this repo with its packages in. */
+const STOCK = join(APP, 'node_modules', '@phosphor-icons', 'react', 'dist', 'defs');
 const withApp = !args.includes('--no-app') && existsSync(join(APP, 'scripts', 'art.mjs'));
 const IDLE_MS = args.includes('--quit-idle') ? 10 * 60_000 : 0;
 const logFile = args.includes('--log') ? args[args.indexOf('--log') + 1] : null;
@@ -97,7 +100,7 @@ async function snapshot() {
   });
   const font = await fontState();
   const syncState = sync ? { ...sync.status } : { on: false, state: 'off', message: 'started with --no-sync', at: null, wip: [] };
-  return { at: Date.now(), host: hostname(), working, aseprite: !!findAseprite(), app: withApp, sync: syncState, font, slots };
+  return { at: Date.now(), host: hostname(), working, aseprite: !!findAseprite(), app: withApp, sync: syncState, font, codex: petNames(), stock: existsSync(STOCK), slots };
 }
 
 /** The founder's font as far as it is drawn: how many letters, what the app still waits for, and when it last changed. */
@@ -281,8 +284,8 @@ function reopen(id) {
 
 const TYPES = { '.ttf': 'font/ttf', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png' };
 
-function send(res, status, body, type = 'application/json; charset=utf-8') {
-  res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store' });
+function send(res, status, body, type = 'application/json; charset=utf-8', cache = 'no-store') {
+  res.writeHead(status, { 'content-type': type, 'cache-control': cache });
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 }
 
@@ -349,6 +352,20 @@ const server = createServer(async (req, res) => {
       const f = `sketches/${m[1]}.sketch.png`;
       if (!existsSync(f) || statSync(f).mtimeMs < statSync(`slots/${m[1]}.json`).mtimeMs) await renderSketch(found.slot, found.classes);
       return send(res, 200, readFileSync(f), TYPES['.png']);
+    }
+    // An example for the page alone: a sheet of Codex's pets out of the ChatGPT app here, or a stock icon out of our own.
+    m = /^\/codex\/([a-z-]+)\.webp$/.exec(path);
+    if (req.method === 'GET' && m) {
+      // OpenAI's drawings: for this desk's own page, never another's, the website's included.
+      if (req.headers['sec-fetch-site'] ? req.headers['sec-fetch-site'] !== 'same-origin' : req.headers.origin && req.headers.origin !== URL_) return send(res, 403, { error: 'only for the desk itself' });
+      const sheet = petSheet(m[1]);
+      return sheet ? send(res, 200, sheet, 'image/webp', 'private, max-age=3600') : send(res, 404, { error: 'no such pet here' });
+    }
+    m = /^\/stock\/(\w+)\.svg$/.exec(path);
+    if (req.method === 'GET' && m) {
+      const f = join(STOCK, `${m[1]}.es.js`);
+      const d = existsSync(f) ? /"regular",[\s\S]*?\bd: "([^"]+)"/.exec(readFileSync(f, 'utf8'))?.[1] : null;
+      return d ? send(res, 200, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="#edf0f1"><path d="${d}"/></svg>`, 'image/svg+xml') : send(res, 404, { error: 'no such icon here' });
     }
     // Your own font, made of the letters drawn so far, every time it is asked for.
     if (req.method === 'GET' && path === '/font.ttf') return send(res, 200, Buffer.from(buildFont((await loadFont()).glyphs)), TYPES['.ttf']);

@@ -10,16 +10,25 @@
   },
   "status": "open",
   "blocks": "today",
-  "brief": "Dangling from the pointer: arms up, legs swinging one way, then the other.",
+  "brief": "Picked up and dangling: arms up, feet off the ground, legs swinging one way, then the other.",
   "use": "the pet picked up and not going anywhere (and dragged, until running is drawn)",
   "poses": [
-    "legs swing left",
-    "legs swing right"
+    "arms up, legs swing left",
+    "arms up, legs swing right"
   ],
   "ms": [
     500,
     500
   ],
   "submissions": [],
-  "order": 6
+  "order": 6,
+  "like": {
+    "pet": "codex",
+    "frames": [
+      "jumping/2",
+      "jumping/2~"
+    ],
+    "say": "Codex has no picture for being held. This is the top of its jump, then the same in a mirror: it hangs, and its legs swing.",
+    "near": true
+  }
 }

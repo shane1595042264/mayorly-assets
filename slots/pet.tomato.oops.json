@@ -10,13 +10,13 @@
   },
   "status": "open",
   "blocks": "today",
-  "brief": "A wince and a shrug, then all right again. Never wilting, never hurt: nothing in Mayorly punishes.",
+  "brief": "Something did not work: a fright, a wince, a shrug, and all right again. Never wilting, never hurt: nothing in Mayorly punishes.",
   "use": "the pet when something did not work: a shortcut another app holds, no coin for the couch",
   "poses": [
-    "eyes wide",
-    "eyes shut, a wince",
-    "a shrug, hands out",
-    "a small smile back"
+    "oh no: eyes wide, hands at its mouth",
+    "a wince, eyes squeezed shut",
+    "hands out: a shrug",
+    "the same shrug, smiling"
   ],
   "ms": [
     280,
@@ -25,5 +25,15 @@
     380
   ],
   "submissions": [],
-  "order": 12
+  "order": 12,
+  "like": {
+    "pet": "fireball",
+    "frames": [
+      "failed/1",
+      "failed/3",
+      "waiting/3",
+      "waiting/5"
+    ],
+    "say": "The first two are a Codex pet when something failed. Theirs stays sad; yours shrugs it off, so the last two are from another of its actions."
+  }
 }
