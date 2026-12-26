@@ -162,7 +162,7 @@ A slot says what each frame is (`poses`) and how long it stays (`ms`); the desk 
 
 ### Your font
 
-Three sheets of letters, `font.upper`, `font.lower` and `font.marks`, and the digits on their own strip, `font.digits`. Start working makes a ruled page: 26 cells, each with its letter's name in small on top and 8x12 to draw in under it. Letters stand on the bottom of the white band; small letters are as tall as the white (5 pixels), capitals take the pale band over it as well (7), tails hang into the band under it (2). Draw in any dark colour. The page's own pale colours are paper and never count as ink, so nothing needs erasing. A letter is as wide as you draw it, with one pixel after it.
+Three sheets of letters, `font.upper`, `font.lower` and `font.marks`, and the digits on their own strip, `font.digits`. Start working makes a ruled page: 26 cells, each with its letter's name in small on top and 8x12 to draw in under it. Letters stand on the bottom of the white band; small letters are as tall as the white (5 pixels), capitals take the pale band over it as well (7), tails hang into the band under it (2). Draw in any dark colour. The page's own pale colours are paper and never count as ink, so nothing needs erasing. (The digits are the exception: they also show on the pet's dark sign just as drawn, so draw those light.) A letter is as wide as you draw it, with one pixel after it.
 
 The desk makes a real font file out of them on every save (`lib/font.mjs`, served at `/font.ttf`) and sets any words you type in it. The app wears it once A to Z, a to z, the digits and `: . , ! ? ' - + / ( ) &` are drawn. A letter stays pixels at any size, and falls exactly on the screen's own at 10, 20, 30, 40 px and so on.
 

@@ -3,7 +3,7 @@
   "class": "font",
   "status": "open",
   "blocks": "today",
-  "brief": "Your own numerals, 0 to 9, a colon and a dot, each 5x7 at the left of its 6x8 cell, all one width so a clock never shifts. Only if they read as fast as the font they replace.",
+  "brief": "Your own numerals, 0 to 9, a colon and a dot, each 5x7 at the left of its 6x8 cell, all one width so a clock never shifts. Draw them in a light colour, near white: the pet's sign is dark and shows them just as they are drawn (in your font they take the colour of the words around them). Only if they read as fast as the font they replace.",
   "use": "the timer, the pet's number, the coin count, and the numbers of your own font",
   "submissions": [],
   "order": 22

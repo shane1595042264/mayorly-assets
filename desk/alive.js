@@ -55,6 +55,7 @@ export function createStage(root) {
   /** What it shows now: the wish by name, the drawing that answers it, and how it plays. */
   function now(t) {
     const base = STATES[state].show;
+    if (state === 'gaming') return { want: base[0], s: first(base), after: STATES[state].after, t: t - since };
     if (grab?.moved) {
       if (t - grab.at < 180) {
         const w = WAYS[grab.way];
@@ -74,7 +75,8 @@ export function createStage(root) {
     const s = n.s ?? slots.get('icon.tomato');
     if (!s?.mtime) return;
     const ms = s.framed?.ms ?? (s.framed ? Array(s.frames).fill(1000 / s.framed.fps) : [1000]);
-    let f = n.frame ?? (still ? 0 : frameAt(ms, n.after, n.t));
+    // The first two frames of working were made to go on as they are.
+    let f = n.frame ?? (still ? 0 : frameAt(ms, s.id === 'pet.tomato.work' ? 'loop' : n.after, n.t));
     if (f === null) { moment = null; since = t; return draw(); }
     // A moment that is not drawn is over after a second and a half, on whatever shows instead.
     if (moment && !drawn(moment.name) && t - moment.at > 1500) { moment = null; since = t; }
