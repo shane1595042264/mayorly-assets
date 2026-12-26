@@ -1,0 +1,37 @@
+{
+  "id": "pet.tomato.look",
+  "class": "pet.look",
+  "base": {
+    "from": "icon.tomato",
+    "at": [
+      4,
+      4
+    ]
+  },
+  "status": "open",
+  "blocks": "today",
+  "brief": "Eyes, and maybe the leaf, turned eight ways, clockwise from straight up. The body stays where it is in all eight, or it will shake as the pointer goes round.",
+  "use": "the pet while the pointer is near it: it looks at it",
+  "poses": [
+    "up",
+    "up and right",
+    "right",
+    "down and right",
+    "down",
+    "down and left",
+    "left",
+    "up and left"
+  ],
+  "ms": [
+    350,
+    350,
+    350,
+    350,
+    350,
+    350,
+    350,
+    350
+  ],
+  "submissions": [],
+  "order": 5
+}

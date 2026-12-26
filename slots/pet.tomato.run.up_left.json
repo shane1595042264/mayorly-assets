@@ -1,0 +1,38 @@
+{
+  "id": "pet.tomato.run.up_left",
+  "class": "pet.loop",
+  "base": [
+    {
+      "from": "pet.tomato.run.up_right",
+      "flip": true
+    },
+    {
+      "from": "pet.tomato.run.left"
+    },
+    {
+      "from": "icon.tomato",
+      "at": [
+        4,
+        4
+      ]
+    }
+  ],
+  "status": "open",
+  "blocks": "later",
+  "brief": "Running left, tipped up the hill.",
+  "use": "the pet while you drag it up and to the left",
+  "poses": [
+    "one leg out",
+    "legs pass, a pixel higher",
+    "the other leg out",
+    "legs pass, a pixel higher"
+  ],
+  "ms": [
+    120,
+    120,
+    120,
+    120
+  ],
+  "submissions": [],
+  "order": 37
+}

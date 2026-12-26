@@ -1,0 +1,29 @@
+{
+  "id": "pet.tomato.run.right",
+  "class": "pet.loop",
+  "base": {
+    "from": "icon.tomato",
+    "at": [
+      4,
+      4
+    ]
+  },
+  "status": "open",
+  "blocks": "today",
+  "brief": "Running to the right, seen from the side, looking where it goes. Its own legs do it: no speed lines, no dust.",
+  "use": "the pet while you drag it to the right (and up or down, until those are drawn)",
+  "poses": [
+    "front leg reaches out, the other trails",
+    "legs pass under it, a pixel higher",
+    "the other leg reaches out",
+    "legs pass again, a pixel higher"
+  ],
+  "ms": [
+    120,
+    120,
+    120,
+    120
+  ],
+  "submissions": [],
+  "order": 3
+}

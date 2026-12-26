@@ -56,7 +56,7 @@ Aseprite specifics, including the three settings to get right once: **[ASEPRITE.
 ## What to draw
 
 <!-- STATUS:START -->
-**20 of 38 drawn. 12 of today's still to draw.**
+**20 of 60 drawn. 25 of today's still to draw.**
 
 | | slot | canvas | frames | max colours | when | where it shows in the app | state |
 |---|---|---|---|---|---|---|---|
@@ -81,11 +81,24 @@ Aseprite specifics, including the three settings to get right once: **[ASEPRITE.
 | &#9745; | `ui9.panel.parchment` | **24&times;24** | 1 | 8 | app | the frame of the clerk's question card | 4/8 colours |
 | &#9745; | `ui9.panel.wood` | **24&times;24** | 1 | 8 | app | the frames of the Keymap and What's New screens | 3/8 colours |
 | &#9744; | `char.clerk.stand` | **16&times;32** | 1 | 24 | later | beside the shelf in the Shelf tab | not started |
-| &#9744; | `font.digits` | **72&times;8** | 1 | 4 | later | the timer, the pet's number, the coin count | not started |
 | &#9744; | `icon.eye.due` | **16&times;16** | 1 | 12 | later | the eye stat while a break is due and waits | not started |
 | &#9744; | `icon.eye.low` | **16&times;16** | 1 | 12 | later | the eye stat in its last two minutes, when the bar turns amber | not started |
 | &#9744; | `icon.eye.rest` | **16&times;16** | 1 | 12 | later | the eye stat while a rest fills the bar, in blue, and on the black screen of an eye break | not started |
+| &#9744; | `pet.tomato.couch.loop` | **24&times;96** | 4 stacked | 16 | later | the pet while a couch item runs, in place of the still one | not started |
+| &#9744; | `pet.tomato.gaming.loop` | **24&times;96** | 4 stacked | 16 | later | the pet in gaming mode, in place of the still one: three times, then it stands still | not started |
+| &#9744; | `pet.tomato.hold.loop` | **24&times;96** | 4 stacked | 16 | later | the pet while the desk is on hold, in place of the still one: three times, then it stands still | not started |
+| &#9744; | `pet.tomato.rest.loop` | **24&times;96** | 4 stacked | 16 | later | the pet during a rest, in place of the still one | not started |
+| &#9744; | `pet.tomato.run.down` | **24&times;96** | 4 stacked | 16 | later | the pet while you drag it straight down | not started |
+| &#9744; | `pet.tomato.run.down_left` | **24&times;96** | 4 stacked | 16 | later | the pet while you drag it down and to the left | not started |
+| &#9744; | `pet.tomato.run.down_right` | **24&times;96** | 4 stacked | 16 | later | the pet while you drag it down and to the right | not started |
+| &#9744; | `pet.tomato.run.up` | **24&times;96** | 4 stacked | 16 | later | the pet while you drag it straight up | not started |
+| &#9744; | `pet.tomato.run.up_left` | **24&times;96** | 4 stacked | 16 | later | the pet while you drag it up and to the left | not started |
+| &#9744; | `pet.tomato.run.up_right` | **24&times;96** | 4 stacked | 16 | later | the pet while you drag it up and to the right | not started |
 | &#9744; | `prop2x2.desk.working` | **32&times;32** | 1 | 24 | later | the desk in the shelf scene while a block runs: the lamp lit | not started |
+| &#9744; | `font.digits` | **72&times;8** | 1 | 4 | **today** | the timer, the pet's number, the coin count, and the numbers of your own font | not started |
+| &#9744; | `font.lower` | **118&times;39** | 1 | 8 | **today** | your own font: the small letters | not started |
+| &#9744; | `font.marks` | **118&times;39** | 1 | 8 | **today** | your own font: the marks | not started |
+| &#9744; | `font.upper` | **118&times;39** | 1 | 8 | **today** | your own font: the capitals | not started |
 | &#9744; | `glyph.barbell` | **16&times;16** | 1 | 12 | **today** | everywhere EXE shows its glyph | not started |
 | &#9744; | `glyph.briefcase` | **16&times;16** | 1 | 12 | **today** | everywhere CAR shows its glyph | not started |
 | &#9744; | `glyph.briefcase_metal` | **16&times;16** | 1 | 12 | **today** | everywhere PRO shows its glyph | not started |
@@ -96,8 +109,17 @@ Aseprite specifics, including the three settings to get right once: **[ASEPRITE.
 | &#9744; | `icon.letter` | **16&times;16** | 1 | 12 | **today** | Capture's prompt, and an unfiled entry in the tray | not started |
 | &#9744; | `icon.market` | **16&times;16** | 1 | 12 | **today** | the Market tab | not started |
 | &#9744; | `icon.stamp` | **16&times;16** | 1 | 12 | **today** | Clear in the Plus menu: the stamp on a finished entry | not started |
-| &#9744; | `pet.tomato.held` | **24&times;24** | 1 | 16 | **today** | the pet while you drag it | not started |
-| &#9744; | `pet.tomato.idle` | **24&times;24** | 1 | 16 | **today** | the pet while the desk is idle | not started |
+| &#9744; | `pet.tomato.cheer` | **24&times;96** | 4 stacked | 16 | **today** | the pet when a task is done | not started |
+| &#9744; | `pet.tomato.held` | **24&times;48** | 2 stacked | 16 | **today** | the pet picked up and not going anywhere (and dragged, until running is drawn) | not started |
+| &#9744; | `pet.tomato.idle` | **24&times;96** | 4 stacked | 16 | **today** | the pet while the desk is idle | not started |
+| &#9744; | `pet.tomato.look` | **24&times;192** | 8 stacked | 16 | **today** | the pet while the pointer is near it: it looks at it | not started |
+| &#9744; | `pet.tomato.oops` | **24&times;96** | 4 stacked | 16 | **today** | the pet when something did not work: a shortcut another app holds, no coin for the couch | not started |
+| &#9744; | `pet.tomato.ready` | **24&times;96** | 4 stacked | 16 | **today** | the pet when a block waits for you to start it (pet.tomato.hold until then) | not started |
+| &#9744; | `pet.tomato.run.left` | **24&times;96** | 4 stacked | 16 | **today** | the pet while you drag it to the left | not started |
+| &#9744; | `pet.tomato.run.right` | **24&times;96** | 4 stacked | 16 | **today** | the pet while you drag it to the right (and up or down, until those are drawn) | not started |
+| &#9744; | `pet.tomato.think` | **24&times;96** | 4 stacked | 16 | **today** | the pet while an AI reads what you said to it | not started |
+| &#9744; | `pet.tomato.wave` | **24&times;96** | 4 stacked | 16 | **today** | the pet as Mayorly opens, and when a block has ended and the next one waits for you | not started |
+| &#9744; | `pet.tomato.work.loop` | **24&times;96** | 4 stacked | 16 | **today** | the pet while a focus block runs, in place of the two frames of pet.tomato.work | not started |
 <!-- STATUS:END -->
 
 ## The app is not waiting for you
@@ -121,7 +143,28 @@ Every slot on one page, live: what you are drawing now, what is up next in the o
 
 A strip of frames (a pet state that moves, the coin turning) is drawn one frame at a time, the way animators draw: Start working opens `work/<id>/frame-1.png`, a canvas the size of one frame with its middle at the middle, and Aseprite asks to load the numbered frames as one animation (Agree: every frame on one timeline, F3 for onion skin, Enter to play). Save, Agree to write each frame's file, and the desk stacks them into `art/<id>@1x.png` at once, top to bottom, which is what is checked, committed and copied into the app. The page plays the strip at the speed the app plays it (`fps` in `classes.json`) and shows each frame. `work/` is ignored by git; whichever side was saved last wins when they differ (frames saved with no desk running are stacked when it starts; a strip changed since, by a pull, is split again on Open, the old frames kept in `work/<id>/replaced-*`). `tf watch` stacks frames too, and `npm run frames -- <id>` does it for one slot with no desk. **Mark done** appears once it passes. Keys: j and k (or the arrows) to move, Enter to open, d to mark done.
 
-With the app checked out beside this repo, the desk also runs the app's `npm run art -- --watch`, so every passing save is in the app straight away (`--no-app` turns that off). It replaces `tf scaffold` and `tf watch` while you draw alone; they still work.
+**Your tomato, alive** is the box at the top of the page. It does what the app will have the tomato do, with the drawings there are: drag it and it runs that way, bring the pointer near and it looks at it, press a state or a moment to see it. The line beside it names the drawing you are looking at, or the one that is still missing. A save shows there at once.
+
+With the app checked out beside this repo (as `app`, `Mayorly` or `mayorly-app`, or wherever `MAYORLY_APP` says), the desk also runs the app's `npm run art -- --watch`, so every passing save is in the app straight away (`--no-app` turns that off). It replaces `tf scaffold` and `tf watch` while you draw alone; they still work.
+
+### The tomato's states, moments and ways
+
+Modelled on how OpenAI's Codex animates its desktop pets (their format, never their art): four frames an action, each with its own time on screen, played three times and then left almost still, so a pet that is up all day is not a flicker in the corner of the eye.
+
+| | |
+|---|---|
+| states, for as long as they last | `idle`, `work.loop`, `ready` (a block waits for you), `hold.loop`, `rest.loop`, `couch.loop`, `gaming.loop` |
+| moments, once | `wave` (Mayorly opens), `cheer` (a task done), `think` (it is working out what you said), `oops` (something did not work) |
+| dragged | `held` (picked up, not going anywhere), `run.right`, `run.left`, then `run.up`, `run.down` and the four diagonals |
+| looking | `look`: eight ways, clockwise from straight up |
+
+A slot says what each frame is (`poses`) and how long it stays (`ms`); the desk shows both. Nothing waits for the whole set: what is not drawn falls back to the nearest thing that is. Draw `run.right` before `run.left`, which starts as its mirror.
+
+### Your font
+
+Three sheets of letters, `font.upper`, `font.lower` and `font.marks`, and the digits on their own strip, `font.digits`. Start working makes a ruled page: 26 cells, each with its letter's name in small on top and 8x12 to draw in under it. Letters stand on the bottom of the white band; small letters are as tall as the white (5 pixels), capitals take the pale band over it as well (7), tails hang into the band under it (2). Draw in any dark colour. The page's own pale colours are paper and never count as ink, so nothing needs erasing. A letter is as wide as you draw it, with one pixel after it.
+
+The desk makes a real font file out of them on every save (`lib/font.mjs`, served at `/font.ttf`) and sets any words you type in it. The app wears it once A to Z, a to z, the digits and `: . , ! ? ' - + / ( ) &` are drawn. A letter stays pixels at any size, and falls exactly on the screen's own at 10, 20, 30, 40 px and so on.
 
 ### On any computer, from the website
 
@@ -135,7 +178,7 @@ That gets Git and Node.js if they are missing (winget asks first), finds this re
 
 The desk keeps the clone and GitHub in step by itself (`lib/sync.mjs`; `--no-sync` turns it off). It pulls when it starts and every two minutes. **Mark done** and **Reopen** are committed and pushed to `main` straight away, through the hook like any commit. A drawing in progress (on a slot not marked done, passing or not) never goes to `main`: half a minute after your last save it goes to the branch `desk-wip`, one commit on top of `main` that is replaced every time, so the website shows it and a desk starting on another computer puts it into its `art/` to carry on (only where that computer has not drawn on the file since). The header says where the sync is; click it to sync now. Hand edits to `slots/` are left for you to commit. `desk.json` is what the website reads: the hook writes it from what is staged, like the README table.
 
-The Mac has no launcher yet: clone the repo and `npm run desk` (the sync works the same).
+The Mac has no launcher yet: clone the repo, `npm run setup` once, and `npm run desk` (the sync works the same). Aseprite is found in Applications or in Steam's own folder, or where `ASEPRITE` says.
 
 ## The four commands
 

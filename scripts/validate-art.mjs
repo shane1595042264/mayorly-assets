@@ -5,7 +5,8 @@
  */
 import { readFileSync, readdirSync, existsSync } from 'fs';
 import { basename } from 'path';
-import { validate, summarise } from '../lib/validate.mjs';
+import { summarise } from '../lib/validate.mjs';
+import { checkSlot } from '../lib/check.mjs';
 import { loadPalette } from '../lib/validate.mjs';
 
 const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
@@ -29,7 +30,7 @@ for (const file of files) {
   const cls = classes[slot.class];
   if (!cls) { console.log(`FAIL  ${file}\n        - unknown class "${slot.class}"`); bad++; continue; }
 
-  const r = await validate(new Uint8Array(readFileSync(file)), { ...cls, id, masterPalette: MASTER, bays: slot.bays });
+  const r = await checkSlot(new Uint8Array(readFileSync(file)), slot, cls, { master: MASTER });
   console.log(summarise(r, file));
   if (!r.ok) bad++;
 }

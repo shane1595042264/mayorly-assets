@@ -1,0 +1,29 @@
+{
+  "id": "pet.tomato.ready",
+  "class": "pet.loop",
+  "base": {
+    "from": "icon.tomato",
+    "at": [
+      4,
+      4
+    ]
+  },
+  "status": "open",
+  "blocks": "today",
+  "brief": "Your turn: it looks at you and waits. Expectant, never cross.",
+  "use": "the pet when a block waits for you to start it (pet.tomato.hold until then)",
+  "poses": [
+    "looks up at you",
+    "leans in, a hand up",
+    "taps a foot",
+    "settles back"
+  ],
+  "ms": [
+    225,
+    225,
+    225,
+    335
+  ],
+  "submissions": [],
+  "order": 8
+}

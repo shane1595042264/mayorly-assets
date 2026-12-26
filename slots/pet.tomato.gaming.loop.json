@@ -1,0 +1,34 @@
+{
+  "id": "pet.tomato.gaming.loop",
+  "class": "pet.loop",
+  "base": [
+    {
+      "from": "pet.tomato.gaming"
+    },
+    {
+      "from": "icon.tomato",
+      "at": [
+        4,
+        4
+      ]
+    }
+  ],
+  "status": "open",
+  "blocks": "later",
+  "brief": "Your tomato in its headset, nodding along. Frame 1 is the one it stands still on.",
+  "use": "the pet in gaming mode, in place of the still one: three times, then it stands still",
+  "poses": [
+    "as it is",
+    "a pixel down",
+    "as it is",
+    "a pixel to the side"
+  ],
+  "ms": [
+    200,
+    200,
+    200,
+    300
+  ],
+  "submissions": [],
+  "order": 33
+}

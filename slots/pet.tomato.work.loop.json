@@ -1,0 +1,34 @@
+{
+  "id": "pet.tomato.work.loop",
+  "class": "pet.loop",
+  "base": [
+    {
+      "from": "pet.tomato.work"
+    },
+    {
+      "from": "icon.tomato",
+      "at": [
+        4,
+        4
+      ]
+    }
+  ],
+  "status": "open",
+  "blocks": "today",
+  "brief": "The same tomato at its keys, with more to it: hands taking turns, eyes along the line, a blink. It starts from your two frames, 1, 2, 1, 2.",
+  "use": "the pet while a focus block runs, in place of the two frames of pet.tomato.work",
+  "poses": [
+    "left hand down",
+    "right hand down",
+    "left hand, eyes along the line",
+    "right hand, a blink"
+  ],
+  "ms": [
+    180,
+    180,
+    180,
+    280
+  ],
+  "submissions": [],
+  "order": 7
+}

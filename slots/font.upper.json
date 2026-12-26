@@ -1,0 +1,14 @@
+{
+  "id": "font.upper",
+  "class": "font.sheet",
+  "base": {
+    "guide": "letters"
+  },
+  "chars": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  "status": "open",
+  "blocks": "today",
+  "brief": "Capitals, 7 pixels tall: the pale band and the white one under it, standing on the bottom of the white. Most are 5 wide, I is 3, M and W can take 7. H, O and S first: the rest are made of their parts.",
+  "use": "your own font: the capitals",
+  "submissions": [],
+  "order": 20
+}

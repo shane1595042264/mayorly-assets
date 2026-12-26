@@ -1,0 +1,29 @@
+{
+  "id": "pet.tomato.run.down",
+  "class": "pet.loop",
+  "base": {
+    "from": "icon.tomato",
+    "at": [
+      4,
+      4
+    ]
+  },
+  "status": "open",
+  "blocks": "later",
+  "brief": "Coming at you: face on, feet first.",
+  "use": "the pet while you drag it straight down",
+  "poses": [
+    "one leg out",
+    "legs pass, a pixel higher",
+    "the other leg out",
+    "legs pass, a pixel higher"
+  ],
+  "ms": [
+    120,
+    120,
+    120,
+    120
+  ],
+  "submissions": [],
+  "order": 35
+}

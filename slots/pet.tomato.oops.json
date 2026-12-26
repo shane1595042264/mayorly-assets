@@ -1,0 +1,29 @@
+{
+  "id": "pet.tomato.oops",
+  "class": "pet.loop",
+  "base": {
+    "from": "icon.tomato",
+    "at": [
+      4,
+      4
+    ]
+  },
+  "status": "open",
+  "blocks": "today",
+  "brief": "A wince and a shrug, then all right again. Never wilting, never hurt: nothing in Mayorly punishes.",
+  "use": "the pet when something did not work: a shortcut another app holds, no coin for the couch",
+  "poses": [
+    "eyes wide",
+    "eyes shut, a wince",
+    "a shrug, hands out",
+    "a small smile back"
+  ],
+  "ms": [
+    280,
+    280,
+    280,
+    380
+  ],
+  "submissions": [],
+  "order": 12
+}

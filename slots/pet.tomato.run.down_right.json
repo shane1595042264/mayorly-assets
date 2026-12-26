@@ -1,0 +1,34 @@
+{
+  "id": "pet.tomato.run.down_right",
+  "class": "pet.loop",
+  "base": [
+    {
+      "from": "pet.tomato.run.right"
+    },
+    {
+      "from": "icon.tomato",
+      "at": [
+        4,
+        4
+      ]
+    }
+  ],
+  "status": "open",
+  "blocks": "later",
+  "brief": "Running right, down the hill, leaning back.",
+  "use": "the pet while you drag it down and to the right",
+  "poses": [
+    "one leg out",
+    "legs pass, a pixel higher",
+    "the other leg out",
+    "legs pass, a pixel higher"
+  ],
+  "ms": [
+    120,
+    120,
+    120,
+    120
+  ],
+  "submissions": [],
+  "order": 38
+}

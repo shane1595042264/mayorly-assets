@@ -6,7 +6,8 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { validate, loadPalette, summarise } from '../lib/validate.mjs';
+import { loadPalette, summarise } from '../lib/validate.mjs';
+import { checkSlot } from '../lib/check.mjs';
 import { loadQueue } from '../lib/queue.mjs';
 
 const gh = (...a) => execFileSync('gh', a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
@@ -24,7 +25,7 @@ export async function finish(id) {
   const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
   const slot = JSON.parse(readFileSync(`slots/${id}.json`, 'utf8'));
   const master = existsSync('palette/resurrect-64.hex') ? loadPalette(readFileSync('palette/resurrect-64.hex', 'utf8')) : null;
-  const r = await validate(new Uint8Array(readFileSync(file)), { ...classes[slot.class], id, masterPalette: master, bays: slot.bays });
+  const r = await checkSlot(new Uint8Array(readFileSync(file)), slot, classes[slot.class], { master });
   console.log(summarise(r, file));
   if (!r.ok) { console.error('\nNot closing the issue while it still fails.'); return false; }
 

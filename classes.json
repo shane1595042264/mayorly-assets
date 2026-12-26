@@ -77,6 +77,26 @@
       "anchor": "centre: the 16x16 tomato sits at (4,4) in each frame",
       "use": "a looping state of the pet, two frames stacked top to bottom"
     },
+    "pet.loop": {
+      "w": 24,
+      "h": 24,
+      "frames": 4,
+      "strip": true,
+      "fps": 5,
+      "colors": 16,
+      "anchor": "centre: the 16x16 tomato sits at (4,4) in each frame",
+      "use": "the pet doing something, four frames stacked top to bottom, as Codex's pets have"
+    },
+    "pet.look": {
+      "w": 24,
+      "h": 24,
+      "frames": 8,
+      "strip": true,
+      "fps": 3,
+      "colors": 16,
+      "anchor": "centre: the 16x16 tomato sits at (4,4) in each frame",
+      "use": "the pet looking eight ways, clockwise from straight up, one frame a way"
+    },
     "icon.anim": {
       "w": 16,
       "h": 16,
@@ -94,6 +114,16 @@
       "colors": 4,
       "anchor": "twelve cells of 6x8, left to right: 0123456789:.",
       "use": "your own numerals for the timer, the pet's number and the coin count"
+    },
+    "font.sheet": {
+      "w": 118,
+      "h": 39,
+      "frames": 1,
+      "colors": 8,
+      "sheet": true,
+      "opaque": true,
+      "anchor": "26 cells of 9x19 in two rows of 13, a letter drawn in the 8x12 under each label",
+      "use": "letters of your own font: capitals 7 tall, small letters 5, tails 2 under the line"
     },
     "char.stand": {
       "w": 16,

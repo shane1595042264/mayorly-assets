@@ -1,6 +1,6 @@
 {
   "id": "pet.tomato.held",
-  "class": "pet",
+  "class": "pet.anim",
   "base": {
     "from": "icon.tomato",
     "at": [
@@ -10,8 +10,16 @@
   },
   "status": "open",
   "blocks": "today",
-  "brief": "Dangling while you drag it: arms up, legs down.",
-  "use": "the pet while you drag it",
+  "brief": "Dangling from the pointer: arms up, legs swinging one way, then the other.",
+  "use": "the pet picked up and not going anywhere (and dragged, until running is drawn)",
+  "poses": [
+    "legs swing left",
+    "legs swing right"
+  ],
+  "ms": [
+    500,
+    500
+  ],
   "submissions": [],
   "order": 6
 }

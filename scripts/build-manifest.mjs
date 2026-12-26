@@ -4,7 +4,8 @@
  * Run: node scripts/build-manifest.mjs [--check]
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from 'fs';
-import { validate, canvasOf, isUntouched } from '../lib/validate.mjs';
+import { canvasOf, isUntouched } from '../lib/validate.mjs';
+import { checkSlot } from '../lib/check.mjs';
 import { loadPalette } from '../lib/validate.mjs';
 
 const { classes, standard, tile } = JSON.parse(readFileSync('classes.json', 'utf8'));
@@ -31,7 +32,7 @@ for (const s of slots) {
 
   // Placeholders deliberately break the magenta rule, so they are not validated.
   if (!isPlaceholder) {
-    const r = await validate(new Uint8Array(readFileSync(file)), { ...cls, id: s.id, masterPalette: MASTER, bays: s.bays });
+    const r = await checkSlot(new Uint8Array(readFileSync(file)), s, cls, { master: MASTER });
     if (!r.ok) {
       if (!isUntouched(r)) broken.push(`${s.id}: ${r.blocking.map(c => c.label).join(', ')}`);
       missing.push(s); continue;

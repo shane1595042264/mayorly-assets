@@ -1,0 +1,29 @@
+{
+  "id": "pet.tomato.wave",
+  "class": "pet.loop",
+  "base": {
+    "from": "icon.tomato",
+    "at": [
+      4,
+      4
+    ]
+  },
+  "status": "open",
+  "blocks": "today",
+  "brief": "Hello. The hand alone says it: no lines round it.",
+  "use": "the pet as Mayorly opens, and when a block has ended and the next one waits for you",
+  "poses": [
+    "arm at its side",
+    "arm up",
+    "hand to the right",
+    "hand to the left"
+  ],
+  "ms": [
+    140,
+    140,
+    140,
+    280
+  ],
+  "submissions": [],
+  "order": 9
+}

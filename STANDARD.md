@@ -75,7 +75,7 @@ A submission failing any of these is rejected before a human sees it.
 6. **`#FF00FF` never appears.** Magenta is the engine's missing-asset sentinel, drawn as a magenta and black checkerboard. Copied from Minecraft's missing texture for the same reason: shipping a gap must be impossible to miss.
 7. **No embedded ICC profile.** sRGB is assumed. A colour profile silently shifts values between Aseprite and the browser and breaks exact palette matching.
 8. **No baked shadow.** The engine draws contact shadows so lighting stays consistent. A painted shadow cannot be turned off.
-9. **Frames are a vertical strip.** Frame 1 on top, height divides exactly by the frame count, no frame blank.
+9. **Frames are a vertical strip.** Frame 1 on top, height divides exactly by the frame count, no frame blank. How long each stays is the slot's `ms`, or the class's `fps`.
 
 **Three of these are invisible to a canvas** and only exist because the validator parses the PNG bytes directly. The canvas 2D pipeline premultiplies alpha, so `getImageData` returns `0,0,0` for every alpha-0 pixel no matter what the file actually holds. A canvas-only check for stale RGB can never fail, which is worse than no check at all. Colour type and embedded ICC are likewise not exposed by canvas. The validator inflates `IDAT` and un-filters the scanlines itself.
 
@@ -115,6 +115,8 @@ file on disk:  <asset_id>@1x.png     one file, one slot, no exceptions
 ```
 
 ## Typography
+
+The app is to wear the founder's own font once it is drawn (README, Your font): capitals 7 pixels tall, small letters 5, tails 2, an em of ten. Until then, and for reference:
 
 From research/pixel-fonts.md, fact-checked against the actual font binaries.
 

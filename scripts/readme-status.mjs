@@ -4,8 +4,9 @@
  * Run: node scripts/readme-status.mjs [--check]
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs';
-import { validate, canvasOf, isUntouched } from '../lib/validate.mjs';
+import { canvasOf, isUntouched } from '../lib/validate.mjs';
 import { isBaseOnly } from '../lib/base.mjs';
+import { checkSlot } from '../lib/check.mjs';
 
 const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
 const slots = readdirSync('slots').filter(f => f.endsWith('.json'))
@@ -20,8 +21,8 @@ for (const s of slots) {
   let mark = '&#9744;', note = 'not started';
   if (existsSync(file)) {
     const bytes = new Uint8Array(readFileSync(file));
-    const r = await validate(bytes, { ...cls, id: s.id, bays: s.bays });
-    if (r.ok && s.base && await isBaseOnly(bytes, s, cls)) note = `canvas ready, ${s.base.from} placed`;
+    const r = await checkSlot(bytes, s, cls);
+    if (s.base && (r.ok || r.letters) && await isBaseOnly(bytes, s, cls)) note = r.letters ? 'sheet ready, ruled' : 'canvas ready, nothing drawn on it';
     else if (r.ok) { mark = '&#9745;'; note = `${r.palette.length}/${cls.colors} colours`; done++; }
     else if (isUntouched(r)) note = 'canvas ready, empty';
     else note = '**fix:** ' + r.blocking.map(c => c.label.toLowerCase()).join(', ');

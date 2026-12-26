@@ -21,7 +21,7 @@ if [ -n "$ART" ]; then
         const slot=JSON.parse(fs.readFileSync('slots/'+id+'.json','utf8'));
         const bytes=new Uint8Array(fs.readFileSync('$f'));
         const r=await validate(bytes,{...classes[slot.class],id,bays:slot.bays});
-        process.exit(isUntouched(r)||(r.ok&&await isBaseOnly(bytes,slot,classes[slot.class]))?3:0);
+        process.exit(isUntouched(r)||(r.ok&&slot.base&&await isBaseOnly(bytes,slot,classes[slot.class]))?3:0);
       })" 2>/dev/null; then KEEP="$KEEP $f"
     else
       rc=$?

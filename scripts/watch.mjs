@@ -11,7 +11,8 @@
  */
 import { readFileSync, readdirSync, existsSync, watch, statSync } from 'fs';
 import { basename } from 'path';
-import { validate, canvasOf, isUntouched } from '../lib/validate.mjs';
+import { canvasOf, isUntouched } from '../lib/validate.mjs';
+import { checkSlot } from '../lib/check.mjs';
 import { isBaseOnly } from '../lib/base.mjs';
 import { frameFile, isFramed, syncFrames, watchFrames } from '../lib/frames.mjs';
 import { loadPalette } from '../lib/validate.mjs';
@@ -48,9 +49,9 @@ async function check(file) {
   const bytes = await settled(file);
   if (!bytes) return;
 
-  const r = await validate(new Uint8Array(bytes), { ...cls, id, masterPalette: MASTER, bays: slot.bays });
-  if (r.ok && slot.base && await isBaseOnly(bytes, slot, cls)) {
-    console.log(`${time()} ${D('....')} ${B(id)}  ${D(`${slot.base.from} placed, waiting for you`)}`);
+  const r = await checkSlot(new Uint8Array(bytes), slot, cls, { master: MASTER });
+  if ((r.ok || r.letters) && slot.base && await isBaseOnly(bytes, slot, cls)) {
+    console.log(`${time()} ${D('....')} ${B(id)}  ${D(r.letters ? 'a ruled sheet, waiting for you' : 'nothing drawn on it yet, waiting for you')}`);
   } else if (r.ok) {
     const cols = r.palette ? D(`  ${r.palette.length}/${cls.colors} colours`) : '';
     console.log(`${time()} ${G('PASS')} ${B(id)}${cols}`);

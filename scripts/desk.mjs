@@ -33,8 +33,10 @@ import { hostname } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { format } from 'node:util';
-import { isUntouched, loadPalette, validate } from '../lib/validate.mjs';
+import { isUntouched, loadPalette } from '../lib/validate.mjs';
+import { checkSlot } from '../lib/check.mjs';
 import { isBaseOnly, newCanvas } from '../lib/base.mjs';
+import { FONT_SLOTS, NEEDED, buildFont, loadFont } from '../lib/font.mjs';
 import { extraFrames, frameFile, isFramed, syncFrames, watchFrames } from '../lib/frames.mjs';
 import { loadQueue } from '../lib/queue.mjs';
 import { slotStates } from '../lib/deskstate.mjs';
@@ -47,7 +49,8 @@ process.chdir(root);
 const PORT = Number(process.env.DESK_PORT || 4780);
 const URL_ = `http://127.0.0.1:${PORT}`;
 const args = process.argv.slice(2);
-const APP = resolve(root, '..', 'app');
+/** The app beside this repo, whatever its folder is called: `app` on the PC, `Mayorly` on the Mac. */
+const APP = [process.env.MAYORLY_APP, '../app', '../Mayorly', '../mayorly-app'].filter(Boolean).map((p) => resolve(root, p)).find((p) => existsSync(join(p, 'scripts', 'art.mjs'))) ?? resolve(root, '..', 'app');
 const APP_ART = join(APP, 'src', 'renderer', 'src', 'assets', 'art');
 const withApp = !args.includes('--no-app') && existsSync(join(APP, 'scripts', 'art.mjs'));
 const IDLE_MS = args.includes('--quit-idle') ? 10 * 60_000 : 0;
@@ -92,8 +95,16 @@ async function snapshot() {
       inApp: withApp && (s.phase === 'passing' || s.phase === 'done') ? same(file, join(APP_ART, `${s.id}.png`)) : null,
     };
   });
+  const font = await fontState();
   const syncState = sync ? { ...sync.status } : { on: false, state: 'off', message: 'started with --no-sync', at: null, wip: [] };
-  return { at: Date.now(), host: hostname(), working, aseprite: !!findAseprite(), app: withApp, sync: syncState, slots };
+  return { at: Date.now(), host: hostname(), working, aseprite: !!findAseprite(), app: withApp, sync: syncState, font, slots };
+}
+
+/** The founder's font as far as it is drawn: how many letters, what the app still waits for, and when it last changed. */
+async function fontState() {
+  const at = Math.max(0, ...FONT_SLOTS.map((id) => `art/${id}@1x.png`).filter((f) => existsSync(f)).map((f) => Math.round(statSync(f).mtimeMs)));
+  const { glyphs, missing } = await loadFont();
+  return { at, have: [...glyphs.keys()].join(''), missing: missing.join(''), needed: NEEDED.length };
 }
 
 // ---------------------------------------------------------------- live
@@ -191,12 +202,17 @@ async function start(id) {
   const empty = async () => {
     if (!slot.base) return false;
     const bytes = new Uint8Array(readFileSync(file));
-    return isUntouched(await validate(bytes, { ...cls, id, bays: slot.bays })) && !(await isBaseOnly(bytes, slot, cls));
+    // Blank, or still only a base that a better one has come in place of since (running right drawn, for running left).
+    const r = await checkSlot(bytes, slot, cls);
+    return isUntouched(r) || (!r.letters && (await isBaseOnly(bytes, slot, cls)));
   };
   if (!existsSync(file) || (await empty())) {
     const pal = [...loadPalette(readFileSync('palette/resurrect-64.hex', 'utf8'))];
-    writeFileSync(file, await newCanvas(slot, cls, pal));
-    created = true;
+    const canvas = Buffer.from(await newCanvas(slot, cls, pal));
+    if (!existsSync(file) || !readFileSync(file).equals(canvas)) {
+      writeFileSync(file, canvas);
+      created = true;
+    }
   }
   let target = file;
   let frames = null;
@@ -228,7 +244,7 @@ async function done(id) {
   const { slot, cls, file } = found;
   if (!existsSync(file)) return { status: 409, body: { error: 'Nothing drawn yet.' } };
   const master = loadPalette(readFileSync('palette/resurrect-64.hex', 'utf8'));
-  const r = await validate(new Uint8Array(readFileSync(file)), { ...cls, id, masterPalette: master, bays: slot.bays });
+  const r = await checkSlot(new Uint8Array(readFileSync(file)), slot, cls, { master });
   if (!r.ok) return { status: 409, body: { error: `It does not pass yet: ${r.blocking.map((c) => c.label).join(', ')}.` } };
   slot.status = 'done';
   slot.blocks = 'app';
@@ -263,7 +279,7 @@ function reopen(id) {
 
 // ---------------------------------------------------------------- server
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png' };
+const TYPES = { '.ttf': 'font/ttf', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png' };
 
 function send(res, status, body, type = 'application/json; charset=utf-8') {
   res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store' });
@@ -334,6 +350,8 @@ const server = createServer(async (req, res) => {
       if (!existsSync(f) || statSync(f).mtimeMs < statSync(`slots/${m[1]}.json`).mtimeMs) await renderSketch(found.slot, found.classes);
       return send(res, 200, readFileSync(f), TYPES['.png']);
     }
+    // Your own font, made of the letters drawn so far, every time it is asked for.
+    if (req.method === 'GET' && path === '/font.ttf') return send(res, 200, Buffer.from(buildFont((await loadFont()).glyphs)), TYPES['.ttf']);
     const file = path === '/' ? 'desk/index.html' : /^\/[\w.-]+\.(css|js)$/.test(path) ? `desk${path}` : null;
     if (req.method === 'GET' && file && existsSync(file)) return send(res, 200, readFileSync(file), TYPES[file.slice(file.lastIndexOf('.'))]);
     send(res, 404, { error: 'not found' });
@@ -374,7 +392,7 @@ server.listen(PORT, '127.0.0.1', async () => {
   console.log(`\x1b[2mAseprite: ${findAseprite() ?? 'not found (set ASEPRITE)'}\x1b[0m`);
   if (withApp) {
     // The app's own copier: it copies only what passes, and remakes the icons when the tomato changes.
-    appCopier = spawn(process.execPath, ['scripts/art.mjs', '--watch'], { cwd: APP, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+    appCopier = spawn(process.execPath, ['scripts/art.mjs', '--watch'], { cwd: APP, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, env: { ...process.env, MAYORLY_ASSETS: root } });
     const pipe = (b) => String(b).split(/\r?\n/).filter(Boolean).forEach((l) => log(`\x1b[36mapp\x1b[0m ${l}`));
     appCopier.stdout.on('data', pipe);
     appCopier.stderr.on('data', pipe);

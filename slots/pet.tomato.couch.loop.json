@@ -1,0 +1,34 @@
+{
+  "id": "pet.tomato.couch.loop",
+  "class": "pet.loop",
+  "base": [
+    {
+      "from": "pet.tomato.couch"
+    },
+    {
+      "from": "icon.tomato",
+      "at": [
+        4,
+        4
+      ]
+    }
+  ],
+  "status": "open",
+  "blocks": "later",
+  "brief": "Your tomato on its couch: a handful of popcorn, a laugh. Frame 1 can stay as it is.",
+  "use": "the pet while a couch item runs, in place of the still one",
+  "poses": [
+    "as it is",
+    "a hand goes down",
+    "up to its mouth",
+    "chews"
+  ],
+  "ms": [
+    300,
+    300,
+    300,
+    500
+  ],
+  "submissions": [],
+  "order": 31
+}

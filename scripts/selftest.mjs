@@ -190,6 +190,109 @@ await t('a non-png is rejected', new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9]), SP
   for (const [name, good] of ok) { console.log(`${good ? 'ok   ' : 'FAIL '} ${name}`); good ? pass++ : fail++; }
 }
 
+// Better places to start from: a strip's own frames in turn, a mirror, the first base that is drawn.
+{
+  const fs = await import('node:fs');
+  const { join } = await import('node:path');
+  const { tmpdir } = await import('node:os');
+  const { newCanvas, isBaseOnly, baseFrames } = await import('../lib/base.mjs');
+  const { checkSlot } = await import('../lib/check.mjs');
+  const { parsePNG, loadPalette } = await import('../lib/validate.mjs');
+  const { encodePixels } = await import('../lib/frames.mjs');
+  const pal = [...loadPalette(fs.readFileSync('palette/resurrect-64.hex', 'utf8'))];
+  const dir = fs.mkdtempSync(join(tmpdir(), 'base-'));
+  for (const d of ['art', 'slots']) fs.mkdirSync(join(dir, d));
+  const classes = { two: { w: 8, h: 8, frames: 2, strip: true, colors: 16 }, four: { w: 8, h: 8, frames: 4, strip: true, colors: 16 }, one: { w: 8, h: 8, frames: 1, colors: 16 } };
+  fs.writeFileSync(join(dir, 'classes.json'), JSON.stringify({ classes }));
+  const slots = {
+    plain: { id: 'plain', class: 'one' },
+    right: { id: 'right', class: 'two', base: { from: 'plain' } },
+    left: { id: 'left', class: 'four', base: [{ from: 'right', flip: true }, { from: 'plain' }] },
+  };
+  for (const s of Object.values(slots)) fs.writeFileSync(join(dir, 'slots', `${s.id}.json`), JSON.stringify(s));
+  // Dots as [x, y] over the whole strip, each in a colour of its own row so rows tell apart.
+  const save = async (id, h, dots) => { const px = new Uint8Array(8 * h * 4); for (const [x, y] of dots) px.set([pal[2] >> 16 & 255, pal[2] >> 8 & 255, pal[2] & 255, 255], (y * 8 + x) * 4); fs.writeFileSync(join(dir, 'art', `${id}@1x.png`), await encodePixels(8, h, px, pal)); };
+  const dots = async (bytes) => { const P = await parsePNG(bytes); const out = []; for (let i = 0; i < P.px.length / 4; i++) if (P.px[i * 4 + 3]) out.push(`${i % 8},${(i / 8) | 0}`); return out.join(' '); };
+  const ok = [];
+  await save('plain', 8, [[1, 1], [2, 1], [1, 2]]);
+  await save('right', 16, [[1, 1], [2, 1], [1, 2], [1, 9], [2, 9], [1, 10]]);
+  const early = await newCanvas(slots.left, classes.four, pal, dir);
+  ok.push(['a base nobody has drawn on yet is passed over for the next', await dots(early) === [0, 8, 16, 24].map((y) => `1,${y + 1} 2,${y + 1} 1,${y + 2}`).join(' ')]);
+  await save('right', 16, [[0, 0], [1, 0], [2, 0], [0, 9], [1, 9]]);
+  const later = await newCanvas(slots.left, classes.four, pal, dir);
+  ok.push(['a strip starts another frame by frame, in a mirror', await dots(later) === '5,0 6,0 7,0 6,9 7,9 5,16 6,16 7,16 6,25 7,25']);
+  ok.push(['a canvas made before a better base was drawn is still only a base', await isBaseOnly(early, slots.left, classes.four, dir) && await isBaseOnly(later, slots.left, classes.four, dir)]);
+  const P = await parsePNG(later);
+  P.px.set([0, 0, 0, 255], (12 * 8 + 3) * 4);
+  const drawn = await encodePixels(8, 32, P.px, pal);
+  const r = await checkSlot(drawn, slots.left, classes.four, { dir });
+  ok.push(['frames still as they began are named, and block nothing', r.ok && r.warnings.some((c) => c.id === 'frames.moved' && c.value === 'frame 1, 3, 4 still as it began') && (await baseFrames(drawn, slots.left, classes.four, dir)).join() === '0,2,3']);
+  fs.rmSync(dir, { recursive: true, force: true });
+  for (const [name, good] of ok) { console.log(`${good ? 'ok   ' : 'FAIL '} ${name}`); good ? pass++ : fail++; }
+}
+
+// The font: a ruled sheet has no letters on it; ink is read cell by cell; the file is a font that says so.
+{
+  const { readFileSync } = await import('node:fs');
+  const { newCanvas, isBaseOnly } = await import('../lib/base.mjs');
+  const { checkSlot } = await import('../lib/check.mjs');
+  const { parsePNG, loadPalette } = await import('../lib/validate.mjs');
+  const { encodePixels } = await import('../lib/frames.mjs');
+  const F = await import('../lib/font.mjs');
+  const pal = [...loadPalette(readFileSync('palette/resurrect-64.hex', 'utf8'))];
+  const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
+  const cls = classes['font.sheet'];
+  const ok = [];
+  const sheets = ['font.upper', 'font.lower', 'font.marks'].map((id) => JSON.parse(readFileSync(`slots/${id}.json`, 'utf8')));
+  ok.push(['every letter has one cell, and the sheets are the size the class says', sheets.every((s) => new Set(s.chars).size === s.chars.length && s.chars.length <= 26 && F.sheetSize(s.chars.length).w === cls.w && F.sheetSize(s.chars.length).h === cls.h)]);
+  ok.push(['the sheets and the digits hold every letter the app waits for', F.NEEDED.every((c) => '0123456789:.'.includes(c) || sheets.some((s) => s.chars.includes(c)))]);
+  const slot = sheets[0];
+  const page = await newCanvas(slot, cls, pal);
+  const blank = await checkSlot(page, slot, cls);
+  ok.push(['a ruled sheet is a page, not a drawing', await isBaseOnly(page, slot, cls) && blank.letters.drawn === 0 && !blank.ok && blank.blocking.every((c) => c.id === 'letters.all')]);
+  // An L in L's cell, three pixels wide and drawn off to the side; a smudge on the rule beside it.
+  const P = await parsePNG(page);
+  const ink = (x, y) => P.px.set([0x2e, 0x22, 0x2f, 255], (y * cls.w + x) * 4);
+  const cx = 11 * F.CELL.w + F.CELL.x, cy = F.CELL.y;
+  for (let r = 2; r <= 8; r++) ink(cx + 2, cy + r);
+  ink(cx + 3, cy + 8); ink(cx + 4, cy + 8); ink(11 * F.CELL.w, cy + 3);
+  const one = await checkSlot(await encodePixels(cls.w, cls.h, P.px, pal), slot, cls);
+  const L = F.readSheet(P.px, cls.w, slot.chars);
+  ok.push(['a letter is read from its cell, as wide as it is drawn, and the rule is never ink', one.letters.drawn === 1 && L.get('L').w === 3 && L.get('L').ink.length === 9 && one.letters.missing === slot.chars.replace('L', '')]);
+  const paths = F.outline(L.get('L').ink);
+  ok.push(['its outline is one closed path of six corners', paths.length === 1 && paths[0].length === 6]);
+  const ring = F.outline([[0, 2], [1, 2], [2, 2], [0, 3], [2, 3], [0, 4], [1, 4], [2, 4]]);
+  const area = (p) => p.reduce((n, [x, y], i) => { const [X, Y] = p[(i + 1) % p.length]; return n + x * Y - X * y; }, 0) / 2;
+  ok.push(['a hole goes round the other way', ring.length === 2 && ring.map(area).sort((a, b) => a - b).join() === '-9,1']);
+  const file = F.buildFont(L);
+  const v = new DataView(file.buffer);
+  let sum = 0;
+  for (let i = 0; i < file.length; i += 4) sum = (sum + v.getUint32(i)) >>> 0;
+  const sizes = Object.fromEntries([...Array(v.getUint16(4)).keys()].map((i) => [String.fromCharCode(...file.subarray(12 + i * 16, 16 + i * 16)), v.getUint32(12 + i * 16 + 12)]));
+  ok.push(['the font file adds up', sum === 0xb1b0afba && sizes.head === 54 && sizes.hhea === 36 && sizes.maxp === 32 && sizes['OS/2'] === 96 && sizes.post === 32 && sizes.hmtx === 12]);
+  const digits = new Uint8Array(72 * 8 * 4);
+  for (let y = 0; y < 7; y++) { digits[(y * 72 + 6 + 2) * 4 + 3] = 255; digits[(y * 72 + 11 * 6) * 4 + 3] = y === 6 ? 255 : 0; }
+  const D = F.readDigits(digits, 72);
+  ok.push(['digits are all one width, a dot is its own', D.get('1').w === 5 && D.get('1').ink[0][1] === F.ROWS.cap && D.get('.').w === 1 && D.get('.').ink[0][1] === F.ROWS.base]);
+  for (const [name, good] of ok) { console.log(`${good ? 'ok   ' : 'FAIL '} ${name}`); good ? pass++ : fail++; }
+}
+
+// Every slot says what the desk needs of it, and a strip that says how long its frames stay says so for each.
+{
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
+  const bad = [];
+  const slots = readdirSync('slots').map((f) => [f, JSON.parse(readFileSync(`slots/${f}`, 'utf8'))]);
+  for (const [f, s] of slots) {
+    const c = classes[s.class];
+    if (`${s.id}.json` !== f || !c || !s.brief || !s.use) bad.push(f);
+    else if ((s.ms && s.ms.length !== c.frames) || (s.poses && s.poses.length !== c.frames)) bad.push(`${f}: ${c.frames} frames`);
+    else if ([s.base ?? []].flat().some((b) => b.from && !slots.some(([, o]) => o.id === b.from))) bad.push(`${f}: base`);
+  }
+  console.log(`${bad.length ? 'FAIL ' : 'ok   '} every slot is whole${bad.length ? `: ${bad.join(', ')}` : ''}`);
+  bad.length ? fail++ : pass++;
+}
+
 // The desk's sync between two clones of one remote: work in progress travels on desk-wip and comes
 // back on the other computer; a slot marked done goes to main; a drawing changed here is never
 // overwritten by the other computer's.

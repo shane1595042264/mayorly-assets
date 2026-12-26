@@ -1,0 +1,29 @@
+{
+  "id": "pet.tomato.think",
+  "class": "pet.loop",
+  "base": {
+    "from": "icon.tomato",
+    "at": [
+      4,
+      4
+    ]
+  },
+  "status": "open",
+  "blocks": "today",
+  "brief": "Working something out: a hand at its chin, eyes going up.",
+  "use": "the pet while an AI reads what you said to it",
+  "poses": [
+    "eyes up",
+    "a hand at its chin",
+    "eyes to the other side",
+    "a blink"
+  ],
+  "ms": [
+    225,
+    225,
+    225,
+    355
+  ],
+  "submissions": [],
+  "order": 11
+}

@@ -1,0 +1,34 @@
+{
+  "id": "pet.tomato.rest.loop",
+  "class": "pet.loop",
+  "base": [
+    {
+      "from": "pet.tomato.rest"
+    },
+    {
+      "from": "icon.tomato",
+      "at": [
+        4,
+        4
+      ]
+    }
+  ],
+  "status": "open",
+  "blocks": "later",
+  "brief": "Your resting tomato, breathing. Frame 1 can stay as it is.",
+  "use": "the pet during a rest, in place of the still one",
+  "poses": [
+    "as it is",
+    "breath in",
+    "fullest",
+    "breath out"
+  ],
+  "ms": [
+    420,
+    420,
+    420,
+    600
+  ],
+  "submissions": [],
+  "order": 30
+}

@@ -6,7 +6,8 @@
  * Run: tf sheet        (opens sheet.html with your default browser)
  */
 import { readFileSync, readdirSync, existsSync, writeFileSync } from 'fs';
-import { validate, canvasOf, isUntouched } from '../lib/validate.mjs';
+import { canvasOf, isUntouched } from '../lib/validate.mjs';
+import { checkSlot } from '../lib/check.mjs';
 import { openFile } from '../lib/open.mjs';
 import { loadPalette } from '../lib/validate.mjs';
 
@@ -24,7 +25,7 @@ for (const s of slots) {
   const file = existsSync(real) ? real : existsSync(ph) ? ph : null;
   let state = 'missing', note = 'not started';
   if (existsSync(real)) {
-    const r = await validate(new Uint8Array(readFileSync(real)), { ...cls, id: s.id, masterPalette: MASTER, bays: s.bays });
+    const r = await checkSlot(new Uint8Array(readFileSync(real)), s, cls, { master: MASTER });
     if (r.ok) { state = 'ok'; note = `${r.palette.length}/${cls.colors} colours`; }
     else if (isUntouched(r)) { state = 'wip'; note = 'empty canvas'; }
     else { state = 'bad'; note = r.blocking.map(c => c.label).join(' · '); }

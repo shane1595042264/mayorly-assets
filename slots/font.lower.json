@@ -1,0 +1,14 @@
+{
+  "id": "font.lower",
+  "class": "font.sheet",
+  "base": {
+    "guide": "letters"
+  },
+  "chars": "abcdefghijklmnopqrstuvwxyz",
+  "status": "open",
+  "blocks": "today",
+  "brief": "Small letters, 5 pixels tall: the white band. b d f h k l t reach up into the pale band over it, g j p q y hang two pixels into the one under it. Most are 4 or 5 wide, i and l can be 1 or 2, m and w 5 to 7. n, o and e first: the rest are made of their parts.",
+  "use": "your own font: the small letters",
+  "submissions": [],
+  "order": 21
+}

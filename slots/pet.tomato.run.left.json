@@ -1,0 +1,35 @@
+{
+  "id": "pet.tomato.run.left",
+  "class": "pet.loop",
+  "base": [
+    {
+      "from": "pet.tomato.run.right",
+      "flip": true
+    },
+    {
+      "from": "icon.tomato",
+      "at": [
+        4,
+        4
+      ]
+    }
+  ],
+  "status": "open",
+  "blocks": "today",
+  "brief": "Running to the left. Once running right is drawn, this canvas starts as that one in a mirror: put the light back on the upper left and turn the leaf the way it should trail.",
+  "use": "the pet while you drag it to the left",
+  "poses": [
+    "front leg reaches out, the other trails",
+    "legs pass under it, a pixel higher",
+    "the other leg reaches out",
+    "legs pass again, a pixel higher"
+  ],
+  "ms": [
+    120,
+    120,
+    120,
+    120
+  ],
+  "submissions": [],
+  "order": 4
+}

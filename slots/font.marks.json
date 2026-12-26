@@ -1,0 +1,14 @@
+{
+  "id": "font.marks",
+  "class": "font.sheet",
+  "base": {
+    "guide": "letters"
+  },
+  "chars": ",!?'\"-+/()&%#@=*;_<>…·×→$~",
+  "status": "open",
+  "blocks": "today",
+  "brief": "Punctuation and signs. The comma and semicolon hang a pixel or two under the white band, brackets are as tall as a capital, the hyphen, plus and arrow sit in the middle of a small letter. The app waits for , ! ? ' - + / ( ) and &; the rest can come later.",
+  "use": "your own font: the marks",
+  "submissions": [],
+  "order": 23
+}

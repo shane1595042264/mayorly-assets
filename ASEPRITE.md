@@ -38,6 +38,10 @@ You will be guessing at cell boundaries without the grid:
 
 A `pet.anim` slot (the pet's states, `pet.tomato.*`) is a **24x48** strip of two **24x24** frames stacked, the tomato at 4 to 20 in each. Set **12 x 12** there: every line is then a middle or a frame's edge. x 12 is the tomato's middle; y 12 and y 36 are the middles of the two frames; y 24 is where the first frame ends. A 16 x 16 grid crosses this canvas off centre. You do not draw on that strip, though: the art desk's Start working (or `tf scaffold`, or `npm run frames -- <id>`) opens every strip as one PNG per frame, `work/<id>/frame-1.png` and on, each frame's middle its canvas's middle, and stacks them back into `art/` on every save. Aseprite asks whether to load the numbered files as an animation: **Agree**, and the frames sit on one timeline. Set Duration to the app's speed if you like (500 ms for a pet state, 100 ms for the coin; it only changes Aseprite's preview), turn on onion skin (**F3**) to see the other frames faintly while you draw, and press **Enter** to play the loop. Saving asks to write the animation as one file per frame: Agree. Close any tab of the strip itself, so it is not saved over.
 
+The pet's newer strips (`pet.loop`, four frames; `pet.look`, eight) open the same way: 24x24 a frame, 12 x 12 grid, the tomato already in each.
+
+A sheet of letters (`font.upper`, `font.lower`, `font.marks`) is one picture, 118x39, ruled already: no grid needed. Zoom to 800%, take the pencil at 1 pixel and any dark colour from the palette, and draw in the cells. To start a letter over, pick the band's own colour with the eyedropper (hold **Alt**) and paint it back, or fill the cell white: both are paper.
+
 `npm run next` prints the cell size for any slot that has one.
 
 ## Drawing settings

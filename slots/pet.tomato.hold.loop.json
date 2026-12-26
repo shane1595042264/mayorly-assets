@@ -1,0 +1,34 @@
+{
+  "id": "pet.tomato.hold.loop",
+  "class": "pet.loop",
+  "base": [
+    {
+      "from": "pet.tomato.hold"
+    },
+    {
+      "from": "icon.tomato",
+      "at": [
+        4,
+        4
+      ]
+    }
+  ],
+  "status": "open",
+  "blocks": "later",
+  "brief": "Your waiting tomato, with a little life. Frame 1 is the one it stands still on.",
+  "use": "the pet while the desk is on hold, in place of the still one: three times, then it stands still",
+  "poses": [
+    "as it is",
+    "looks aside",
+    "a blink",
+    "back"
+  ],
+  "ms": [
+    225,
+    225,
+    225,
+    335
+  ],
+  "submissions": [],
+  "order": 32
+}

@@ -1,0 +1,29 @@
+{
+  "id": "pet.tomato.cheer",
+  "class": "pet.loop",
+  "base": {
+    "from": "icon.tomato",
+    "at": [
+      4,
+      4
+    ]
+  },
+  "status": "open",
+  "blocks": "today",
+  "brief": "A jump for joy. There are four pixels of air over the tomato: use them.",
+  "use": "the pet when a task is done",
+  "poses": [
+    "crouches, a pixel lower and wider",
+    "off the ground, arms up",
+    "as high as it goes",
+    "lands, squashed a pixel"
+  ],
+  "ms": [
+    175,
+    175,
+    175,
+    315
+  ],
+  "submissions": [],
+  "order": 10
+}
