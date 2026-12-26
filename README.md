@@ -56,7 +56,7 @@ Aseprite specifics, including the three settings to get right once: **[ASEPRITE.
 ## What to draw
 
 <!-- STATUS:START -->
-**20 of 60 drawn. 25 of today's still to draw.**
+**20 of 61 drawn. 26 of today's still to draw.**
 
 | | slot | canvas | frames | max colours | when | where it shows in the app | state |
 |---|---|---|---|---|---|---|---|
@@ -120,6 +120,7 @@ Aseprite specifics, including the three settings to get right once: **[ASEPRITE.
 | &#9744; | `pet.tomato.think` | **24&times;96** | 4 stacked | 16 | **today** | the pet while an AI reads what you said to it | not started |
 | &#9744; | `pet.tomato.wave` | **24&times;96** | 4 stacked | 16 | **today** | the pet as Mayorly opens, and when a block has ended and the next one waits for you | not started |
 | &#9744; | `pet.tomato.work.loop` | **24&times;96** | 4 stacked | 16 | **today** | the pet while a focus block runs, in place of the two frames of pet.tomato.work | not started |
+| &#9744; | `prop3x2.sofa` | **48&times;32** | 1 | 24 | **today** | the sofa in the Shelf tab, between the bookshelf and the desk: the way into Leisure | not started |
 <!-- STATUS:END -->
 
 ## The app is not waiting for you

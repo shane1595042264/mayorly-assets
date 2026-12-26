@@ -35,6 +35,14 @@
       "anchor": "bottom centre (16,63)",
       "use": "the ledger shelf in the Shelf tab"
     },
+    "prop3x2": {
+      "w": 48,
+      "h": 32,
+      "frames": 1,
+      "colors": 24,
+      "anchor": "bottom centre (24,31)",
+      "use": "the sofa in the Shelf tab"
+    },
     "prop4x3": {
       "w": 64,
       "h": 48,
