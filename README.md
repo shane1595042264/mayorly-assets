@@ -131,12 +131,18 @@ Every slot the app shows falls back to what it showed before (the plain tomato, 
 
 ## The art desk
 
+**On a Mac**, run `npm run app` once in this folder. Then open **Art Desk** from Spotlight or the Dock. To keep it in the Dock, choose **Options > Keep in Dock**. Allow access to Documents when asked. That is where the desk and the drawings live.
+
+The app needs macOS 14 or later. Building it needs Apple's Command Line Tools (`swiftc`). It installs in `/Applications`, or in `~/Applications` if needed. Run the command again to update it. Use `npm run app -- --no-install` to build only in `.desk/app/`.
+
+Art Desk remembers the window and zoom. The **Desk** menu opens the drawings, the log or the page in your browser. Closing the window quits the app and gives the desk time to send your work. A desk you started elsewhere stays running.
+
 ```bash
 npm run desk       # or tf desk: http://127.0.0.1:4780, opened in your browser
 npm run shortcut   # once, on Windows: an Art desk shortcut on the desktop and in Start
 ```
 
-With the shortcut, the desk opens with a click (or the Windows key and "Art desk"): no folder, no terminal. Started that way it runs hidden, writes to `.desk/desk.log`, and stops by itself ten minutes after its last page closes once nothing is being saved; clicking it while one runs just opens the page.
+On Windows, click the shortcut or press the Windows key and type "Art desk". It runs hidden and writes to `.desk/desk.log`. It stops ten minutes after its last page closes once nothing is being saved. Clicking it while a desk runs just opens the page.
 
 Every slot on one page, live: what you are drawing now, what is up next in the order to draw it, what can wait, what is done. Pick one and you see your drawing beside its sketch at a whole scale, the brief, where it shows in the app, and every check the validator makes, red for what blocks and amber for advice. Each save in Aseprite lands on the page within a moment, re-checked.
 
@@ -181,7 +187,7 @@ That gets Git and Node.js if they are missing (winget asks first), finds this re
 
 The desk keeps the clone and GitHub in step by itself (`lib/sync.mjs`; `--no-sync` turns it off). It pulls when it starts and every two minutes. **Mark done** and **Reopen** are committed and pushed to `main` straight away, through the hook like any commit. A drawing in progress (on a slot not marked done, passing or not) never goes to `main`: half a minute after your last save it goes to the branch `desk-wip`, one commit on top of `main` that is replaced every time, so the website shows it and a desk starting on another computer puts it into its `art/` to carry on (only where that computer has not drawn on the file since). The header says where the sync is; click it to sync now. Hand edits to `slots/` are left for you to commit. `desk.json` is what the website reads: the hook writes it from what is staged, like the README table.
 
-The Mac has no launcher yet: clone the repo, `npm run setup` once, and `npm run desk` (the sync works the same). Aseprite is found in Applications or in Steam's own folder, or where `ASEPRITE` says.
+On a Mac, the website's **Start** button opens Art Desk through `mayorly-art://start` once you have installed it with `npm run app`. The desk finds Aseprite in Applications or Steam's folder, or where `ASEPRITE` says.
 
 ## The four commands
 

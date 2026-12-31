@@ -7,6 +7,7 @@
   },
   "scripts": {
     "desk": "node scripts/desk.mjs",
+    "app": "node scripts/app.mjs",
     "next": "node scripts/next.mjs",
     "scaffold": "node scripts/scaffold.mjs",
     "watch": "node scripts/watch.mjs",
@@ -14,7 +15,7 @@
     "sheet": "node scripts/sheet.mjs",
     "placeholders": "node scripts/placeholders.mjs",
     "manifest": "node scripts/build-manifest.mjs --with-placeholders",
-    "test": "node scripts/selftest.mjs",
+    "test": "node scripts/selftest.mjs && node scripts/app-test.mjs",
     "status": "node scripts/readme-status.mjs",
     "issues": "node scripts/make-issues.mjs",
     "setup": "node scripts/setup.mjs",

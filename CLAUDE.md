@@ -12,6 +12,7 @@ This is the art library for Mayorly, a zero-friction desk for power users (mayor
 ## The loop the artist uses
 
 ```
+npm run app         Mac: run once, then open Art Desk from Spotlight or the Dock
 npm run desk        the art desk: every slot on one page at 127.0.0.1:4780, live;
                     Start working makes a slot's canvas and opens it in Aseprite
 npm run scaffold    asks "did you finish X?" about any passing-but-unclosed slot,
@@ -40,11 +41,15 @@ The queue ranking lives in `lib/queue.mjs`: `today` before `later`, then each sl
 | `lib/base.mjs`, `lib/check.mjs` | what a new canvas starts from (another drawing, its frames in turn, mirrored; a ruled sheet) and when it is still only that; `validate` and what only this library asks (`checkSlot`), which every script goes through |
 | `lib/font.mjs` | the founder's font: the ruled sheet, the letters read back off it, the TrueType file; the app's `npm run art` uses it too |
 | `desk/desk.js`, `desk/alive.js` | the desk's page; the tomato on its stage, doing what the app would (keep it as `hud/petMoves.ts` there is) |
+| `scripts/app.mjs`, `launcher/mac/ArtDesk.swift` | the Mac build and the single window that hosts the desk |
 | `palette/resurrect-64.*` | master palette, 64 colours, per-slot caps are drawn from it |
 | `.githooks/pre-commit` | validates staged art, unstages blank scaffolds, refreshes README |
 | `.github/workflows/` | `validate` on PR and push (read-only, fork-safe); `publish` on tag |
 
 ## Things that look like bugs and are not
+
+- **Art Desk on the Mac uses the same local server.** On macOS 14 or later, `npm run app` uses `swiftc` and installs the signed app in `/Applications` or `~/Applications`. Then use Spotlight, the Dock or the website's Start button. Give it access to Documents for the desk and drawings. It checks `/api/state` for slots and leaves an existing desk running. Otherwise it starts Node with `--no-open --quit-idle --log .desk/desk.log`. Closing the window sends that desk SIGTERM and waits up to 28 seconds for it to finish.
+- **Check the Mac app without opening a window.** Build with `npm run app -- --no-install`. The Mac checks in `scripts/app-test.mjs` run the executable under `.desk/app/` directly with `ART_DESK_UNSEEN=1`, `ART_DESK_SHOT` set to a PNG path, a private `DESK_PORT` and `ART_DESK_ARGS="--no-sync --no-app"`. The icon uses the palette and the original tomato. A hand-drawn `art/icon.artdesk@1x.png` takes its place if present.
 
 - **A pet state's new canvas already has the tomato on it.** A slot with `base` (`{ "from": "icon.tomato", "at": [4, 4] }` on every `pet.tomato.*`) starts from that drawing, copied in at whole pixels in every frame (`lib/base.mjs`, `newCanvas`), so the founder draws over his own tomato. A canvas still exactly its base passes every check but is not a drawing yet (`isBaseOnly`): the queue calls it started, `tf watch` says it is waiting, the pre-commit hook leaves it out like an empty scaffold, and the app's `npm run art` does not copy it. A blank strip is untouched too (`isUntouched` ignores `frames.allDrawn`), not broken.
 - **`base` may be a list, and may be a mirror.** The first that is drawn is what a canvas starts from: `pet.tomato.run.left` is `run.right` with `flip` once there is one, the plain tomato until then. A strip starts another frame by frame, the frames over again when there are more. A canvas made before a better base was drawn is still only a base, and Start working makes it again from the better one. A frame left as it began is named by a check that never blocks.

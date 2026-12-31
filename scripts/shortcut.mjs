@@ -4,7 +4,7 @@
  * desk hidden and opens it in your browser; that desk stops by itself ten minutes after its last page
  * closes. Run again any time to remake both (after moving the repo, or another node).
  *
- * Run: npm run shortcut      (Windows; on a Mac, npm run desk)
+ * Run: npm run shortcut      (Windows; on a Mac, npm run app)
  *
  * The shortcuts are made by a script Explorer runs, not by this process: a terminal inside a packaged
  * app (the Claude desktop app's) sees a private copy of AppData, where the Start menu lives, and a
@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { findAseprite } from '../lib/open.mjs';
 
 if (process.platform !== 'win32') {
-  console.log('The shortcut is for Windows. On a Mac: npm run desk');
+  console.log(process.platform === 'darwin' ? 'On a Mac, use npm run app.' : 'The shortcut is for Windows. Use npm run desk.');
   process.exit(0);
 }
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
