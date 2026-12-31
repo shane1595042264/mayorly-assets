@@ -56,7 +56,7 @@ Aseprite specifics, including the three settings to get right once: **[ASEPRITE.
 ## What to draw
 
 <!-- STATUS:START -->
-**20 of 61 drawn. 26 of today's still to draw.**
+**20 of 62 drawn. 26 of today's still to draw.**
 
 | | slot | canvas | frames | max colours | when | where it shows in the app | state |
 |---|---|---|---|---|---|---|---|
@@ -85,6 +85,7 @@ Aseprite specifics, including the three settings to get right once: **[ASEPRITE.
 | &#9744; | `icon.eye.low` | **16&times;16** | 1 | 12 | later | the eye stat in its last two minutes, when the bar turns amber | not started |
 | &#9744; | `icon.eye.rest` | **16&times;16** | 1 | 12 | later | the eye stat while a rest fills the bar, in blue, and on the black screen of an eye break | not started |
 | &#9744; | `pet.tomato.couch.loop` | **24&times;96** | 4 stacked | 16 | later | the pet while a couch item runs, in place of the still one | not started |
+| &#9744; | `pet.tomato.far` | **24&times;96** | 4 stacked | 16 | later | the pet for the 20 seconds of an eye break, when the tomato tells you instead of the screen going black | not started |
 | &#9744; | `pet.tomato.gaming.loop` | **24&times;96** | 4 stacked | 16 | later | the pet in gaming mode, in place of the still one: three times, then it stands still | not started |
 | &#9744; | `pet.tomato.hold.loop` | **24&times;96** | 4 stacked | 16 | later | the pet while the desk is on hold, in place of the still one: three times, then it stands still | not started |
 | &#9744; | `pet.tomato.rest.loop` | **24&times;96** | 4 stacked | 16 | later | the pet during a rest, in place of the still one | not started |
@@ -170,7 +171,7 @@ Modelled on how OpenAI's Codex animates its desktop pets (their format, never th
 
 | | |
 |---|---|
-| states, for as long as they last | `idle`, `work.loop`, `ready` (a block waits for you), `hold.loop`, `rest.loop`, `couch.loop`, `gaming.loop` |
+| states, for as long as they last | `idle`, `work.loop`, `ready` (a block waits for you), `hold.loop`, `rest.loop`, `couch.loop`, `gaming.loop`, `far` (the 20 seconds of an eye break) |
 | moments, once | `wave` (Mayorly opens), `cheer` (a task done), `think` (it is working out what you said), `oops` (something did not work) |
 | dragged | `held` (picked up, not going anywhere), `run.right`, `run.left`, then `run.up`, `run.down` and the four diagonals |
 | looking | `look`: eight ways, clockwise from straight up |

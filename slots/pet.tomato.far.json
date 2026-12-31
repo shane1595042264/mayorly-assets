@@ -1,0 +1,40 @@
+{
+  "id": "pet.tomato.far",
+  "class": "pet.loop",
+  "base": {
+    "from": "icon.tomato",
+    "at": [
+      4,
+      4
+    ]
+  },
+  "status": "open",
+  "blocks": "later",
+  "brief": "Looking far away, as you should just then: a hand flat over its eyes, like a sailor looking for land. Calm, and small moves only, since it is there to be looked away from.",
+  "use": "the pet for the 20 seconds of an eye break, when the tomato tells you instead of the screen going black",
+  "poses": [
+    "a hand flat over its eyes, looking up and to the right",
+    "leans a pixel that way: something is out there",
+    "looks along the horizon, straight to the right",
+    "back as in frame 1, and blinks"
+  ],
+  "ms": [
+    500,
+    500,
+    500,
+    800
+  ],
+  "submissions": [],
+  "order": 29,
+  "like": {
+    "pet": "dewey",
+    "frames": [
+      "gaze/2",
+      "gaze/3",
+      "gaze/4",
+      "gaze/2"
+    ],
+    "say": "Codex has none that looks far away. These are its eyes, up and to the right and then along the horizon; the hand over them is yours to add.",
+    "near": true
+  }
+}

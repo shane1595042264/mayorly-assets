@@ -16,6 +16,7 @@ const STATES = {
   rest: { name: 'Rest', show: ['rest.loop', 'rest'], after: 'slow' },
   couch: { name: 'Couch', show: ['couch.loop', 'couch'], after: 'slow' },
   gaming: { name: 'Gaming', show: ['gaming.loop', 'gaming'], after: 'still' },
+  far: { name: 'Eye break', show: ['far', 'rest.loop', 'rest'], after: 'loop' },
 };
 const MOMENTS = { wave: 'Wave', cheer: 'Cheer', think: 'Think', oops: 'Oops' };
 
@@ -54,8 +55,9 @@ export function createStage(root) {
 
   /** What it shows now: the wish by name, the drawing that answers it, and how it plays. */
   function now(t) {
-    const base = STATES[state].show;
-    if (state === 'gaming') return { want: base[0], s: first(base), after: STATES[state].after, t: t - since };
+    // It looks away with you, whatever else goes on, but not while it is carried.
+    const base = STATES[state].show.filter((n) => n !== 'far' || !grab?.moved);
+    if (state === 'gaming' || (base[0] === 'far' && drawn('far'))) return { want: base[0], s: first(base), after: STATES[state].after, t: t - since };
     if (grab?.moved) {
       if (t - grab.at < 180) {
         const w = WAYS[grab.way];
