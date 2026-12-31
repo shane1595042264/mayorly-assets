@@ -1,0 +1,35 @@
+{
+  "id": "vt.stream.picture",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "stream",
+  "brief": "The picture of the channel: your avatar in front of one flat colour, looking at you. It is cut to a circle, so nothing that matters goes into the corners.",
+  "use": "the channel, everywhere",
+  "at": [
+    0,
+    0,
+    64,
+    64
+  ],
+  "order": 123,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "own": "icon.tomato",
+    "say": "With its face, close, on one colour."
+  },
+  "submissions": []
+}

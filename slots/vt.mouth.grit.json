@@ -1,0 +1,35 @@
+{
+  "id": "vt.mouth.grit",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "Teeth pressed together, every tooth to be seen.",
+  "use": "angry, straining, afraid of what it just did",
+  "at": [
+    26,
+    44,
+    12,
+    10
+  ],
+  "order": 32,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f62c",
+    "say": "The teeth, with a line between each two."
+  },
+  "submissions": []
+}

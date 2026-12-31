@@ -1,0 +1,35 @@
+{
+  "id": "vt.brows.one",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "One brow up, the other flat and low.",
+  "use": "smug, doubting, confused",
+  "at": [
+    18,
+    27,
+    28,
+    7
+  ],
+  "order": 22,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f928",
+    "say": "One up, one down."
+  },
+  "submissions": []
+}

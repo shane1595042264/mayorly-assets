@@ -1,0 +1,41 @@
+{
+  "id": "vt.tint.pale",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "The upper half of the body gone pale and bluish, for a scare. Draw it over your body, then delete what stays red.",
+  "use": "terrified",
+  "at": [
+    10,
+    22,
+    44,
+    20
+  ],
+  "order": 39,
+  "status": "open",
+  "blocks": "later",
+  "base": {
+    "from": "vt.body",
+    "at": [
+      0,
+      0
+    ]
+  },
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f631",
+    "say": "Blue on top, its own colour below."
+  },
+  "submissions": []
+}

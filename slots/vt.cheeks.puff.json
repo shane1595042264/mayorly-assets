@@ -1,0 +1,36 @@
+{
+  "id": "vt.cheeks.puff",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "Both cheeks blown up: a round highlight on each and a small mouth pushed forward between them. It is offended, and it wants you to see it.",
+  "use": "offended, pouting",
+  "at": [
+    12,
+    41,
+    40,
+    9
+  ],
+  "order": 34,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f624",
+    "near": true,
+    "say": "The mood. Here the cheeks are round and full."
+  },
+  "submissions": []
+}

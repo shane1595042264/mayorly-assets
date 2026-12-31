@@ -1,0 +1,35 @@
+{
+  "id": "vt.emote.lurk",
+  "class": "vt.emote",
+  "section": "avatar",
+  "level": "emotes",
+  "brief": "Two eyes over the edge of a leaf. The rest is hidden.",
+  "use": "I am here, I am only watching",
+  "at": [
+    0,
+    0,
+    28,
+    28
+  ],
+  "order": 98,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f440",
+    "say": "Eyes at the lower edge."
+  },
+  "submissions": []
+}

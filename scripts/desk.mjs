@@ -39,7 +39,8 @@ import { isBaseOnly, newCanvas } from '../lib/base.mjs';
 import { petNames, petSheet } from '../lib/codexpets.mjs';
 import { FONT_SLOTS, NEEDED, buildFont, loadFont } from '../lib/font.mjs';
 import { extraFrames, frameFile, isFramed, syncFrames, watchFrames } from '../lib/frames.mjs';
-import { loadQueue } from '../lib/queue.mjs';
+import { readSlots } from '../lib/queue.mjs';
+import { aseFile, prepareAvatar, saveAvatar, watchDocuments } from '../lib/avatar-work.mjs';
 import { slotStates } from '../lib/deskstate.mjs';
 import { createSync } from '../lib/sync.mjs';
 import { findAseprite, openAseprite, openFile } from '../lib/open.mjs';
@@ -74,7 +75,8 @@ const HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
 const sync = args.includes('--no-sync') ? null : createSync({ root, log, onChange: () => refresh(60) });
 
 /** The slot being drawn (the last one started or opened here), and the last save of each file. */
-let working = null;
+let working = null, avatarWorking = null;
+const documents = new Map();
 const saved = new Map();
 /** The last time a page was open or anything was saved: with --quit-idle, the desk stops ten minutes after. */
 let lastSeen = Date.now();
@@ -86,21 +88,26 @@ const same = (a, b) => existsSync(a) && existsSync(b) && readFileSync(a).equals(
 /** Every slot as the page shows it (lib/deskstate.mjs), with what only this computer knows. */
 async function snapshot() {
   const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
-  const slots = (await slotStates()).map((s) => {
+  const local = (s) => {
     const file = `art/${s.id}@1x.png`;
     const has = existsSync(file);
+    const doc = documents.get(s.id);
+    const extra = s.section ? doc?.extra ?? [] : s.framed && extraFrames(s.id, classes[s.class]);
     return {
       ...s,
       // Any frame beyond the class's, sitting in work/ and left out of the strip.
-      framed: s.framed ? { ...s.framed, extra: extraFrames(s.id, classes[s.class]) } : null,
+      framed: s.framed ? { ...s.framed, extra } : null,
+      ...(s.section ? { extra, error: doc?.error } : {}),
       mtime: has ? Math.round(statSync(file).mtimeMs) : 0,
       saved: saved.get(s.id) ?? null,
-      inApp: withApp && (s.phase === 'passing' || s.phase === 'done') ? same(file, join(APP_ART, `${s.id}.png`)) : null,
+      inApp: !s.section && withApp && (s.phase === 'passing' || s.phase === 'done') ? same(file, join(APP_ART, `${s.id}.png`)) : null,
     };
-  });
+  };
+  const slots = (await slotStates()).map(local);
+  const avatar = { slots: (await slotStates('avatar')).map(local), working: avatarWorking };
   const font = await fontState();
   const syncState = sync ? { ...sync.status } : { on: false, state: 'off', message: 'started with --no-sync', at: null, wip: [] };
-  return { at: Date.now(), host: hostname(), working, aseprite: !!findAseprite(), app: withApp, sync: syncState, font, codex: petNames(), stock: existsSync(STOCK), slots };
+  return { at: Date.now(), host: hostname(), working, aseprite: !!findAseprite(), app: withApp, sync: syncState, font, codex: petNames(), stock: existsSync(STOCK), slots, avatar };
 }
 
 /** The founder's font as far as it is drawn: how many letters, what the app still waits for, and when it last changed. */
@@ -168,8 +175,19 @@ function watchSlotFrames(id, cls) {
  */
 async function watchAllFrames() {
   const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
-  const { state } = await loadQueue();
-  for (const { s } of state) {
+  await watchDocuments(readSlots('avatar'), classes, {
+    onSave(id, { extra, joined }) {
+      if (joined) log(`${id} saved to art/${id}@1x.png`);
+      documents.set(id, { extra });
+      refresh();
+    },
+    onError(id, error) {
+      log(`${id}: ${error.message}`);
+      documents.set(id, { error: error.message });
+      refresh();
+    },
+  });
+  for (const s of readSlots()) {
     const cls = classes[s.class];
     if (!isFramed(cls) || !existsSync(frameFile(s.id, 0)) || !existsSync(`art/${s.id}@1x.png`)) continue;
     try {
@@ -201,6 +219,18 @@ async function start(id) {
   const found = slotOf(id);
   if (!found) return { status: 404, body: { error: `no slot "${id}"` } };
   const { slot, classes, cls, file } = found;
+  if (slot.section === 'avatar') {
+    try {
+      const { file: target, created, extra } = await prepareAvatar(slot, cls);
+      documents.set(id, { extra });
+      const opened = openAseprite([target]);
+      avatarWorking = id;
+      refresh(0);
+      return { status: 200, body: { created, opened, layered: true } };
+    } catch (e) {
+      return { status: 409, body: { error: e.message } };
+    }
+  }
   let created = false;
   const empty = async () => {
     if (!slot.base) return false;
@@ -245,19 +275,25 @@ async function done(id) {
   const found = slotOf(id);
   if (!found) return { status: 404, body: { error: `no slot "${id}"` } };
   const { slot, cls, file } = found;
+  if (slot.section && existsSync(aseFile(id))) {
+    try { documents.set(id, await saveAvatar(slot, cls)); }
+    catch (e) { return { status: 409, body: { error: e.message } }; }
+  }
   if (!existsSync(file)) return { status: 409, body: { error: 'Nothing drawn yet.' } };
   const master = loadPalette(readFileSync('palette/resurrect-64.hex', 'utf8'));
   const r = await checkSlot(new Uint8Array(readFileSync(file)), slot, cls, { master });
   if (!r.ok) return { status: 409, body: { error: `It does not pass yet: ${r.blocking.map((c) => c.label).join(', ')}.` } };
+  if (slot.section && await isBaseOnly(readFileSync(file), slot, cls)) return { status: 409, body: { error: 'Only the starting drawing is here.' } };
   slot.status = 'done';
-  slot.blocks = 'app';
-  delete slot.order;
+  slot.blocks = slot.section ? 'later' : 'app';
+  if (!slot.section) delete slot.order;
   writeFileSync(`slots/${id}.json`, JSON.stringify(slot, null, 2) + '\n');
   sync?.touched(id, 'done');
   sync?.saveSoon(1500);
   if (working === id) working = null;
+  if (avatarWorking === id) avatarWorking = null;
   let issue = null;
-  const list = await gh('issue', 'list', '--state', 'open', '--limit', '200', '--json', 'number,title');
+  const list = slot.section ? null : await gh('issue', 'list', '--state', 'open', '--limit', '200', '--json', 'number,title');
   const hit = list ? JSON.parse(list).find((i) => i.title === id) : null;
   if (hit && (await gh('issue', 'close', String(hit.number), '-c', `Drawn and passing. ${r.palette?.length ?? '?'} colours.`)) !== null) issue = hit.number;
   log(`done ${id}${issue ? `, closed #${issue}` : ''}`);
@@ -271,7 +307,7 @@ function reopen(id) {
   if (!found) return { status: 404, body: { error: `no slot "${id}"` } };
   const { slot } = found;
   slot.status = 'open';
-  slot.blocks = 'today';
+  slot.blocks = slot.section ? 'later' : 'today';
   writeFileSync(`slots/${id}.json`, JSON.stringify(slot, null, 2) + '\n');
   sync?.touched(id, 'reopened');
   sync?.saveSoon(1500);

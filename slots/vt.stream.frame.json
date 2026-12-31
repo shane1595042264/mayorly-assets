@@ -1,0 +1,36 @@
+{
+  "id": "vt.stream.frame",
+  "class": "vt.overlay",
+  "section": "avatar",
+  "level": "stream",
+  "brief": "The frame over a game: vines along the edges, a corner of 72 by 72 at the lower right where it sits, a column of 72 by 120 for chat on the left. Everything else stays clear, since the game is under it.",
+  "use": "over every game",
+  "at": [
+    0,
+    0,
+    320,
+    180
+  ],
+  "order": 129,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f5bc fe0f",
+    "near": true,
+    "say": "Thin: the game is what they came for."
+  },
+  "submissions": []
+}

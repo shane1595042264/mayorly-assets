@@ -1,0 +1,48 @@
+{
+  "id": "vt.eyes.glitch",
+  "class": "vt.part.3",
+  "section": "avatar",
+  "level": "thinks",
+  "brief": "Its eyes fall apart into bars of blue and pink. When the AI behind it breaks, the audience should laugh and not wonder.",
+  "use": "something went wrong",
+  "at": [
+    18,
+    33,
+    28,
+    11
+  ],
+  "order": 55,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    70,
+    70,
+    110
+  ],
+  "poses": [
+    "torn into bars",
+    "the bars slip",
+    "almost its eyes again"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f4fa",
+    "near": true,
+    "say": "A picture that slips."
+  },
+  "submissions": []
+}

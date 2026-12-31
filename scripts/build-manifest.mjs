@@ -3,7 +3,8 @@
  * Only slots with an approved file appear. A missing key means the art is not done.
  * Run: node scripts/build-manifest.mjs [--check]
  */
-import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from 'fs';
+import { readSlots } from '../lib/queue.mjs';
+import { readFileSync, writeFileSync, existsSync, statSync } from 'fs';
 import { canvasOf, isUntouched } from '../lib/validate.mjs';
 import { checkSlot } from '../lib/check.mjs';
 import { loadPalette } from '../lib/validate.mjs';
@@ -16,8 +17,7 @@ const check = process.argv.includes('--check');
 // the manifest so the game, and you, can always tell what is real.
 const withPlaceholders = process.argv.includes('--with-placeholders');
 
-const slots = readdirSync('slots').filter(f => f.endsWith('.json'))
-  .map(f => JSON.parse(readFileSync(`slots/${f}`, 'utf8')))
+const slots = readSlots()
   .sort((a, b) => a.id.localeCompare(b.id));
 
 const assets = {}, missing = [], broken = [];

@@ -1,0 +1,60 @@
+{
+  "id": "vt.body.out",
+  "class": "vt.part.4",
+  "section": "avatar",
+  "level": "moves",
+  "brief": "How it leaves: it ducks, and it is gone.",
+  "use": "the stream ends",
+  "at": [
+    8,
+    14,
+    48,
+    50
+  ],
+  "order": 76,
+  "status": "open",
+  "blocks": "later",
+  "base": {
+    "from": "vt.body",
+    "at": [
+      0,
+      0
+    ]
+  },
+  "ms": [
+    90,
+    70,
+    60,
+    60
+  ],
+  "poses": [
+    "crouches",
+    "up on its toes",
+    "half gone into the ground",
+    "a sliver at the bottom under the leaves"
+  ],
+  "lift": [
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      -3
+    ],
+    [
+      0,
+      10
+    ],
+    [
+      0,
+      30
+    ]
+  ],
+  "like": {
+    "emoji": "1f44b",
+    "near": true,
+    "say": "After it has waved."
+  },
+  "submissions": []
+}

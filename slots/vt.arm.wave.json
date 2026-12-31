@@ -1,0 +1,61 @@
+{
+  "id": "vt.arm.wave",
+  "class": "vt.part.4",
+  "section": "avatar",
+  "level": "hands",
+  "brief": "Draw both arms on this canvas. The right arm waves inside the box. The left stays down as in vt.arms in every frame.",
+  "use": "hello, goodbye, a raid",
+  "at": [
+    44,
+    18,
+    19,
+    34
+  ],
+  "order": 59,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    110,
+    110,
+    110,
+    110
+  ],
+  "poses": [
+    "the hand up, to the left",
+    "upright",
+    "to the right",
+    "upright: copy frame 2"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "pet": "dewey",
+    "action": "waving",
+    "say": "Dewey waves up and down. Yours waves from side to side.",
+    "frames": [
+      "waving/2",
+      "waving/1",
+      "waving/3",
+      "waving/1"
+    ],
+    "near": true
+  },
+  "submissions": []
+}

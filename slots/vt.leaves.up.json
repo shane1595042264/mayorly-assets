@@ -1,0 +1,48 @@
+{
+  "id": "vt.leaves.up",
+  "class": "vt.part.2",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "The leaves stand on end.",
+  "use": "shocked, all ears, very happy",
+  "at": [
+    16,
+    5,
+    32,
+    22
+  ],
+  "order": 36,
+  "status": "open",
+  "blocks": "later",
+  "base": {
+    "from": "vt.leaves",
+    "at": [
+      0,
+      0
+    ]
+  },
+  "ms": [
+    90,
+    700
+  ],
+  "poses": [
+    "shot up",
+    "settling, still up"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f640",
+    "near": true,
+    "say": "As a cat does with its fur."
+  },
+  "submissions": []
+}

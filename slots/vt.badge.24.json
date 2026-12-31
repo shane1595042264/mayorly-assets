@@ -1,0 +1,35 @@
+{
+  "id": "vt.badge.24",
+  "class": "vt.badge",
+  "section": "avatar",
+  "level": "badges",
+  "brief": "The ripe one with a crown.",
+  "use": "two years",
+  "at": [
+    0,
+    0,
+    18,
+    18
+  ],
+  "order": 117,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f451",
+    "say": "The crown, small."
+  },
+  "submissions": []
+}

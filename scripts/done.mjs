@@ -24,6 +24,10 @@ export async function finish(id) {
   if (!existsSync(file)) throw new Error(`${file} does not exist yet`);
   const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
   const slot = JSON.parse(readFileSync(`slots/${id}.json`, 'utf8'));
+  if (slot.section) {
+    console.log('Use Mark done on the VTuber avatar tab. These slots have no issues.');
+    return false;
+  }
   const master = existsSync('palette/resurrect-64.hex') ? loadPalette(readFileSync('palette/resurrect-64.hex', 'utf8')) : null;
   const r = await checkSlot(new Uint8Array(readFileSync(file)), slot, classes[slot.class], { master });
   console.log(summarise(r, file));

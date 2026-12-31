@@ -1,0 +1,47 @@
+{
+  "id": "vt.tears.stream",
+  "class": "vt.part.3",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "Two streams down the cheeks, as only a cartoon cries. Three frames that run on from the last to the first.",
+  "use": "crying out loud",
+  "at": [
+    17,
+    41,
+    30,
+    18
+  ],
+  "order": 30,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100,
+    100,
+    100
+  ],
+  "poses": [
+    "running",
+    "a third further down",
+    "two thirds further down"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f62d",
+    "say": "The two streams."
+  },
+  "submissions": []
+}

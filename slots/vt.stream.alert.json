@@ -1,0 +1,35 @@
+{
+  "id": "vt.stream.alert",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "stream",
+  "brief": "A leaf rolled out like a banner, for a name to stand on. Plain in the middle.",
+  "use": "a new follower or subscriber",
+  "at": [
+    0,
+    8,
+    64,
+    48
+  ],
+  "order": 130,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f4dc",
+    "say": "Plain where the name goes."
+  },
+  "submissions": []
+}

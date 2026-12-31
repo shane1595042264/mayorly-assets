@@ -1,0 +1,35 @@
+{
+  "id": "vt.arm.point",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "hands",
+  "brief": "One arm out to the side, pointing at the screen beside it. Draw the other arm down as in vt.arms.",
+  "use": "look at this",
+  "at": [
+    44,
+    34,
+    19,
+    14
+  ],
+  "order": 62,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f449",
+    "say": "At whatever is on your screen."
+  },
+  "submissions": []
+}

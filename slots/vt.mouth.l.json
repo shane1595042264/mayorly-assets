@@ -1,0 +1,41 @@
+{
+  "id": "vt.mouth.l",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "speaks",
+  "brief": "Open with the tip of the tongue up behind the teeth, for L and TH. Small, but it makes the difference between talking and chewing.",
+  "use": "for L and TH",
+  "at": [
+    26,
+    44,
+    12,
+    10
+  ],
+  "order": 15,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "cells": [
+      ".########.",
+      "#wwwwwwww#",
+      "#---tt---#",
+      "#--tttt--#",
+      ".########."
+    ],
+    "say": "Say \"la la la\"."
+  },
+  "submissions": []
+}

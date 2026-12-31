@@ -1,0 +1,35 @@
+{
+  "id": "vt.badge.36",
+  "class": "vt.badge",
+  "section": "avatar",
+  "level": "badges",
+  "brief": "A golden tomato.",
+  "use": "three years and more",
+  "at": [
+    0,
+    0,
+    18,
+    18
+  ],
+  "order": 118,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "own": "icon.coin",
+    "say": "The gold of your coin."
+  },
+  "submissions": []
+}

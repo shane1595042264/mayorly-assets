@@ -1,0 +1,35 @@
+{
+  "id": "vt.emote.cry",
+  "class": "vt.emote",
+  "section": "avatar",
+  "level": "emotes",
+  "brief": "Two waterfalls.",
+  "use": "a loss",
+  "at": [
+    0,
+    0,
+    28,
+    28
+  ],
+  "order": 101,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f62d",
+    "say": "As much water as fits."
+  },
+  "submissions": []
+}

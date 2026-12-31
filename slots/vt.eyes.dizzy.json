@@ -1,0 +1,53 @@
+{
+  "id": "vt.eyes.dizzy",
+  "class": "vt.part.4",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "A spiral in place of each eye, turning.",
+  "use": "hit on the head, out of its depth",
+  "at": [
+    18,
+    33,
+    28,
+    11
+  ],
+  "order": 46,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    90,
+    90,
+    90,
+    90
+  ],
+  "poses": [
+    "a spiral",
+    "a quarter further",
+    "half way",
+    "three quarters"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f635 200d 1f4ab",
+    "say": "Two spirals, turning the same way."
+  },
+  "submissions": []
+}

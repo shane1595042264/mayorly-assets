@@ -1,0 +1,35 @@
+{
+  "id": "vt.mark.muted",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "thinks",
+  "brief": "A microphone struck through.",
+  "use": "muted: it moves its lips and nobody hears",
+  "at": [
+    46,
+    6,
+    14,
+    14
+  ],
+  "order": 57,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f507",
+    "say": "The bar has to be seen first."
+  },
+  "submissions": []
+}

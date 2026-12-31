@@ -1,0 +1,41 @@
+{
+  "id": "vt.eyes.heart",
+  "class": "vt.part.2",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "A heart in place of each eye. They beat.",
+  "use": "in love",
+  "at": [
+    18,
+    33,
+    28,
+    11
+  ],
+  "order": 43,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    180,
+    180
+  ],
+  "poses": [
+    "two hearts",
+    "a pixel larger"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f60d",
+    "say": "Pink, or they vanish in the red."
+  },
+  "submissions": []
+}

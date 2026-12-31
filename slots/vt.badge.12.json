@@ -1,0 +1,35 @@
+{
+  "id": "vt.badge.12",
+  "class": "vt.badge",
+  "section": "avatar",
+  "level": "badges",
+  "brief": "A ripe one: your tomato.",
+  "use": "a year",
+  "at": [
+    0,
+    0,
+    18,
+    18
+  ],
+  "order": 115,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "own": "icon.tomato",
+    "say": "It fits: 16 pixels in a square of 18."
+  },
+  "submissions": []
+}

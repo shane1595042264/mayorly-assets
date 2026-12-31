@@ -1,0 +1,41 @@
+{
+  "id": "vt.eyes.shock",
+  "class": "vt.part.2",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "Two white rounds with a tiny dot in each, larger than its usual eyes. They tremble.",
+  "use": "shocked, afraid",
+  "at": [
+    19,
+    33,
+    26,
+    10
+  ],
+  "order": 35,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    70,
+    70
+  ],
+  "poses": [
+    "wide open, a dot in each",
+    "a pixel to the side"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f633",
+    "say": "White, round, and the dots are tiny."
+  },
+  "submissions": []
+}

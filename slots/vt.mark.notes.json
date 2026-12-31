@@ -1,0 +1,53 @@
+{
+  "id": "vt.mark.notes",
+  "class": "vt.part.4",
+  "section": "avatar",
+  "level": "thinks",
+  "brief": "Notes that dance on both sides while it sings.",
+  "use": "singing",
+  "at": [
+    1,
+    3,
+    62,
+    26
+  ],
+  "order": 54,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    150,
+    150,
+    150,
+    150
+  ],
+  "poses": [
+    "a note on the left",
+    "one on the right too",
+    "both higher",
+    "the left one is gone"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f3b6",
+    "say": "One on each side."
+  },
+  "submissions": []
+}

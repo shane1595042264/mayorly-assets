@@ -1,0 +1,35 @@
+{
+  "id": "vt.brows.angry",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "The inner ends down to the eyes, the outer ends up.",
+  "use": "angry, determined",
+  "at": [
+    18,
+    30,
+    28,
+    6
+  ],
+  "order": 31,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f620",
+    "say": "Two strokes that point at the nose."
+  },
+  "submissions": []
+}

@@ -1,0 +1,35 @@
+{
+  "id": "vt.emote.hype",
+  "class": "vt.emote",
+  "section": "avatar",
+  "level": "emotes",
+  "brief": "Arms up, stars for eyes, shouting.",
+  "use": "the emote a chat uses most",
+  "at": [
+    0,
+    0,
+    28,
+    28
+  ],
+  "order": 96,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f929",
+    "say": "Fill the square: an emote is seen at the size of a word."
+  },
+  "submissions": []
+}

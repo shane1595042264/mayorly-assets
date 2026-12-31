@@ -1,0 +1,53 @@
+{
+  "id": "vt.mark.dots",
+  "class": "vt.part.4",
+  "section": "avatar",
+  "level": "thinks",
+  "brief": "A thought in a cloud, dot by dot. An AI needs a second or three before it speaks, and this fills them: without it the stream looks frozen.",
+  "use": "thinking, before every answer",
+  "at": [
+    44,
+    4,
+    19,
+    14
+  ],
+  "order": 51,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    220,
+    220,
+    220,
+    420
+  ],
+  "poses": [
+    "a small cloud",
+    "one dot",
+    "two",
+    "three"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f4ad",
+    "say": "The dots come one after another."
+  },
+  "submissions": []
+}

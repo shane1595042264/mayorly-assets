@@ -3,14 +3,14 @@
  * Runs in CI, so the README is never a stale promise.
  * Run: node scripts/readme-status.mjs [--check]
  */
-import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs';
+import { readSlots } from '../lib/queue.mjs';
+import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { canvasOf, isUntouched } from '../lib/validate.mjs';
 import { isBaseOnly } from '../lib/base.mjs';
 import { checkSlot } from '../lib/check.mjs';
 
 const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
-const slots = readdirSync('slots').filter(f => f.endsWith('.json'))
-  .map(f => JSON.parse(readFileSync(`slots/${f}`, 'utf8')))
+const slots = readSlots()
   .sort((a, b) => (a.blocks === b.blocks ? a.id.localeCompare(b.id) : a.blocks < b.blocks ? -1 : 1));
 
 const rows = [];

@@ -1,0 +1,41 @@
+{
+  "id": "vt.mouth.laugh",
+  "class": "vt.part.2",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "Laughing out loud: a big half moon, teeth along the top, tongue below. Two frames that shake it.",
+  "use": "laughing",
+  "at": [
+    25,
+    43,
+    14,
+    11
+  ],
+  "order": 19,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    90,
+    90
+  ],
+  "poses": [
+    "wide open, teeth on top",
+    "a pixel lower, the tongue moves"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f606",
+    "say": "With the happy eyes this is the whole laugh."
+  },
+  "submissions": []
+}

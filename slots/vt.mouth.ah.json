@@ -1,0 +1,43 @@
+{
+  "id": "vt.mouth.ah",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "alive",
+  "brief": "The mouth wide open, as in \"ah\": a dark inside, a row of teeth along the top, a tongue at the bottom. With this one it talks.",
+  "use": "for \"ah\" and \"I\", and for every sound whose own mouth is not drawn yet",
+  "at": [
+    26,
+    44,
+    12,
+    10
+  ],
+  "order": 5,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "cells": [
+      ".########.",
+      "#wwwwwwww#",
+      "#--------#",
+      "#--------#",
+      "#--tttt--#",
+      "#-tttttt-#",
+      ".########."
+    ],
+    "say": "Teeth on top, tongue below, dark between."
+  },
+  "submissions": []
+}

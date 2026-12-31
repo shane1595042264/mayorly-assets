@@ -1,0 +1,38 @@
+{
+  "id": "vt.mouth.mbp",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "speaks",
+  "brief": "Lips pressed together, for M, B and P. A little wider and flatter than the mouth at rest.",
+  "use": "for M, B and P",
+  "at": [
+    26,
+    44,
+    12,
+    10
+  ],
+  "order": 9,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "cells": [
+      ".########.",
+      "##......##"
+    ],
+    "say": "Say \"mum\" and stop on the first letter."
+  },
+  "submissions": []
+}

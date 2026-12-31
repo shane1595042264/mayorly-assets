@@ -1,0 +1,35 @@
+{
+  "id": "vt.badge.bits.1000",
+  "class": "vt.badge",
+  "section": "avatar",
+  "level": "badges",
+  "brief": "A cloud with rain.",
+  "use": "1,000 bits",
+  "at": [
+    0,
+    0,
+    18,
+    18
+  ],
+  "order": 121,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f327 fe0f",
+    "say": "Three drops under it."
+  },
+  "submissions": []
+}

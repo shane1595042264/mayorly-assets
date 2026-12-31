@@ -1,0 +1,35 @@
+{
+  "id": "vt.throw.hammer",
+  "class": "vt.throw",
+  "section": "avatar",
+  "level": "wears",
+  "brief": "A squeaky hammer.",
+  "use": "chat throws it",
+  "at": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "order": 94,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f528",
+    "say": "Made of rubber, in two loud colours."
+  },
+  "submissions": []
+}

@@ -1,0 +1,53 @@
+{
+  "id": "vt.mark.sparkle",
+  "class": "vt.part.4",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "Small four pointed sparkles that come and go round it, never over its face.",
+  "use": "thrilled, proud, something new",
+  "at": [
+    1,
+    3,
+    62,
+    40
+  ],
+  "order": 42,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    110,
+    110,
+    110,
+    110
+  ],
+  "poses": [
+    "two sparkles",
+    "three",
+    "one, elsewhere",
+    "two, elsewhere"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "2728",
+    "say": "Three and five pixels large."
+  },
+  "submissions": []
+}

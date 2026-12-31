@@ -1,0 +1,41 @@
+{
+  "id": "vt.mark.exclaim",
+  "class": "vt.part.2",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "A mark that jumps up beside its head.",
+  "use": "shocked, an idea, somebody new in chat",
+  "at": [
+    47,
+    4,
+    9,
+    14
+  ],
+  "order": 37,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    80,
+    400
+  ],
+  "poses": [
+    "large",
+    "settled"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "2757",
+    "say": "With a dark outline, so that it reads on any game behind it."
+  },
+  "submissions": []
+}

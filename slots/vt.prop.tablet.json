@@ -1,0 +1,41 @@
+{
+  "id": "vt.prop.tablet",
+  "class": "vt.part.2",
+  "section": "avatar",
+  "level": "wears",
+  "brief": "A small screen with chat running over it. It glows a little on its belly.",
+  "use": "reading chat",
+  "at": [
+    20,
+    42,
+    24,
+    18
+  ],
+  "order": 80,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    400,
+    400
+  ],
+  "poses": [
+    "lines of text",
+    "a line further"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f4f1",
+    "say": "You see its screen from the side."
+  },
+  "submissions": []
+}

@@ -1,0 +1,35 @@
+{
+  "id": "vt.wear.crown",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "wears",
+  "brief": "A small crown among the leaves, a little askew.",
+  "use": "a record, a birthday of the channel",
+  "at": [
+    20,
+    4,
+    24,
+    14
+  ],
+  "order": 87,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f451",
+    "say": "Three points are enough."
+  },
+  "submissions": []
+}

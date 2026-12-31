@@ -1,0 +1,35 @@
+{
+  "id": "vt.panel.rules",
+  "class": "vt.panel",
+  "section": "avatar",
+  "level": "stream",
+  "brief": "The same sign, with the squeaky hammer.",
+  "use": "rules",
+  "at": [
+    0,
+    0,
+    64,
+    24
+  ],
+  "order": 133,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f528",
+    "say": "Room for one word."
+  },
+  "submissions": []
+}

@@ -1,0 +1,35 @@
+{
+  "id": "vt.badge.03",
+  "class": "vt.badge",
+  "section": "avatar",
+  "level": "badges",
+  "brief": "A little plant with real leaves.",
+  "use": "three months",
+  "at": [
+    0,
+    0,
+    18,
+    18
+  ],
+  "order": 112,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f33f",
+    "say": "Three leaves, toothed."
+  },
+  "submissions": []
+}

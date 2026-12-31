@@ -1,0 +1,41 @@
+{
+  "id": "vt.mark.vein",
+  "class": "vt.part.2",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "The red cross of four curves that anime puts on a forehead. It throbs. Lighter or darker than the skin under it, or it is lost.",
+  "use": "angry",
+  "at": [
+    46,
+    14,
+    11,
+    11
+  ],
+  "order": 33,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    160,
+    160
+  ],
+  "poses": [
+    "small",
+    "a pixel larger"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f4a2",
+    "say": "Exactly this one, in eleven pixels."
+  },
+  "submissions": []
+}

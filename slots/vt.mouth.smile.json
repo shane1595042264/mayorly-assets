@@ -1,0 +1,39 @@
+{
+  "id": "vt.mouth.smile",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "A wide shut smile, corners well up.",
+  "use": "happy, shy, after something good",
+  "at": [
+    26,
+    44,
+    12,
+    10
+  ],
+  "order": 17,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "cells": [
+      "#........#",
+      "##......##",
+      ".########."
+    ],
+    "say": "Wider than at rest, and the corners two pixels up."
+  },
+  "submissions": []
+}

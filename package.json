@@ -15,7 +15,7 @@
     "sheet": "node scripts/sheet.mjs",
     "placeholders": "node scripts/placeholders.mjs",
     "manifest": "node scripts/build-manifest.mjs --with-placeholders",
-    "test": "node scripts/selftest.mjs && node scripts/app-test.mjs",
+    "test": "node scripts/selftest.mjs && node scripts/slots-test.mjs && node scripts/avatar-test.mjs && node scripts/ase-test.mjs && node scripts/work-test.mjs && node scripts/sections-test.mjs",
     "status": "node scripts/readme-status.mjs",
     "issues": "node scripts/make-issues.mjs",
     "setup": "node scripts/setup.mjs",

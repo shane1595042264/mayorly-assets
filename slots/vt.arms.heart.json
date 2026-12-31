@@ -1,0 +1,35 @@
+{
+  "id": "vt.arms.heart",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "hands",
+  "brief": "Two hands that make a heart in front of it.",
+  "use": "thank you",
+  "at": [
+    18,
+    44,
+    28,
+    14
+  ],
+  "order": 64,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1faf6",
+    "say": "Two hands, one heart."
+  },
+  "submissions": []
+}

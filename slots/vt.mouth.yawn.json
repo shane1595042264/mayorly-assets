@@ -1,0 +1,47 @@
+{
+  "id": "vt.mouth.yawn",
+  "class": "vt.part.3",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "A yawn: it opens, stays, and closes.",
+  "use": "sleepy",
+  "at": [
+    26,
+    43,
+    12,
+    12
+  ],
+  "order": 48,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    260,
+    900,
+    300
+  ],
+  "poses": [
+    "opening",
+    "as wide as it goes",
+    "closing"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f971",
+    "say": "Tall, not wide."
+  },
+  "submissions": []
+}

@@ -4,7 +4,7 @@
 
 **All art is hand-drawn, by the founder or by community artists. No AI-generated art, ever.**
 
-One base unit: the **16x16 tile**. Every canvas is a whole multiple of it, which is what keeps atlas packing, collision, and camera zoom integer. The constraint is what lets a hundred artists produce art that looks like one game.
+The app uses the **16x16 tile** as its base unit. Tiles and furniture use whole multiples of it to keep atlas packing, collision and camera zoom on whole pixels.
 
 Live tool with a working validator: the workshop app.
 
@@ -22,6 +22,14 @@ Live tool with a working validator: the workshop app.
 | `icon` | 16x16 | 1 | centre (8,8) | 12 | inventory and list row glyphs |
 | `ui9` | 24x24 | 1 | 8px corners | 8 | nine slice panels and frames |
 | `crop` | 16x64 | 4, vertical strip | bottom centre (8,15) | 16 | 4 stage growth from a ticked task |
+
+## VTuber avatar
+
+Draw each part on a transparent 64x64 canvas. Count from (0,0) at the top left. The body is 44x38 at (10,22) with its last row at 59. The leaves start at (17,10). The two eyes start at (20,35) and (38,35), with brows above and cheeks below. The mouth fits in 12x10 at (26,44). The arms go at the sides and the marks go above. Each slot gives its own box as `[left, top, width, height]`.
+
+Keep the canvas whole, even for a few pixels of mouth. Separate parts let a blink, a word and a hop play together. Draw each pose by hand. The desk stacks frames vertically and moves parts by whole pixels. The grey corners and the other parts in Aseprite are guides only.
+
+Use up to 20 colours per drawing, or 48 for a 320x180 scene, overlay or wipe. A scene fills the screen. An overlay leaves space clear for the game. On stream, show the avatar at 6x, 8x or 12x and the full screen at 6x. Show 28x28 emotes and 18x18 badges at 1x, 2x or 4x. Show 64x24 panels and the 240x96 banner at 5x. Keep the pixel edges sharp at every size.
 
 ## Camera and projection
 

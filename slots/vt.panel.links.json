@@ -1,0 +1,36 @@
+{
+  "id": "vt.panel.links",
+  "class": "vt.panel",
+  "section": "avatar",
+  "level": "stream",
+  "brief": "The same sign, with a vine that runs off to the side.",
+  "use": "where else it is",
+  "at": [
+    0,
+    0,
+    64,
+    24
+  ],
+  "order": 135,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f517",
+    "near": true,
+    "say": "Room for one word."
+  },
+  "submissions": []
+}

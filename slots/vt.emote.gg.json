@@ -1,0 +1,35 @@
+{
+  "id": "vt.emote.gg",
+  "class": "vt.emote",
+  "section": "avatar",
+  "level": "emotes",
+  "brief": "A thumb up and two large letters, GG.",
+  "use": "the end of a game",
+  "at": [
+    0,
+    0,
+    28,
+    28
+  ],
+  "order": 105,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f44d",
+    "say": "The letters first: they are what is read."
+  },
+  "submissions": []
+}

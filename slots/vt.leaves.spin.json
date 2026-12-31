@@ -1,0 +1,60 @@
+{
+  "id": "vt.leaves.spin",
+  "class": "vt.part.4",
+  "section": "avatar",
+  "level": "thinks",
+  "brief": "Its leaves turn like a propeller while it thinks hard. It is its own loading wheel.",
+  "use": "thinking for longer than two seconds",
+  "at": [
+    14,
+    8,
+    36,
+    18
+  ],
+  "order": 52,
+  "status": "open",
+  "blocks": "later",
+  "base": {
+    "from": "vt.leaves",
+    "at": [
+      0,
+      0
+    ]
+  },
+  "ms": [
+    90,
+    90,
+    90,
+    90
+  ],
+  "poses": [
+    "from the front",
+    "turned a little",
+    "from the side, narrow",
+    "turned back"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f681",
+    "near": true,
+    "say": "The turning. Narrow in frame 3, as a coin seen from the side."
+  },
+  "submissions": []
+}

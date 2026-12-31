@@ -1,0 +1,35 @@
+{
+  "id": "vt.badge.bits.5000",
+  "class": "vt.badge",
+  "section": "avatar",
+  "level": "badges",
+  "brief": "A rainbow over a wet leaf.",
+  "use": "5,000 bits",
+  "at": [
+    0,
+    0,
+    18,
+    18
+  ],
+  "order": 122,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f308",
+    "say": "Four colours are enough."
+  },
+  "submissions": []
+}

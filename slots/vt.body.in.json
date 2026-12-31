@@ -1,0 +1,66 @@
+{
+  "id": "vt.body.in",
+  "class": "vt.part.5",
+  "section": "avatar",
+  "level": "moves",
+  "brief": "How it comes on: a seed, a sprout, a tomato, in half a second. The face is there from frame 4.",
+  "use": "the stream begins",
+  "at": [
+    8,
+    14,
+    48,
+    46
+  ],
+  "order": 75,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    90,
+    90,
+    70,
+    80,
+    90
+  ],
+  "poses": [
+    "a seed on the ground",
+    "a sprout",
+    "a small green tomato",
+    "too tall, just for a moment",
+    "your body"
+  ],
+  "lift": [
+    [
+      0,
+      34
+    ],
+    [
+      0,
+      22
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      -4
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "draw": [
+    false,
+    false,
+    false,
+    true,
+    true
+  ],
+  "like": {
+    "emoji": "1f331",
+    "say": "It grows up in five pictures."
+  },
+  "submissions": []
+}

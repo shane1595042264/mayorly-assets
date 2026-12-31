@@ -1,0 +1,47 @@
+{
+  "id": "vt.emote.bonk",
+  "class": "vt.emote.3",
+  "section": "avatar",
+  "level": "emotes",
+  "brief": "The squeaky hammer lands on its head.",
+  "use": "somebody wrote something they should not have",
+  "at": [
+    0,
+    0,
+    28,
+    28
+  ],
+  "order": 104,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    220,
+    70,
+    240
+  ],
+  "poses": [
+    "the hammer is up",
+    "on its head: flat",
+    "back up, dizzy"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f528",
+    "say": "Flat in the middle frame."
+  },
+  "submissions": []
+}

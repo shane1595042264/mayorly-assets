@@ -37,11 +37,30 @@ export function example(s, state, still) {
   const l = s.like;
   if (!l) return null;
   const ms = still ? null : s.framed?.ms ?? (s.framed ? Array(s.frames).fill(1000 / s.framed.fps) : null);
+  if (l.emoji) {
+    const symbol = String.fromCodePoint(...l.emoji.split(' ').map(c => parseInt(c, 16)));
+    return { title: l.near ? 'The nearest example' : 'For example', say: l.say,
+      all: box => `<span class="emoji" style="font-size:${box < 80 ? 38 : 78}px">${esc(symbol)}</span>` };
+  }
+  if (l.cells) return { title: 'Cell by cell', say: l.say, all: box => diagram(l.cells, box) };
+  if (l.own) {
+    const own = state.appSlots.find(o => o.id === l.own && o.mtime && (o.phase === 'done' || o.phase === 'passing'));
+    if (!own) return null;
+    return { title: 'From the app', say: l.say, all: box => {
+      const k = Math.max(1, Math.floor(box / Math.max(own.w, own.h)));
+      return `<img class="px" width="${own.w * k}" height="${own.h * k}" src="/art/${own.id}.png?v=${own.mtime}" alt="${esc(own.id)}">`;
+    } };
+  }
   if (l.icon) return state.stock ? { title: 'What the app shows now', say: l.say, one: () => '', all: (box) => `<img class="ex-icon" src="/stock/${l.icon}.svg" width="${box * 0.7}" height="${box * 0.7}" alt="">` } : null;
   if (l.turn) return { title: 'For example', say: l.say, one: (f, box) => turnHtml(l.turn, [l.wide[f]], box * 0.8), all: (box) => turnHtml(l.turn, l.wide, box * 0.7, ms) };
   if (!l.pet) return null;
   if (!state.codex?.length) return { missing: true, title: "Codex's, for example", say: l.say };
   const pet = state.codex.includes(l.pet) ? l.pet : state.codex[0];
+  if (s.section === 'avatar') return {
+    title: `${nameOf(pet)}, a Codex pet`, say: l.say,
+    one: f => petHtml(pet, [l.frames[f]], H),
+    all: () => petHtml(pet, l.frames, H, ms),
+  };
   return {
     title: l.near ? `The nearest: ${nameOf(pet)}, a Codex pet` : `${nameOf(pet)}, one of Codex's pets`,
     say: l.say,
@@ -53,6 +72,13 @@ export function example(s, state, still) {
       return `<figure title="${esc(nameOf(p))}">${petHtml(p, refs, 52, still ? null : refs.map(() => PACE[l.action]))}<figcaption>${esc(nameOf(p))}</figcaption></figure>`;
     }).join('') : '',
   };
+}
+
+// These are the cells from the brief. They never become a layer or an image file.
+function diagram(rows, box) {
+  const size = Math.min(14, Math.floor(box / Math.max(rows.length, rows[0].length)));
+  const ink = { '#': '#2e222f', '-': '#45293f', w: '#fff', t: '#ed8099', r: '#f68181', b: '#8ff8e2', y: '#f9c22b' };
+  return `<span class="cells" style="grid-template-columns:repeat(${rows[0].length}, ${size}px);grid-auto-rows:${size}px">${[...rows.join('')].map(c => `<i style="background:${ink[c] ?? 'transparent'}"></i>`).join('')}</span>`;
 }
 
 /** Turns every example that plays to the frame it is on. */

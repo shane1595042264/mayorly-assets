@@ -1,0 +1,65 @@
+{
+  "id": "vt.stream.wipe",
+  "class": "vt.wipe",
+  "section": "avatar",
+  "level": "stream",
+  "brief": "Leaves sweep across the screen from left to right, and behind them the scene has changed. Frames 3 and 4 leave nothing clear. The last and the largest: it can wait.",
+  "use": "between two scenes",
+  "at": [
+    0,
+    0,
+    320,
+    180
+  ],
+  "order": 137,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    60,
+    60,
+    60,
+    60,
+    60,
+    60
+  ],
+  "poses": [
+    "leaves come in from the left",
+    "half way",
+    "the whole screen is green",
+    "still green",
+    "they leave on the right",
+    "the last tips"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f343",
+    "say": "Left to right in a third of a second."
+  },
+  "submissions": []
+}

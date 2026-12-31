@@ -1,0 +1,36 @@
+{
+  "id": "vt.wear.witch",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "wears",
+  "brief": "A wide hat with a bent tip. The leaves are hidden while it wears it.",
+  "use": "October",
+  "at": [
+    8,
+    0,
+    48,
+    26
+  ],
+  "order": 89,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f9d9",
+    "near": true,
+    "say": "The hat, with a wide brim."
+  },
+  "submissions": []
+}

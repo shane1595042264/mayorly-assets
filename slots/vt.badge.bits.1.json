@@ -1,0 +1,35 @@
+{
+  "id": "vt.badge.bits.1",
+  "class": "vt.badge",
+  "section": "avatar",
+  "level": "badges",
+  "brief": "A drop of water.",
+  "use": "the first bits",
+  "at": [
+    0,
+    0,
+    18,
+    18
+  ],
+  "order": 119,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f4a7",
+    "say": "One drop."
+  },
+  "submissions": []
+}

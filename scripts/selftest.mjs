@@ -319,6 +319,8 @@ await t('a non-png is rejected', new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9]), SP
     fs.mkdirSync(join(A, 'palette'));
     fs.copyFileSync('classes.json', join(A, 'classes.json'));
     fs.copyFileSync('palette/resurrect-64.hex', join(A, 'palette', 'resurrect-64.hex'));
+    const avatarSlot = { id: 'vt.test', section: 'avatar', class: 'vt.part', order: 1, status: 'open', blocks: 'later' };
+    fs.writeFileSync(join(A, 'slots/vt.test.json'), JSON.stringify(avatarSlot));
     for (const s of ['icon.a', 'icon.b']) fs.writeFileSync(join(A, 'slots', `${s}.json`), JSON.stringify({ id: s, class: 'icon', status: 'open', blocks: 'today', brief: 'b', use: 'u' }, null, 2) + '\n');
     fs.writeFileSync(join(A, '.gitignore'), '.desk/\n');
     git(top, 'init', '--quiet', '-b', 'main', A);
@@ -367,6 +369,21 @@ await t('a non-png is rejected', new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9]), SP
     // A still has its untracked copy: pulling moves it aside rather than failing or overwriting.
     await at(A, () => syncA.now());
     check('sync: a pull over an untracked copy keeps that copy aside', syncA.status.state === 'ok' && git(A, 'rev-parse', 'HEAD') === git(A, 'rev-parse', 'origin/main') && fs.existsSync(join(A, '.desk', 'kept')));
+
+    const avatarFile = 'art/vt.test@1x.png';
+    const dots = await encodeIndexedPNG(64, 64, pal, (x, y) => x === 29 && y === 47 ? 1 : 0);
+    fs.writeFileSync(join(A, avatarFile), dots);
+    await at(A, () => syncA.now());
+    const wip = JSON.parse(git(A, 'show', `origin/${WIP_BRANCH}:desk.json`));
+    check('sync: the avatar travels in desk-wip without joining the app list',
+      wip.wip.join() === avatarSlot.id && wip.avatar.slots[0].phase === 'passing' && !wip.slots.some(s => s.id === avatarSlot.id));
+    await at(B, () => syncB.now());
+    check('sync: another computer gets the avatar strip', fs.readFileSync(join(B, avatarFile)).equals(dots));
+    fs.writeFileSync(join(B, 'slots/vt.test.json'), JSON.stringify({ ...avatarSlot, status: 'done' }));
+    syncB.touched(avatarSlot.id, 'done');
+    await at(B, () => syncB.now());
+    check('sync: a finished avatar strip goes to main', git(B, 'ls-tree', '-r', '--name-only', 'origin/main').includes(avatarFile));
+    await at(A, () => syncA.now());
 
     // A draws icon.b, not passing (soft alpha); B has drawn its own icon.b meanwhile: B's stays.
     const broken = await draw(2, 2, [pal[5]], 128);

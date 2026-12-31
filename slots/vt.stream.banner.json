@@ -1,0 +1,35 @@
+{
+  "id": "vt.stream.banner",
+  "class": "vt.banner",
+  "section": "avatar",
+  "level": "stream",
+  "brief": "The top of the channel page: a row of tomato plants from left to right, seed to ripe. The middle third is what a phone shows.",
+  "use": "the channel page",
+  "at": [
+    0,
+    0,
+    240,
+    96
+  ],
+  "order": 131,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f331",
+    "say": "From a seed on the left to red on the right."
+  },
+  "submissions": []
+}

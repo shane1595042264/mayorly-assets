@@ -5,7 +5,8 @@
  *
  * Run: tf sheet        (opens sheet.html with your default browser)
  */
-import { readFileSync, readdirSync, existsSync, writeFileSync } from 'fs';
+import { readSlots } from '../lib/queue.mjs';
+import { readFileSync, existsSync, writeFileSync } from 'fs';
 import { canvasOf, isUntouched } from '../lib/validate.mjs';
 import { checkSlot } from '../lib/check.mjs';
 import { openFile } from '../lib/open.mjs';
@@ -14,8 +15,7 @@ import { loadPalette } from '../lib/validate.mjs';
 const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
 const MASTER = existsSync('palette/resurrect-64.hex')
   ? loadPalette(readFileSync('palette/resurrect-64.hex', 'utf8')) : null;
-const slots = readdirSync('slots').filter(f => f.endsWith('.json'))
-  .map(f => JSON.parse(readFileSync(`slots/${f}`, 'utf8')))
+const slots = readSlots()
   .sort((a, b) => a.class.localeCompare(b.class) || a.id.localeCompare(b.id));
 
 const cards = [];

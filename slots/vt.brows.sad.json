@@ -1,0 +1,35 @@
+{
+  "id": "vt.brows.sad",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "The inner ends up, the outer ends down. Even with a smile below it this is a worried face.",
+  "use": "sad, worried, crying, sorry",
+  "at": [
+    18,
+    29,
+    28,
+    6
+  ],
+  "order": 26,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f97a",
+    "say": "The inner ends go up."
+  },
+  "submissions": []
+}

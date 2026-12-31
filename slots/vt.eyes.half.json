@@ -1,0 +1,43 @@
+{
+  "id": "vt.eyes.half",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "looks",
+  "brief": "The upper lid comes halfway down. Leave a glint just below it. This softens the blink on the way down and up.",
+  "use": "just before and after every blink, and when it is tired",
+  "at": [
+    20,
+    35,
+    24,
+    7
+  ],
+  "order": 7,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "cells": [
+      "......",
+      "......",
+      "......",
+      "######",
+      "#ww###",
+      "######",
+      ".####."
+    ],
+    "say": "The lid is down half way."
+  },
+  "submissions": []
+}

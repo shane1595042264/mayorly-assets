@@ -1,0 +1,35 @@
+{
+  "id": "vt.body",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "alive",
+  "brief": "Your tomato, close up: 44 wide and 38 high, sitting on the last row of the box. Same round shape, same reds, same light from the upper left as the small one, with room to show it: a bright spot top left, a darker rim bottom right. No face, no leaves, no arms on it: they are drawings of their own, so that each can move.",
+  "use": "the whole time: everything else lies on it",
+  "at": [
+    10,
+    22,
+    44,
+    38
+  ],
+  "order": 1,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "own": "icon.tomato",
+    "say": "Your own tomato. This is the same one, three times as close."
+  },
+  "submissions": []
+}

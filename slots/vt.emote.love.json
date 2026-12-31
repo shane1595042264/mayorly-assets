@@ -1,0 +1,35 @@
+{
+  "id": "vt.emote.love",
+  "class": "vt.emote",
+  "section": "avatar",
+  "level": "emotes",
+  "brief": "It hugs a heart that is larger than itself.",
+  "use": "thank you, love it",
+  "at": [
+    0,
+    0,
+    28,
+    28
+  ],
+  "order": 100,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f970",
+    "say": "The heart in front."
+  },
+  "submissions": []
+}

@@ -1,0 +1,35 @@
+{
+  "id": "vt.prop.sign",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "wears",
+  "brief": "A wooden sign it holds up, empty: the words come from the stream. Keep the middle plain.",
+  "use": "a goal, a poll, back in five minutes",
+  "at": [
+    8,
+    40,
+    48,
+    20
+  ],
+  "order": 81,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1faa7",
+    "say": "Plain in the middle, 40 by 12."
+  },
+  "submissions": []
+}

@@ -1,0 +1,41 @@
+{
+  "id": "vt.tears.pool",
+  "class": "vt.part.2",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "Water standing in the lower lids, about to run over. Light blue with a white glint.",
+  "use": "just before crying, very touched",
+  "at": [
+    18,
+    39,
+    28,
+    5
+  ],
+  "order": 29,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    220,
+    220
+  ],
+  "poses": [
+    "water in both eyes",
+    "it glitters"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f979",
+    "say": "Nothing has fallen yet."
+  },
+  "submissions": []
+}

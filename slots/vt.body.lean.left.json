@@ -1,0 +1,62 @@
+{
+  "id": "vt.body.lean.left",
+  "class": "vt.part.2",
+  "section": "avatar",
+  "level": "moves",
+  "brief": "The same to the left. It starts as the other one in a mirror: put the light back on the upper left.",
+  "use": "reading chat on the other side, dancing",
+  "at": [
+    4,
+    21,
+    50,
+    39
+  ],
+  "order": 69,
+  "status": "open",
+  "blocks": "later",
+  "base": [
+    {
+      "from": "vt.body.lean",
+      "at": [
+        0,
+        0
+      ],
+      "flip": true
+    },
+    {
+      "from": "vt.body",
+      "at": [
+        0,
+        0
+      ]
+    }
+  ],
+  "ms": [
+    90,
+    600
+  ],
+  "poses": [
+    "begins to lean to the left",
+    "leans, its foot where it was"
+  ],
+  "lift": [
+    [
+      -1,
+      0
+    ],
+    [
+      -3,
+      1
+    ]
+  ],
+  "like": {
+    "pet": "hoots",
+    "action": "review",
+    "say": "The other way.",
+    "frames": [
+      "review/0",
+      "review/1"
+    ]
+  },
+  "submissions": []
+}

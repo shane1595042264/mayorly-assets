@@ -1,0 +1,35 @@
+{
+  "id": "vt.arm.chin",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "hands",
+  "brief": "One hand at its chin. Draw the other arm down as in vt.arms.",
+  "use": "thinking",
+  "at": [
+    30,
+    46,
+    30,
+    12
+  ],
+  "order": 60,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f914",
+    "say": "The hand is under the mouth, not over it."
+  },
+  "submissions": []
+}

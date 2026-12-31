@@ -1,0 +1,35 @@
+{
+  "id": "vt.eyes.happy",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "Eyes shut from smiling: two arcs bent upward.",
+  "use": "happy, laughing, proud",
+  "at": [
+    20,
+    35,
+    24,
+    7
+  ],
+  "order": 16,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f60a",
+    "say": "Eyes that smile by themselves."
+  },
+  "submissions": []
+}

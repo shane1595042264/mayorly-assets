@@ -10,6 +10,7 @@
 import { readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
 import { newCanvas } from '../lib/base.mjs';
+import { prepareAvatar } from '../lib/avatar-work.mjs';
 import { loadPalette } from '../lib/validate.mjs';
 import { canvasOf } from '../lib/validate.mjs';
 import { loadQueue } from '../lib/queue.mjs';
@@ -69,6 +70,14 @@ const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
 const slot = JSON.parse(readFileSync(`slots/${id}.json`, 'utf8'));
 const cls = classes[slot.class], { w, h } = canvasOf(cls);
 const file = `art/${id}@1x.png`;
+
+if (slot.section === 'avatar') {
+  const { file: target } = await prepareAvatar(slot, cls);
+  printSlot(slot, classes);
+  console.log(`  ${target} opens on the drawing layer. Leave tf watch or the desk running to update ${file}.`);
+  if (!process.argv.includes('--no-open')) openAseprite([target]);
+  process.exit(0);
+}
 
 if (existsSync(file)) console.log(`${file} already exists, leaving it alone.`);
 else {

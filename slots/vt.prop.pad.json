@@ -1,0 +1,41 @@
+{
+  "id": "vt.prop.pad",
+  "class": "vt.part.2",
+  "section": "avatar",
+  "level": "wears",
+  "brief": "A controller held in both hands.",
+  "use": "playing",
+  "at": [
+    18,
+    46,
+    28,
+    14
+  ],
+  "order": 79,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    130,
+    130
+  ],
+  "poses": [
+    "one button pressed",
+    "the other"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f3ae",
+    "say": "The buttons are what moves."
+  },
+  "submissions": []
+}

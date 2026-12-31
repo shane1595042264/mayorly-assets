@@ -11,13 +11,13 @@
  *
  * Run: node scripts/placeholders.mjs
  */
-import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync, rmSync } from 'fs';
+import { readSlots } from '../lib/queue.mjs';
+import { readFileSync, existsSync, mkdirSync, writeFileSync, rmSync } from 'fs';
 import { encodePNG } from '../lib/png.mjs';
 import { canvasOf } from '../lib/validate.mjs';
 
 const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
-const slots = readdirSync('slots').filter(f => f.endsWith('.json'))
-  .map(f => JSON.parse(readFileSync(`slots/${f}`, 'utf8')));
+const slots = readSlots();
 
 rmSync('placeholders', { recursive: true, force: true });
 mkdirSync('placeholders', { recursive: true });

@@ -1,0 +1,47 @@
+{
+  "id": "vt.mark.sweat",
+  "class": "vt.part.3",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "One big drop at the temple, light blue with a glint, sliding down.",
+  "use": "nervous, awkward",
+  "at": [
+    45,
+    22,
+    9,
+    13
+  ],
+  "order": 38,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    260,
+    200,
+    200
+  ],
+  "poses": [
+    "a drop at its temple",
+    "a pixel lower",
+    "two pixels lower"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f605",
+    "say": "The drop."
+  },
+  "submissions": []
+}

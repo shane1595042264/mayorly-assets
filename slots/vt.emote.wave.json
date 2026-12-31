@@ -1,0 +1,53 @@
+{
+  "id": "vt.emote.wave",
+  "class": "vt.emote.4",
+  "section": "avatar",
+  "level": "emotes",
+  "brief": "Hello and goodbye. Frame 1 is the still one.",
+  "use": "hello, goodbye",
+  "at": [
+    0,
+    0,
+    28,
+    28
+  ],
+  "order": 99,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    110,
+    110,
+    110,
+    110
+  ],
+  "poses": [
+    "the hand to the left",
+    "upright",
+    "to the right",
+    "upright: copy frame 2"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f44b",
+    "say": "Face and hand, nothing else."
+  },
+  "submissions": []
+}

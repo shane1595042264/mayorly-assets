@@ -1,0 +1,35 @@
+{
+  "id": "vt.emote.sleep",
+  "class": "vt.emote",
+  "section": "avatar",
+  "level": "emotes",
+  "brief": "Asleep under its own leaf, with one z.",
+  "use": "good night",
+  "at": [
+    0,
+    0,
+    28,
+    28
+  ],
+  "order": 107,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f634",
+    "say": "One z is enough."
+  },
+  "submissions": []
+}

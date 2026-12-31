@@ -1,0 +1,36 @@
+{
+  "id": "vt.arms.hold",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "hands",
+  "brief": "Both hands in front, as round something. What it holds is a drawing of its own and lies between its body and these hands.",
+  "use": "holding a mug, a microphone, a controller",
+  "at": [
+    12,
+    46,
+    40,
+    12
+  ],
+  "order": 65,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f932",
+    "near": true,
+    "say": "Closed round something you cannot see."
+  },
+  "submissions": []
+}

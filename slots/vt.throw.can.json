@@ -1,0 +1,36 @@
+{
+  "id": "vt.throw.can",
+  "class": "vt.throw",
+  "section": "avatar",
+  "level": "wears",
+  "brief": "A watering can. Chat waters it.",
+  "use": "chat throws it",
+  "at": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "order": 92,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1faa3",
+    "near": true,
+    "say": "With a spout."
+  },
+  "submissions": []
+}

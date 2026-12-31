@@ -1,0 +1,35 @@
+{
+  "id": "vt.cheeks.blush",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "Two pink patches under the eyes, two or three slanted strokes in each. They lie under the eyes and beside the mouth.",
+  "use": "shy, in love, praised",
+  "at": [
+    13,
+    43,
+    38,
+    4
+  ],
+  "order": 20,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "263a fe0f",
+    "say": "Pink has to be lighter than the red it lies on."
+  },
+  "submissions": []
+}

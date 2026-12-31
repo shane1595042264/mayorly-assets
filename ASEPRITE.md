@@ -2,7 +2,15 @@
 
 Everything here is verified against Aseprite's own source, not blog posts. If you follow the three settings below you will never see a format error.
 
-## Three settings, once, and you are done
+## VTuber avatar
+
+Start working opens `work/<id>/<id>.aseprite` in RGB with the 64 swatches, grid and frame times ready. Leave it in RGB. The indexed setup below is for the app.
+
+Draw on **draw here**. It opens selected. The grey corners mark the box. The tomato shows underneath and anything in front shows faintly. Keep the locked guides and their names. You can add drawing layers. Hide a layer or group to leave it out of the PNG.
+
+Save with **Cmd+S** or **Ctrl+S**. The desk or `tf watch` updates the strip in `art/`. No separate export is needed. To refresh the guides after drawing another piece, close the file and open it from the desk at least two minutes after saving.
+
+## Three settings for the app
 
 ### 1. Never use a Background layer
 

@@ -1,0 +1,35 @@
+{
+  "id": "vt.eyes.smug",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "Half shut with a flat lid, looking to one side. It knows something you do not.",
+  "use": "smug, teasing",
+  "at": [
+    20,
+    35,
+    24,
+    7
+  ],
+  "order": 21,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f60f",
+    "say": "The lid is flat, and the eyes look sideways."
+  },
+  "submissions": []
+}

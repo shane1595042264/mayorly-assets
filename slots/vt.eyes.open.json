@@ -1,0 +1,43 @@
+{
+  "id": "vt.eyes.open",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "alive",
+  "brief": "Two eyes, 6 wide and 7 high, twelve pixels apart. Two dark ovals with a white glint in the upper left of each read best at this size. Every other pair of eyes takes its place from these.",
+  "use": "whenever it looks at you",
+  "at": [
+    20,
+    35,
+    24,
+    7
+  ],
+  "order": 2,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "cells": [
+      ".####.",
+      "#ww###",
+      "#ww###",
+      "######",
+      "######",
+      "######",
+      ".####."
+    ],
+    "say": "One eye, pixel by pixel, so that you see the size. The shape is yours to make."
+  },
+  "submissions": []
+}

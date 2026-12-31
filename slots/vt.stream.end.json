@@ -1,0 +1,35 @@
+{
+  "id": "vt.stream.end",
+  "class": "vt.scene",
+  "section": "avatar",
+  "level": "stream",
+  "brief": "Night in the garden, one light in the window. Leave the left half free for names.",
+  "use": "after the stream",
+  "at": [
+    0,
+    0,
+    320,
+    180
+  ],
+  "order": 127,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f319",
+    "say": "The light is still on."
+  },
+  "submissions": []
+}

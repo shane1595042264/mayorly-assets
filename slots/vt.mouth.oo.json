@@ -1,0 +1,40 @@
+{
+  "id": "vt.mouth.oo",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "speaks",
+  "brief": "A small tight round one, for \"oo\" and W. Clearly smaller than \"oh\", or the two look the same.",
+  "use": "for \"oo\", U and W",
+  "at": [
+    26,
+    44,
+    12,
+    10
+  ],
+  "order": 13,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "cells": [
+      ".###.",
+      "#---#",
+      "#---#",
+      ".###."
+    ],
+    "say": "Say \"you\", and hold it."
+  },
+  "submissions": []
+}

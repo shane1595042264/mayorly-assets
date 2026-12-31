@@ -1,0 +1,48 @@
+{
+  "id": "vt.mark.ear",
+  "class": "vt.part.3",
+  "section": "avatar",
+  "level": "thinks",
+  "brief": "Sound coming in at its side: arcs, one more in each frame.",
+  "use": "listening to somebody",
+  "at": [
+    46,
+    24,
+    16,
+    20
+  ],
+  "order": 53,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    200,
+    200,
+    200
+  ],
+  "poses": [
+    "one arc",
+    "two arcs",
+    "three arcs"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f442",
+    "near": true,
+    "say": "Only the sound: three arcs."
+  },
+  "submissions": []
+}

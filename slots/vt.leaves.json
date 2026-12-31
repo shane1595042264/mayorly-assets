@@ -1,0 +1,41 @@
+{
+  "id": "vt.leaves",
+  "class": "vt.part.2",
+  "section": "avatar",
+  "level": "looks",
+  "brief": "The green star on top and its short stalk. Apart from the body, so that they can lag a moment behind when it hops. Two frames: they breathe.",
+  "use": "the whole time, on top of its head",
+  "at": [
+    17,
+    10,
+    30,
+    18
+  ],
+  "order": 6,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    900,
+    900
+  ],
+  "poses": [
+    "as they lie",
+    "the tips a pixel lower"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "own": "icon.tomato",
+    "say": "The leaves of your own tomato, larger."
+  },
+  "submissions": []
+}

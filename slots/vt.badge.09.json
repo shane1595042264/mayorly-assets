@@ -1,0 +1,36 @@
+{
+  "id": "vt.badge.09",
+  "class": "vt.badge",
+  "section": "avatar",
+  "level": "badges",
+  "brief": "A small green tomato.",
+  "use": "nine months",
+  "at": [
+    0,
+    0,
+    18,
+    18
+  ],
+  "order": 114,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1fad2",
+    "near": true,
+    "say": "That green, and round."
+  },
+  "submissions": []
+}

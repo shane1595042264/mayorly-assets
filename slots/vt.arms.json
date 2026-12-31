@@ -1,0 +1,38 @@
+{
+  "id": "vt.arms",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "hands",
+  "brief": "Two small arms at its sides, hands down. Stubs, or thin green vines with a leaf for a hand: choose one kind here and keep it for all of them. It has to stay a tomato.",
+  "use": "whenever its hands do nothing",
+  "at": [
+    4,
+    40,
+    56,
+    16
+  ],
+  "order": 58,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "pet": "dewey",
+    "say": "Two short arms and it is a person.",
+    "frames": [
+      "idle/0"
+    ]
+  },
+  "submissions": []
+}

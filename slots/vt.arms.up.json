@@ -1,0 +1,41 @@
+{
+  "id": "vt.arms.up",
+  "class": "vt.part.2",
+  "section": "avatar",
+  "level": "hands",
+  "brief": "Both arms in the air.",
+  "use": "cheering, a new subscriber",
+  "at": [
+    1,
+    14,
+    62,
+    34
+  ],
+  "order": 61,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    110,
+    110
+  ],
+  "poses": [
+    "both arms up",
+    "higher still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f64c",
+    "say": "High, and wide apart: they must not cover its leaves."
+  },
+  "submissions": []
+}

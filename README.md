@@ -156,6 +156,14 @@ A strip of frames (a pet state that moves, the coin turning) is drawn one frame 
 
 With the app checked out beside this repo (as `app`, `Mayorly` or `mayorly-app`, or wherever `MAYORLY_APP` says), the desk also runs the app's `npm run art -- --watch`, so every passing save is in the app straight away (`--no-app` turns that off). It replaces `tf scaffold` and `tf watch` while you draw alone; they still work.
 
+### VTuber avatar
+
+Press **2** or open [VTuber avatar](http://127.0.0.1:4780/#avatar) while the desk runs. Press **1** for the app. The desk remembers your tab. The avatar has its own list and count.
+
+Start with `vt.body`, then `vt.eyes.open`, `vt.eyes.shut`, `vt.mouth.rest` and `vt.mouth.ah`. Pick a slot and press **Enter**. Draw on **draw here** in Aseprite. The other layers show where the part fits. Save the layered file and the desk updates the PNG and the stage. Press **d** when it passes.
+
+Those five drawings let the tomato blink and talk. Type in **Say something** and press **Enter** for a silent preview. Dim buttons work with the drawings you have. Pick one to see which pieces it still needs.
+
 ### The tomato's states, moments and ways
 
 Modelled on how OpenAI's Codex animates its desktop pets (their format, never their art): four frames an action, each with its own time on screen, played three times and then left almost still, so a pet that is up all day is not a flicker in the corner of the eye.

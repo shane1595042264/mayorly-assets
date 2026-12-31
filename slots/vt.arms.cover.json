@@ -1,0 +1,35 @@
+{
+  "id": "vt.arms.cover",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "hands",
+  "brief": "Both hands over its eyes.",
+  "use": "cannot watch",
+  "at": [
+    16,
+    33,
+    32,
+    16
+  ],
+  "order": 63,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f648",
+    "say": "Hands over the eyes, the mouth still shows."
+  },
+  "submissions": []
+}

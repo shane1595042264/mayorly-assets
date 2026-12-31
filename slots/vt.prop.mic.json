@@ -1,0 +1,35 @@
+{
+  "id": "vt.prop.mic",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "wears",
+  "brief": "A microphone in its hand, tilted toward its mouth.",
+  "use": "singing, an announcement",
+  "at": [
+    30,
+    38,
+    18,
+    22
+  ],
+  "order": 77,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f3a4",
+    "say": "Hand height, the head just under the mouth."
+  },
+  "submissions": []
+}

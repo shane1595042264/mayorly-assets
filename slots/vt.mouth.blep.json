@@ -1,0 +1,35 @@
+{
+  "id": "vt.mouth.blep",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "A small smile with the tip of the tongue left out.",
+  "use": "silly, very concentrated, caught",
+  "at": [
+    26,
+    44,
+    12,
+    10
+  ],
+  "order": 25,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f60b",
+    "say": "Only the tip."
+  },
+  "submissions": []
+}

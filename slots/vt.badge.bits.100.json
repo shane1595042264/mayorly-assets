@@ -1,0 +1,36 @@
+{
+  "id": "vt.badge.bits.100",
+  "class": "vt.badge",
+  "section": "avatar",
+  "level": "badges",
+  "brief": "A small watering can.",
+  "use": "100 bits",
+  "at": [
+    0,
+    0,
+    18,
+    18
+  ],
+  "order": 120,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f6bf",
+    "near": true,
+    "say": "Water, more of it."
+  },
+  "submissions": []
+}

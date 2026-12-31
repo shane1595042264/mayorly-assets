@@ -1,0 +1,53 @@
+{
+  "id": "vt.mark.zzz",
+  "class": "vt.part.4",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "Letters that drift up and grow.",
+  "use": "asleep, offline",
+  "at": [
+    44,
+    2,
+    19,
+    22
+  ],
+  "order": 50,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    320,
+    320,
+    320,
+    320
+  ],
+  "poses": [
+    "one z",
+    "two",
+    "three",
+    "the first has gone"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f4a4",
+    "say": "Small, larger, large."
+  },
+  "submissions": []
+}

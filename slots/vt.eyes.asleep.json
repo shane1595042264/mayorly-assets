@@ -1,0 +1,35 @@
+{
+  "id": "vt.eyes.asleep",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "Asleep: two arcs that hang down, softer than a blink.",
+  "use": "asleep, offline",
+  "at": [
+    20,
+    35,
+    24,
+    7
+  ],
+  "order": 49,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f634",
+    "say": "The arcs hang down."
+  },
+  "submissions": []
+}

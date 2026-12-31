@@ -33,4 +33,5 @@ if (process.argv.includes('--staged')) {
   json = await deskJson();
 }
 writeFileSync('desk.json', json);
-console.log(`desk.json: ${JSON.parse(json).slots.length} slots`);
+const { slots, avatar } = JSON.parse(json);
+console.log(`desk.json: ${slots.length} app slots, ${avatar.slots.length} avatar slots`);

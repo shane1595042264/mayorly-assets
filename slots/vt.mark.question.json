@@ -1,0 +1,41 @@
+{
+  "id": "vt.mark.question",
+  "class": "vt.part.2",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "A mark that floats beside its head.",
+  "use": "confused, a question from chat",
+  "at": [
+    47,
+    4,
+    10,
+    14
+  ],
+  "order": 45,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    300,
+    300
+  ],
+  "poses": [
+    "up",
+    "a pixel lower"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "2753",
+    "say": "With a dark outline."
+  },
+  "submissions": []
+}

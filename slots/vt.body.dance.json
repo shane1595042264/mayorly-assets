@@ -1,0 +1,60 @@
+{
+  "id": "vt.body.dance",
+  "class": "vt.part.4",
+  "section": "avatar",
+  "level": "moves",
+  "brief": "Left, up, right, up: two steps a second, which fits most songs.",
+  "use": "music, a goal reached",
+  "at": [
+    4,
+    16,
+    56,
+    44
+  ],
+  "order": 73,
+  "status": "open",
+  "blocks": "later",
+  "base": {
+    "from": "vt.body",
+    "at": [
+      0,
+      0
+    ]
+  },
+  "ms": [
+    125,
+    125,
+    125,
+    125
+  ],
+  "poses": [
+    "to the left and flat",
+    "up in the middle, tall",
+    "to the right and flat",
+    "up in the middle: copy frame 2"
+  ],
+  "lift": [
+    [
+      -3,
+      1
+    ],
+    [
+      0,
+      -4
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      0,
+      -4
+    ]
+  ],
+  "like": {
+    "emoji": "1f57a",
+    "near": true,
+    "say": "The mood. The steps are the four frames."
+  },
+  "submissions": []
+}

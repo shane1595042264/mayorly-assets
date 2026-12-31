@@ -1,0 +1,40 @@
+{
+  "id": "vt.mouth.eh",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "speaks",
+  "brief": "Half open and easy, for \"eh\", \"uh\" and H. Between the teeth and the wide one, so that a sentence flows.",
+  "use": "for \"eh\", \"uh\" and H",
+  "at": [
+    26,
+    44,
+    12,
+    10
+  ],
+  "order": 11,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "cells": [
+      ".######.",
+      "#------#",
+      "#--tt--#",
+      ".######."
+    ],
+    "say": "Say \"yes\" and stop in the middle."
+  },
+  "submissions": []
+}

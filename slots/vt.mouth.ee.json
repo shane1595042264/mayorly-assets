@@ -1,0 +1,40 @@
+{
+  "id": "vt.mouth.ee",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "speaks",
+  "brief": "Wide and nearly shut with the teeth showing, for \"ee\" and for S, T, D, N and K. The one it shows most when it talks fast.",
+  "use": "for \"ee\", S, T, D, N, K and G",
+  "at": [
+    26,
+    44,
+    12,
+    10
+  ],
+  "order": 10,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "cells": [
+      ".########.",
+      "#wwwwwwww#",
+      "#wwwwwwww#",
+      ".########."
+    ],
+    "say": "Say \"cheese\"."
+  },
+  "submissions": []
+}

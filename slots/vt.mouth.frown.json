@@ -1,0 +1,41 @@
+{
+  "id": "vt.mouth.frown",
+  "class": "vt.part.2",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "The corners down, and it trembles: two frames, a pixel apart.",
+  "use": "sad, crying, let down",
+  "at": [
+    26,
+    44,
+    12,
+    10
+  ],
+  "order": 27,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    140,
+    140
+  ],
+  "poses": [
+    "the corners down",
+    "trembles by a pixel"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f622",
+    "say": "The mouth alone."
+  },
+  "submissions": []
+}

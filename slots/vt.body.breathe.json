@@ -1,0 +1,66 @@
+{
+  "id": "vt.body.breathe",
+  "class": "vt.part.4",
+  "section": "avatar",
+  "level": "moves",
+  "brief": "Breathing. Without it everything else is a sticker.",
+  "use": "the whole time",
+  "at": [
+    9,
+    21,
+    46,
+    39
+  ],
+  "order": 66,
+  "status": "open",
+  "blocks": "later",
+  "base": {
+    "from": "vt.body",
+    "at": [
+      0,
+      0
+    ]
+  },
+  "ms": [
+    900,
+    260,
+    260,
+    700
+  ],
+  "poses": [
+    "as it is",
+    "a pixel lower and wider",
+    "as it is: copy frame 1",
+    "a pixel higher and narrower"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      -1
+    ]
+  ],
+  "like": {
+    "pet": "hoots",
+    "action": "idle",
+    "say": "Watch how little it takes.",
+    "frames": [
+      "idle/0",
+      "idle/3",
+      "idle/0",
+      "idle/1"
+    ]
+  },
+  "submissions": []
+}

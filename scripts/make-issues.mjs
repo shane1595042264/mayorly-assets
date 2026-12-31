@@ -9,7 +9,8 @@
  * Idempotent: re-running skips slots that already have an issue.
  * Run: node scripts/make-issues.mjs [--dry]
  */
-import { readFileSync, readdirSync } from 'fs';
+import { readSlots } from '../lib/queue.mjs';
+import { readFileSync } from 'fs';
 import { execFileSync } from 'child_process';
 import { canvasOf } from '../lib/validate.mjs';
 
@@ -17,8 +18,7 @@ const dry = process.argv.includes('--dry');
 const update = process.argv.includes('--update'); // rewrite bodies of existing open slot issues
 const gh = (...a) => execFileSync('gh', a, { encoding: 'utf8' }).trim();
 const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
-const slots = readdirSync('slots').filter(f => f.endsWith('.json'))
-  .map(f => JSON.parse(readFileSync(`slots/${f}`, 'utf8')))
+const slots = readSlots()
   .sort((a, b) => (a.blocks === b.blocks ? a.id.localeCompare(b.id) : a.blocks < b.blocks ? -1 : 1));
 
 const all = JSON.parse(gh('issue', 'list', '--state', 'all', '--limit', '200', '--json', 'number,title,state'));

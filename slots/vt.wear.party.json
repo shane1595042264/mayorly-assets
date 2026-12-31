@@ -1,0 +1,35 @@
+{
+  "id": "vt.wear.party",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "wears",
+  "brief": "A paper hat with a string.",
+  "use": "birthdays",
+  "at": [
+    22,
+    0,
+    20,
+    20
+  ],
+  "order": 88,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f973",
+    "say": "The hat."
+  },
+  "submissions": []
+}

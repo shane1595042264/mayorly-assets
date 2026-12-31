@@ -1,0 +1,35 @@
+{
+  "id": "vt.emote.think",
+  "class": "vt.emote",
+  "section": "avatar",
+  "level": "emotes",
+  "brief": "A hand at its chin, one brow up.",
+  "use": "are you sure about that",
+  "at": [
+    0,
+    0,
+    28,
+    28
+  ],
+  "order": 108,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f914",
+    "say": "Hand and brow."
+  },
+  "submissions": []
+}

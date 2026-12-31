@@ -1,0 +1,35 @@
+{
+  "id": "vt.stream.room",
+  "class": "vt.scene",
+  "section": "avatar",
+  "level": "stream",
+  "brief": "The room behind it: your wall and floor from the shelf, a window, a shelf, a plant. Quiet in the middle, where it sits. A third of the screen is chat.",
+  "use": "just chatting",
+  "at": [
+    0,
+    0,
+    320,
+    180
+  ],
+  "order": 124,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "own": "tile.wall.plaster",
+    "say": "Your own wall. It can be laid out of these tiles."
+  },
+  "submissions": []
+}

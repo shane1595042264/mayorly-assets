@@ -1,0 +1,35 @@
+{
+  "id": "vt.panel.about",
+  "class": "vt.panel",
+  "section": "avatar",
+  "level": "stream",
+  "brief": "A sign for the page under the stream, with a face looking out from behind it.",
+  "use": "about",
+  "at": [
+    0,
+    0,
+    64,
+    24
+  ],
+  "order": 132,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f44b",
+    "say": "Room for one word."
+  },
+  "submissions": []
+}

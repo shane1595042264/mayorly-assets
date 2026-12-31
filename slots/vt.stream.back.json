@@ -1,0 +1,35 @@
+{
+  "id": "vt.stream.back",
+  "class": "vt.scene",
+  "section": "avatar",
+  "level": "stream",
+  "brief": "Its chair, empty, and the mug still steaming. Leave the upper third free.",
+  "use": "back in a moment",
+  "at": [
+    0,
+    0,
+    320,
+    180
+  ],
+  "order": 126,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1fa91",
+    "say": "It just left."
+  },
+  "submissions": []
+}

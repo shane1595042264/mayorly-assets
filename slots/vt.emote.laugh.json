@@ -1,0 +1,35 @@
+{
+  "id": "vt.emote.laugh",
+  "class": "vt.emote",
+  "section": "avatar",
+  "level": "emotes",
+  "brief": "Laughing so hard that it cries.",
+  "use": "something funny",
+  "at": [
+    0,
+    0,
+    28,
+    28
+  ],
+  "order": 97,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f602",
+    "say": "Eyes shut, mouth wide."
+  },
+  "submissions": []
+}

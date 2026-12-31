@@ -1,0 +1,35 @@
+{
+  "id": "vt.throw.frog",
+  "class": "vt.throw",
+  "section": "avatar",
+  "level": "wears",
+  "brief": "A frog made of plush.",
+  "use": "chat throws it",
+  "at": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "order": 93,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f438",
+    "say": "Soft and round."
+  },
+  "submissions": []
+}

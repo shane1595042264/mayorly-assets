@@ -1,0 +1,42 @@
+{
+  "id": "vt.tint.gloom",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "A dark shadow over the upper half with straight lines hanging from it. The face lies on top of it and stays readable. Delete the red that shows below the shadow.",
+  "use": "done with this, deeply embarrassed",
+  "at": [
+    10,
+    22,
+    44,
+    20
+  ],
+  "order": 40,
+  "status": "open",
+  "blocks": "later",
+  "base": {
+    "from": "vt.body",
+    "at": [
+      0,
+      0
+    ]
+  },
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f628",
+    "near": true,
+    "say": "The shadow over the forehead. Yours is darker."
+  },
+  "submissions": []
+}

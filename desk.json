@@ -2319,5 +2319,6935 @@
         "used": 3
       }
     }
-  ]
+  ],
+  "avatar": {
+    "slots": [
+      {
+        "id": "vt.body",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "alive",
+        "at": [
+          10,
+          22,
+          44,
+          38
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 1,
+        "rank": 1,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Your tomato, close up: 44 wide and 38 high, sitting on the last row of the box. Same round shape, same reds, same light from the upper left as the small one, with room to show it: a bright spot top left, a darker rim bottom right. No face, no leaves, no arms on it: they are drawings of their own, so that each can move.",
+        "use": "the whole time: everything else lies on it",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "own": "icon.tomato",
+          "say": "Your own tomato. This is the same one, three times as close."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.eyes.open",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "alive",
+        "at": [
+          20,
+          35,
+          24,
+          7
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 2,
+        "rank": 2,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Two eyes, 6 wide and 7 high, twelve pixels apart. Two dark ovals with a white glint in the upper left of each read best at this size. Every other pair of eyes takes its place from these.",
+        "use": "whenever it looks at you",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "cells": [
+            ".####.",
+            "#ww###",
+            "#ww###",
+            "######",
+            "######",
+            "######",
+            ".####."
+          ],
+          "say": "One eye, pixel by pixel, so that you see the size. The shape is yours to make."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.eyes.shut",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "alive",
+        "at": [
+          20,
+          35,
+          24,
+          7
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 3,
+        "rank": 3,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The same eyes shut: a dark line each, a little curved, low in the box where the lower edge of the open eye is. Dark, never a darker red, or a blink is not seen.",
+        "use": "a tenth of a second at every blink, every two to five seconds",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "cells": [
+            "......",
+            "......",
+            "......",
+            "......",
+            "#....#",
+            ".####.",
+            "......"
+          ],
+          "say": "One eye shut. It lies low, where the lower lid is."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mouth.rest",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "alive",
+        "at": [
+          26,
+          44,
+          12,
+          10
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 4,
+        "rank": 4,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The mouth when nobody speaks: a short line with its corners up by a pixel. Friendly, not grinning.",
+        "use": "whenever it says nothing",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "cells": [
+            "#......#",
+            ".######."
+          ],
+          "say": "Eight pixels wide are plenty."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mouth.ah",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "alive",
+        "at": [
+          26,
+          44,
+          12,
+          10
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 5,
+        "rank": 5,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The mouth wide open, as in \"ah\": a dark inside, a row of teeth along the top, a tongue at the bottom. With this one it talks.",
+        "use": "for \"ah\" and \"I\", and for every sound whose own mouth is not drawn yet",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "cells": [
+            ".########.",
+            "#wwwwwwww#",
+            "#--------#",
+            "#--------#",
+            "#--tttt--#",
+            "#-tttttt-#",
+            ".########."
+          ],
+          "say": "Teeth on top, tongue below, dark between."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.leaves",
+        "class": "vt.part.2",
+        "section": "avatar",
+        "level": "looks",
+        "at": [
+          17,
+          10,
+          30,
+          18
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 128,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.leaves",
+          "fps": 1.1,
+          "ms": [
+            900,
+            900
+          ],
+          "poses": [
+            "as they lie",
+            "the tips a pixel lower"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 6,
+        "rank": 6,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The green star on top and its short stalk. Apart from the body, so that they can lag a moment behind when it hops. Two frames: they breathe.",
+        "use": "the whole time, on top of its head",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "own": "icon.tomato",
+          "say": "The leaves of your own tomato, larger."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.eyes.half",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "looks",
+        "at": [
+          20,
+          35,
+          24,
+          7
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 7,
+        "rank": 7,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The upper lid comes halfway down. Leave a glint just below it. This softens the blink on the way down and up.",
+        "use": "just before and after every blink, and when it is tired",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "cells": [
+            "......",
+            "......",
+            "......",
+            "######",
+            "#ww###",
+            "######",
+            ".####."
+          ],
+          "say": "The lid is down half way."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.brows",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "looks",
+        "at": [
+          18,
+          30,
+          28,
+          4
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 8,
+        "rank": 8,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Two short brows, one clear row of red above the eyes. Brows say more than eyes do: with these it can look up, doubt you and be cross.",
+        "use": "whenever its face is at rest",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "cells": [
+            ".#####.",
+            "#######"
+          ],
+          "say": "One brow. Dark brown reads softer than black."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mouth.mbp",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "speaks",
+        "at": [
+          26,
+          44,
+          12,
+          10
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 9,
+        "rank": 9,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Lips pressed together, for M, B and P. A little wider and flatter than the mouth at rest.",
+        "use": "for M, B and P",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "cells": [
+            ".########.",
+            "##......##"
+          ],
+          "say": "Say \"mum\" and stop on the first letter."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mouth.ee",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "speaks",
+        "at": [
+          26,
+          44,
+          12,
+          10
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 10,
+        "rank": 10,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Wide and nearly shut with the teeth showing, for \"ee\" and for S, T, D, N and K. The one it shows most when it talks fast.",
+        "use": "for \"ee\", S, T, D, N, K and G",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "cells": [
+            ".########.",
+            "#wwwwwwww#",
+            "#wwwwwwww#",
+            ".########."
+          ],
+          "say": "Say \"cheese\"."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mouth.eh",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "speaks",
+        "at": [
+          26,
+          44,
+          12,
+          10
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 11,
+        "rank": 11,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Half open and easy, for \"eh\", \"uh\" and H. Between the teeth and the wide one, so that a sentence flows.",
+        "use": "for \"eh\", \"uh\" and H",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "cells": [
+            ".######.",
+            "#------#",
+            "#--tt--#",
+            ".######."
+          ],
+          "say": "Say \"yes\" and stop in the middle."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mouth.oh",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "speaks",
+        "at": [
+          26,
+          44,
+          12,
+          10
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 12,
+        "rank": 12,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A round one, for \"oh\". No teeth.",
+        "use": "for \"oh\" and \"aw\"",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "cells": [
+            "..####..",
+            ".#----#.",
+            "#------#",
+            "#------#",
+            ".#----#.",
+            "..####.."
+          ],
+          "say": "Say \"oh no\"."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mouth.oo",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "speaks",
+        "at": [
+          26,
+          44,
+          12,
+          10
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 13,
+        "rank": 13,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A small tight round one, for \"oo\" and W. Clearly smaller than \"oh\", or the two look the same.",
+        "use": "for \"oo\", U and W",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "cells": [
+            ".###.",
+            "#---#",
+            "#---#",
+            ".###."
+          ],
+          "say": "Say \"you\", and hold it."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mouth.fv",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "speaks",
+        "at": [
+          26,
+          44,
+          12,
+          10
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 14,
+        "rank": 14,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The upper teeth on the lower lip, for F and V.",
+        "use": "for F and V",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "cells": [
+            ".######.",
+            "#wwwwww#",
+            "##....##",
+            ".######."
+          ],
+          "say": "Say \"very funny\", slowly."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mouth.l",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "speaks",
+        "at": [
+          26,
+          44,
+          12,
+          10
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 15,
+        "rank": 15,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Open with the tip of the tongue up behind the teeth, for L and TH. Small, but it makes the difference between talking and chewing.",
+        "use": "for L and TH",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "cells": [
+            ".########.",
+            "#wwwwwwww#",
+            "#---tt---#",
+            "#--tttt--#",
+            ".########."
+          ],
+          "say": "Say \"la la la\"."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.eyes.happy",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          20,
+          35,
+          24,
+          7
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 16,
+        "rank": 16,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Eyes shut from smiling: two arcs bent upward.",
+        "use": "happy, laughing, proud",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f60a",
+          "say": "Eyes that smile by themselves."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mouth.smile",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          26,
+          44,
+          12,
+          10
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 17,
+        "rank": 17,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A wide shut smile, corners well up.",
+        "use": "happy, shy, after something good",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "cells": [
+            "#........#",
+            "##......##",
+            ".########."
+          ],
+          "say": "Wider than at rest, and the corners two pixels up."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.brows.up",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          18,
+          27,
+          28,
+          6
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 18,
+        "rank": 18,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Both brows up by two pixels, in an arc: pleased or surprised, whatever the mouth says.",
+        "use": "happy, excited, shocked, singing",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f603",
+          "say": "Look at the brows alone."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mouth.laugh",
+        "class": "vt.part.2",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          25,
+          43,
+          14,
+          11
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 128,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.mouth.laugh",
+          "fps": 11.1,
+          "ms": [
+            90,
+            90
+          ],
+          "poses": [
+            "wide open, teeth on top",
+            "a pixel lower, the tongue moves"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 19,
+        "rank": 19,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Laughing out loud: a big half moon, teeth along the top, tongue below. Two frames that shake it.",
+        "use": "laughing",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f606",
+          "say": "With the happy eyes this is the whole laugh."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.cheeks.blush",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          13,
+          43,
+          38,
+          4
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 20,
+        "rank": 20,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Two pink patches under the eyes, two or three slanted strokes in each. They lie under the eyes and beside the mouth.",
+        "use": "shy, in love, praised",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "263a fe0f",
+          "say": "Pink has to be lighter than the red it lies on."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.eyes.smug",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          20,
+          35,
+          24,
+          7
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 21,
+        "rank": 21,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Half shut with a flat lid, looking to one side. It knows something you do not.",
+        "use": "smug, teasing",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f60f",
+          "say": "The lid is flat, and the eyes look sideways."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.brows.one",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          18,
+          27,
+          28,
+          7
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 22,
+        "rank": 22,
+        "status": "open",
+        "phase": "todo",
+        "brief": "One brow up, the other flat and low.",
+        "use": "smug, doubting, confused",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f928",
+          "say": "One up, one down."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mouth.smirk",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          26,
+          44,
+          12,
+          10
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 23,
+        "rank": 23,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A smile on one side only.",
+        "use": "smug, teasing",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "cells": [
+            "........##",
+            ".......##.",
+            "########.."
+          ],
+          "say": "Only one corner goes up."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mouth.cat",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          26,
+          44,
+          12,
+          10
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 24,
+        "rank": 24,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The mouth of a cat: two small arcs side by side. Chat will ask for this one.",
+        "use": "playful",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f63c",
+          "say": "The two arcs under the nose."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mouth.blep",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          26,
+          44,
+          12,
+          10
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 25,
+        "rank": 25,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A small smile with the tip of the tongue left out.",
+        "use": "silly, very concentrated, caught",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f60b",
+          "say": "Only the tip."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.brows.sad",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          18,
+          29,
+          28,
+          6
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 26,
+        "rank": 26,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The inner ends up, the outer ends down. Even with a smile below it this is a worried face.",
+        "use": "sad, worried, crying, sorry",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f97a",
+          "say": "The inner ends go up."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mouth.frown",
+        "class": "vt.part.2",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          26,
+          44,
+          12,
+          10
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 128,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.mouth.frown",
+          "fps": 7.1,
+          "ms": [
+            140,
+            140
+          ],
+          "poses": [
+            "the corners down",
+            "trembles by a pixel"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 27,
+        "rank": 27,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The corners down, and it trembles: two frames, a pixel apart.",
+        "use": "sad, crying, let down",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f622",
+          "say": "The mouth alone."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.leaves.droop",
+        "class": "vt.part.2",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          13,
+          14,
+          38,
+          18
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 128,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.leaves.droop",
+          "fps": 0.9,
+          "ms": [
+            1100,
+            1100
+          ],
+          "poses": [
+            "hanging",
+            "a pixel lower"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 28,
+        "rank": 28,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The leaves hang down over the forehead. Tired or sad, never wilted: it is not dying.",
+        "use": "sad, sleepy, scolded",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f940",
+          "near": true,
+          "say": "Only the hanging. Yours stay green."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.tears.pool",
+        "class": "vt.part.2",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          18,
+          39,
+          28,
+          5
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 128,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.tears.pool",
+          "fps": 4.5,
+          "ms": [
+            220,
+            220
+          ],
+          "poses": [
+            "water in both eyes",
+            "it glitters"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 29,
+        "rank": 29,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Water standing in the lower lids, about to run over. Light blue with a white glint.",
+        "use": "just before crying, very touched",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f979",
+          "say": "Nothing has fallen yet."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.tears.stream",
+        "class": "vt.part.3",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          17,
+          41,
+          30,
+          18
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 192,
+        "frames": 3,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.tears.stream",
+          "fps": 10,
+          "ms": [
+            100,
+            100,
+            100
+          ],
+          "poses": [
+            "running",
+            "a third further down",
+            "two thirds further down"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 30,
+        "rank": 30,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Two streams down the cheeks, as only a cartoon cries. Three frames that run on from the last to the first.",
+        "use": "crying out loud",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f62d",
+          "say": "The two streams."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.brows.angry",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          18,
+          30,
+          28,
+          6
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 31,
+        "rank": 31,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The inner ends down to the eyes, the outer ends up.",
+        "use": "angry, determined",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f620",
+          "say": "Two strokes that point at the nose."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mouth.grit",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          26,
+          44,
+          12,
+          10
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 32,
+        "rank": 32,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Teeth pressed together, every tooth to be seen.",
+        "use": "angry, straining, afraid of what it just did",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f62c",
+          "say": "The teeth, with a line between each two."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mark.vein",
+        "class": "vt.part.2",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          46,
+          14,
+          11,
+          11
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 128,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.mark.vein",
+          "fps": 6.3,
+          "ms": [
+            160,
+            160
+          ],
+          "poses": [
+            "small",
+            "a pixel larger"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 33,
+        "rank": 33,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The red cross of four curves that anime puts on a forehead. It throbs. Lighter or darker than the skin under it, or it is lost.",
+        "use": "angry",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f4a2",
+          "say": "Exactly this one, in eleven pixels."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.cheeks.puff",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          12,
+          41,
+          40,
+          9
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 34,
+        "rank": 34,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Both cheeks blown up: a round highlight on each and a small mouth pushed forward between them. It is offended, and it wants you to see it.",
+        "use": "offended, pouting",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f624",
+          "near": true,
+          "say": "The mood. Here the cheeks are round and full."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.eyes.shock",
+        "class": "vt.part.2",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          19,
+          33,
+          26,
+          10
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 128,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.eyes.shock",
+          "fps": 14.3,
+          "ms": [
+            70,
+            70
+          ],
+          "poses": [
+            "wide open, a dot in each",
+            "a pixel to the side"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 35,
+        "rank": 35,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Two white rounds with a tiny dot in each, larger than its usual eyes. They tremble.",
+        "use": "shocked, afraid",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f633",
+          "say": "White, round, and the dots are tiny."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.leaves.up",
+        "class": "vt.part.2",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          16,
+          5,
+          32,
+          22
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 128,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.leaves.up",
+          "fps": 2.5,
+          "ms": [
+            90,
+            700
+          ],
+          "poses": [
+            "shot up",
+            "settling, still up"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 36,
+        "rank": 36,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The leaves stand on end.",
+        "use": "shocked, all ears, very happy",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f640",
+          "near": true,
+          "say": "As a cat does with its fur."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mark.exclaim",
+        "class": "vt.part.2",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          47,
+          4,
+          9,
+          14
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 128,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.mark.exclaim",
+          "fps": 4.2,
+          "ms": [
+            80,
+            400
+          ],
+          "poses": [
+            "large",
+            "settled"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 37,
+        "rank": 37,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A mark that jumps up beside its head.",
+        "use": "shocked, an idea, somebody new in chat",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "2757",
+          "say": "With a dark outline, so that it reads on any game behind it."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mark.sweat",
+        "class": "vt.part.3",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          45,
+          22,
+          9,
+          13
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 192,
+        "frames": 3,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.mark.sweat",
+          "fps": 4.5,
+          "ms": [
+            260,
+            200,
+            200
+          ],
+          "poses": [
+            "a drop at its temple",
+            "a pixel lower",
+            "two pixels lower"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 38,
+        "rank": 38,
+        "status": "open",
+        "phase": "todo",
+        "brief": "One big drop at the temple, light blue with a glint, sliding down.",
+        "use": "nervous, awkward",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f605",
+          "say": "The drop."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.tint.pale",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          10,
+          22,
+          44,
+          20
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 39,
+        "rank": 39,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The upper half of the body gone pale and bluish, for a scare. Draw it over your body, then delete what stays red.",
+        "use": "terrified",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f631",
+          "say": "Blue on top, its own colour below."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.tint.gloom",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          10,
+          22,
+          44,
+          20
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 40,
+        "rank": 40,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A dark shadow over the upper half with straight lines hanging from it. The face lies on top of it and stays readable. Delete the red that shows below the shadow.",
+        "use": "done with this, deeply embarrassed",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f628",
+          "near": true,
+          "say": "The shadow over the forehead. Yours is darker."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.eyes.star",
+        "class": "vt.part.2",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          18,
+          33,
+          28,
+          11
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 128,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.eyes.star",
+          "fps": 6.7,
+          "ms": [
+            150,
+            150
+          ],
+          "poses": [
+            "two stars",
+            "the points a pixel longer"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 41,
+        "rank": 41,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A star in place of each eye. They twinkle.",
+        "use": "thrilled",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f929",
+          "say": "The eyes alone."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mark.sparkle",
+        "class": "vt.part.4",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          1,
+          3,
+          62,
+          40
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 256,
+        "frames": 4,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.mark.sparkle",
+          "fps": 9.1,
+          "ms": [
+            110,
+            110,
+            110,
+            110
+          ],
+          "poses": [
+            "two sparkles",
+            "three",
+            "one, elsewhere",
+            "two, elsewhere"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 42,
+        "rank": 42,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Small four pointed sparkles that come and go round it, never over its face.",
+        "use": "thrilled, proud, something new",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "2728",
+          "say": "Three and five pixels large."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.eyes.heart",
+        "class": "vt.part.2",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          18,
+          33,
+          28,
+          11
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 128,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.eyes.heart",
+          "fps": 5.6,
+          "ms": [
+            180,
+            180
+          ],
+          "poses": [
+            "two hearts",
+            "a pixel larger"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 43,
+        "rank": 43,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A heart in place of each eye. They beat.",
+        "use": "in love",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f60d",
+          "say": "Pink, or they vanish in the red."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mark.hearts",
+        "class": "vt.part.4",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          1,
+          3,
+          62,
+          30
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 256,
+        "frames": 4,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.mark.hearts",
+          "fps": 6.7,
+          "ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "poses": [
+            "one, low",
+            "one higher, a second begins",
+            "two",
+            "the first is gone"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 44,
+        "rank": 44,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Little hearts that rise beside it.",
+        "use": "in love, a new follower",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f495",
+          "say": "Small ones, on both sides."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mark.question",
+        "class": "vt.part.2",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          47,
+          4,
+          10,
+          14
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 128,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.mark.question",
+          "fps": 3.3,
+          "ms": [
+            300,
+            300
+          ],
+          "poses": [
+            "up",
+            "a pixel lower"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 45,
+        "rank": 45,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A mark that floats beside its head.",
+        "use": "confused, a question from chat",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "2753",
+          "say": "With a dark outline."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.eyes.dizzy",
+        "class": "vt.part.4",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          18,
+          33,
+          28,
+          11
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 256,
+        "frames": 4,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.eyes.dizzy",
+          "fps": 11.1,
+          "ms": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "poses": [
+            "a spiral",
+            "a quarter further",
+            "half way",
+            "three quarters"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 46,
+        "rank": 46,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A spiral in place of each eye, turning.",
+        "use": "hit on the head, out of its depth",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f635 200d 1f4ab",
+          "say": "Two spirals, turning the same way."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.eyes.wince",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          18,
+          34,
+          28,
+          9
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 47,
+        "rank": 47,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Squeezed shut: an arrow in place of each eye, both pointing at the nose.",
+        "use": "hit, startled, a very loud noise",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f623",
+          "say": "Two arrows that point inward."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mouth.yawn",
+        "class": "vt.part.3",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          26,
+          43,
+          12,
+          12
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 192,
+        "frames": 3,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.mouth.yawn",
+          "fps": 2.1,
+          "ms": [
+            260,
+            900,
+            300
+          ],
+          "poses": [
+            "opening",
+            "as wide as it goes",
+            "closing"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 48,
+        "rank": 48,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A yawn: it opens, stays, and closes.",
+        "use": "sleepy",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f971",
+          "say": "Tall, not wide."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.eyes.asleep",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          20,
+          35,
+          24,
+          7
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 49,
+        "rank": 49,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Asleep: two arcs that hang down, softer than a blink.",
+        "use": "asleep, offline",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f634",
+          "say": "The arcs hang down."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mark.zzz",
+        "class": "vt.part.4",
+        "section": "avatar",
+        "level": "feels",
+        "at": [
+          44,
+          2,
+          19,
+          22
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 256,
+        "frames": 4,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.mark.zzz",
+          "fps": 3.1,
+          "ms": [
+            320,
+            320,
+            320,
+            320
+          ],
+          "poses": [
+            "one z",
+            "two",
+            "three",
+            "the first has gone"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 50,
+        "rank": 50,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Letters that drift up and grow.",
+        "use": "asleep, offline",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f4a4",
+          "say": "Small, larger, large."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mark.dots",
+        "class": "vt.part.4",
+        "section": "avatar",
+        "level": "thinks",
+        "at": [
+          44,
+          4,
+          19,
+          14
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 256,
+        "frames": 4,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.mark.dots",
+          "fps": 3.7,
+          "ms": [
+            220,
+            220,
+            220,
+            420
+          ],
+          "poses": [
+            "a small cloud",
+            "one dot",
+            "two",
+            "three"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 51,
+        "rank": 51,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A thought in a cloud, dot by dot. An AI needs a second or three before it speaks, and this fills them: without it the stream looks frozen.",
+        "use": "thinking, before every answer",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f4ad",
+          "say": "The dots come one after another."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.leaves.spin",
+        "class": "vt.part.4",
+        "section": "avatar",
+        "level": "thinks",
+        "at": [
+          14,
+          8,
+          36,
+          18
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 256,
+        "frames": 4,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.leaves.spin",
+          "fps": 11.1,
+          "ms": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "poses": [
+            "from the front",
+            "turned a little",
+            "from the side, narrow",
+            "turned back"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 52,
+        "rank": 52,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Its leaves turn like a propeller while it thinks hard. It is its own loading wheel.",
+        "use": "thinking for longer than two seconds",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f681",
+          "near": true,
+          "say": "The turning. Narrow in frame 3, as a coin seen from the side."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mark.ear",
+        "class": "vt.part.3",
+        "section": "avatar",
+        "level": "thinks",
+        "at": [
+          46,
+          24,
+          16,
+          20
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 192,
+        "frames": 3,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.mark.ear",
+          "fps": 5,
+          "ms": [
+            200,
+            200,
+            200
+          ],
+          "poses": [
+            "one arc",
+            "two arcs",
+            "three arcs"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 53,
+        "rank": 53,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Sound coming in at its side: arcs, one more in each frame.",
+        "use": "listening to somebody",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f442",
+          "near": true,
+          "say": "Only the sound: three arcs."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mark.notes",
+        "class": "vt.part.4",
+        "section": "avatar",
+        "level": "thinks",
+        "at": [
+          1,
+          3,
+          62,
+          26
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 256,
+        "frames": 4,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.mark.notes",
+          "fps": 6.7,
+          "ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "poses": [
+            "a note on the left",
+            "one on the right too",
+            "both higher",
+            "the left one is gone"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 54,
+        "rank": 54,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Notes that dance on both sides while it sings.",
+        "use": "singing",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f3b6",
+          "say": "One on each side."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.eyes.glitch",
+        "class": "vt.part.3",
+        "section": "avatar",
+        "level": "thinks",
+        "at": [
+          18,
+          33,
+          28,
+          11
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 192,
+        "frames": 3,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.eyes.glitch",
+          "fps": 12,
+          "ms": [
+            70,
+            70,
+            110
+          ],
+          "poses": [
+            "torn into bars",
+            "the bars slip",
+            "almost its eyes again"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 55,
+        "rank": 55,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Its eyes fall apart into bars of blue and pink. When the AI behind it breaks, the audience should laugh and not wonder.",
+        "use": "something went wrong",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f4fa",
+          "near": true,
+          "say": "A picture that slips."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mark.reboot",
+        "class": "vt.part.4",
+        "section": "avatar",
+        "level": "thinks",
+        "at": [
+          18,
+          3,
+          28,
+          9
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 256,
+        "frames": 4,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.mark.reboot",
+          "fps": 3,
+          "ms": [
+            250,
+            250,
+            250,
+            600
+          ],
+          "poses": [
+            "an empty bar",
+            "a third",
+            "two thirds",
+            "full"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 56,
+        "rank": 56,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A little bar over its head that fills up while it starts again.",
+        "use": "starting again after something went wrong",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f50b",
+          "near": true,
+          "say": "It fills from left to right."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.mark.muted",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "thinks",
+        "at": [
+          46,
+          6,
+          14,
+          14
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 57,
+        "rank": 57,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A microphone struck through.",
+        "use": "muted: it moves its lips and nobody hears",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f507",
+          "say": "The bar has to be seen first."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.arms",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "hands",
+        "at": [
+          4,
+          40,
+          56,
+          16
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 58,
+        "rank": 58,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Two small arms at its sides, hands down. Stubs, or thin green vines with a leaf for a hand: choose one kind here and keep it for all of them. It has to stay a tomato.",
+        "use": "whenever its hands do nothing",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "pet": "dewey",
+          "say": "Two short arms and it is a person.",
+          "frames": [
+            "idle/0"
+          ]
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.arm.wave",
+        "class": "vt.part.4",
+        "section": "avatar",
+        "level": "hands",
+        "at": [
+          44,
+          18,
+          19,
+          34
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 256,
+        "frames": 4,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.arm.wave",
+          "fps": 9.1,
+          "ms": [
+            110,
+            110,
+            110,
+            110
+          ],
+          "poses": [
+            "the hand up, to the left",
+            "upright",
+            "to the right",
+            "upright: copy frame 2"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 59,
+        "rank": 59,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Draw both arms on this canvas. The right arm waves inside the box. The left stays down as in vt.arms in every frame.",
+        "use": "hello, goodbye, a raid",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "pet": "dewey",
+          "action": "waving",
+          "say": "Dewey waves up and down. Yours waves from side to side.",
+          "frames": [
+            "waving/2",
+            "waving/1",
+            "waving/3",
+            "waving/1"
+          ],
+          "near": true
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.arm.chin",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "hands",
+        "at": [
+          30,
+          46,
+          30,
+          12
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 60,
+        "rank": 60,
+        "status": "open",
+        "phase": "todo",
+        "brief": "One hand at its chin. Draw the other arm down as in vt.arms.",
+        "use": "thinking",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f914",
+          "say": "The hand is under the mouth, not over it."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.arms.up",
+        "class": "vt.part.2",
+        "section": "avatar",
+        "level": "hands",
+        "at": [
+          1,
+          14,
+          62,
+          34
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 128,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.arms.up",
+          "fps": 9.1,
+          "ms": [
+            110,
+            110
+          ],
+          "poses": [
+            "both arms up",
+            "higher still"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 61,
+        "rank": 61,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Both arms in the air.",
+        "use": "cheering, a new subscriber",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f64c",
+          "say": "High, and wide apart: they must not cover its leaves."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.arm.point",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "hands",
+        "at": [
+          44,
+          34,
+          19,
+          14
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 62,
+        "rank": 62,
+        "status": "open",
+        "phase": "todo",
+        "brief": "One arm out to the side, pointing at the screen beside it. Draw the other arm down as in vt.arms.",
+        "use": "look at this",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f449",
+          "say": "At whatever is on your screen."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.arms.cover",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "hands",
+        "at": [
+          16,
+          33,
+          32,
+          16
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 63,
+        "rank": 63,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Both hands over its eyes.",
+        "use": "cannot watch",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f648",
+          "say": "Hands over the eyes, the mouth still shows."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.arms.heart",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "hands",
+        "at": [
+          18,
+          44,
+          28,
+          14
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 64,
+        "rank": 64,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Two hands that make a heart in front of it.",
+        "use": "thank you",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1faf6",
+          "say": "Two hands, one heart."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.arms.hold",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "hands",
+        "at": [
+          12,
+          46,
+          40,
+          12
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 65,
+        "rank": 65,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Both hands in front, as round something. What it holds is a drawing of its own and lies between its body and these hands.",
+        "use": "holding a mug, a microphone, a controller",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f932",
+          "near": true,
+          "say": "Closed round something you cannot see."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.body.breathe",
+        "class": "vt.part.4",
+        "section": "avatar",
+        "level": "moves",
+        "at": [
+          9,
+          21,
+          46,
+          39
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            -1
+          ]
+        ],
+        "w": 64,
+        "h": 256,
+        "frames": 4,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.body.breathe",
+          "fps": 1.9,
+          "ms": [
+            900,
+            260,
+            260,
+            700
+          ],
+          "poses": [
+            "as it is",
+            "a pixel lower and wider",
+            "as it is: copy frame 1",
+            "a pixel higher and narrower"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 66,
+        "rank": 66,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Breathing. Without it everything else is a sticker.",
+        "use": "the whole time",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "pet": "hoots",
+          "action": "idle",
+          "say": "Watch how little it takes.",
+          "frames": [
+            "idle/0",
+            "idle/3",
+            "idle/0",
+            "idle/1"
+          ]
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.body.hop",
+        "class": "vt.part.4",
+        "section": "avatar",
+        "level": "moves",
+        "at": [
+          6,
+          14,
+          52,
+          46
+        ],
+        "lift": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            -5
+          ],
+          [
+            0,
+            -7
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "w": 64,
+        "h": 256,
+        "frames": 4,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.body.hop",
+          "fps": 12.5,
+          "ms": [
+            70,
+            80,
+            90,
+            80
+          ],
+          "poses": [
+            "down, wide and flat",
+            "off the ground, tall",
+            "at the top, round",
+            "landed, a little flat"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 67,
+        "rank": 67,
+        "status": "open",
+        "phase": "todo",
+        "brief": "One hop. Flat before it, tall on the way up, flat again as it lands: that is what gives it weight.",
+        "use": "a loud word, a jump for joy",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "pet": "fireball",
+          "action": "jumping",
+          "say": "A Codex pet that jumps.",
+          "frames": [
+            "jumping/0",
+            "jumping/1",
+            "jumping/2",
+            "jumping/4"
+          ]
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.body.lean",
+        "class": "vt.part.2",
+        "section": "avatar",
+        "level": "moves",
+        "at": [
+          10,
+          21,
+          50,
+          39
+        ],
+        "lift": [
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "w": 64,
+        "h": 128,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.body.lean",
+          "fps": 2.9,
+          "ms": [
+            90,
+            600
+          ],
+          "poses": [
+            "begins to lean to the right",
+            "leans, its foot where it was"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 68,
+        "rank": 68,
+        "status": "open",
+        "phase": "todo",
+        "brief": "It leans over to the right, toward the chat. Its foot stays, its top goes three pixels over.",
+        "use": "reading chat, curious",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "pet": "hoots",
+          "action": "review",
+          "say": "Leaning in to see better.",
+          "frames": [
+            "review/0",
+            "review/4"
+          ]
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.body.lean.left",
+        "class": "vt.part.2",
+        "section": "avatar",
+        "level": "moves",
+        "at": [
+          4,
+          21,
+          50,
+          39
+        ],
+        "lift": [
+          [
+            -1,
+            0
+          ],
+          [
+            -3,
+            1
+          ]
+        ],
+        "w": 64,
+        "h": 128,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.body.lean.left",
+          "fps": 2.9,
+          "ms": [
+            90,
+            600
+          ],
+          "poses": [
+            "begins to lean to the left",
+            "leans, its foot where it was"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 69,
+        "rank": 69,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The same to the left. It starts as the other one in a mirror: put the light back on the upper left.",
+        "use": "reading chat on the other side, dancing",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "pet": "hoots",
+          "action": "review",
+          "say": "The other way.",
+          "frames": [
+            "review/0",
+            "review/1"
+          ]
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.body.nod",
+        "class": "vt.part.3",
+        "section": "avatar",
+        "level": "moves",
+        "at": [
+          9,
+          22,
+          46,
+          38
+        ],
+        "lift": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "w": 64,
+        "h": 192,
+        "frames": 3,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.body.nod",
+          "fps": 9.7,
+          "ms": [
+            90,
+            130,
+            90
+          ],
+          "poses": [
+            "its top tips forward",
+            "tipped, the bright spot is lower",
+            "on its way back: copy frame 1"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 70,
+        "rank": 70,
+        "status": "open",
+        "phase": "todo",
+        "brief": "It nods: its top comes forward, so the bright spot moves down and the body gets two pixels lower.",
+        "use": "yes, listening",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f642 200d 2195 fe0f",
+          "say": "Down, and up again."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.body.hit",
+        "class": "vt.part.5",
+        "section": "avatar",
+        "level": "moves",
+        "at": [
+          3,
+          20,
+          58,
+          40
+        ],
+        "lift": [
+          [
+            0,
+            6
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            -2,
+            -1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 320,
+        "frames": 5,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.body.hit",
+          "fps": 10.9,
+          "ms": [
+            60,
+            70,
+            90,
+            110,
+            130
+          ],
+          "poses": [
+            "flat as a pancake",
+            "knocked to the side",
+            "back the other way, too far",
+            "almost",
+            "as it is"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 71,
+        "rank": 71,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Something hit it on the head. Flat first, then it swings out.",
+        "use": "chat threw something",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "pet": "bsod",
+          "action": "failed",
+          "near": true,
+          "say": "The nearest a Codex pet has.",
+          "frames": [
+            "failed/3",
+            "failed/4",
+            "failed/2",
+            "failed/6",
+            "failed/7"
+          ]
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.body.flash",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "moves",
+        "at": [
+          10,
+          22,
+          44,
+          38
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 72,
+        "rank": 72,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Your body filled with white, nothing else. It shows for a twentieth of a second as something hits it, and that is what makes it hurt.",
+        "use": "the first moment of a hit",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "26aa",
+          "near": true,
+          "say": "The same outline, all white."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.body.dance",
+        "class": "vt.part.4",
+        "section": "avatar",
+        "level": "moves",
+        "at": [
+          4,
+          16,
+          56,
+          44
+        ],
+        "lift": [
+          [
+            -3,
+            1
+          ],
+          [
+            0,
+            -4
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            -4
+          ]
+        ],
+        "w": 64,
+        "h": 256,
+        "frames": 4,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.body.dance",
+          "fps": 8,
+          "ms": [
+            125,
+            125,
+            125,
+            125
+          ],
+          "poses": [
+            "to the left and flat",
+            "up in the middle, tall",
+            "to the right and flat",
+            "up in the middle: copy frame 2"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 73,
+        "rank": 73,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Left, up, right, up: two steps a second, which fits most songs.",
+        "use": "music, a goal reached",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f57a",
+          "near": true,
+          "say": "The mood. The steps are the four frames."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.body.sleep",
+        "class": "vt.part.4",
+        "section": "avatar",
+        "level": "moves",
+        "at": [
+          7,
+          24,
+          50,
+          36
+        ],
+        "lift": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "w": 64,
+        "h": 256,
+        "frames": 4,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.body.sleep",
+          "fps": 1.7,
+          "ms": [
+            700,
+            500,
+            700,
+            500
+          ],
+          "poses": [
+            "slumped",
+            "lower",
+            "lowest, widest",
+            "as frame 2: copy it"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 74,
+        "rank": 74,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Slumped and breathing slowly.",
+        "use": "asleep, offline",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "pet": "dewey",
+          "action": "idle",
+          "near": true,
+          "say": "As its slowest breath, and lower.",
+          "frames": [
+            "idle/1",
+            "idle/2",
+            "idle/4",
+            "idle/2"
+          ]
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.body.in",
+        "class": "vt.part.5",
+        "section": "avatar",
+        "level": "moves",
+        "at": [
+          8,
+          14,
+          48,
+          46
+        ],
+        "lift": [
+          [
+            0,
+            34
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            -4
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "draw": [
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        "w": 64,
+        "h": 320,
+        "frames": 5,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.body.in",
+          "fps": 11.9,
+          "ms": [
+            90,
+            90,
+            70,
+            80,
+            90
+          ],
+          "poses": [
+            "a seed on the ground",
+            "a sprout",
+            "a small green tomato",
+            "too tall, just for a moment",
+            "your body"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 75,
+        "rank": 75,
+        "status": "open",
+        "phase": "todo",
+        "brief": "How it comes on: a seed, a sprout, a tomato, in half a second. The face is there from frame 4.",
+        "use": "the stream begins",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f331",
+          "say": "It grows up in five pictures."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.body.out",
+        "class": "vt.part.4",
+        "section": "avatar",
+        "level": "moves",
+        "at": [
+          8,
+          14,
+          48,
+          50
+        ],
+        "lift": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            -3
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            30
+          ]
+        ],
+        "w": 64,
+        "h": 256,
+        "frames": 4,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.body.out",
+          "fps": 14.3,
+          "ms": [
+            90,
+            70,
+            60,
+            60
+          ],
+          "poses": [
+            "crouches",
+            "up on its toes",
+            "half gone into the ground",
+            "a sliver at the bottom under the leaves"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 76,
+        "rank": 76,
+        "status": "open",
+        "phase": "todo",
+        "brief": "How it leaves: it ducks, and it is gone.",
+        "use": "the stream ends",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f44b",
+          "near": true,
+          "say": "After it has waved."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.prop.mic",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          30,
+          38,
+          18,
+          22
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 77,
+        "rank": 77,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A microphone in its hand, tilted toward its mouth.",
+        "use": "singing, an announcement",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f3a4",
+          "say": "Hand height, the head just under the mouth."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.prop.mug",
+        "class": "vt.part.3",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          22,
+          38,
+          20,
+          22
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 192,
+        "frames": 3,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.prop.mug",
+          "fps": 4.5,
+          "ms": [
+            220,
+            220,
+            220
+          ],
+          "poses": [
+            "steam",
+            "the steam higher",
+            "the steam thinner"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 78,
+        "rank": 78,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A mug that steams.",
+        "use": "just chatting",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "2615",
+          "say": "Room above it for the steam."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.prop.pad",
+        "class": "vt.part.2",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          18,
+          46,
+          28,
+          14
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 128,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.prop.pad",
+          "fps": 7.7,
+          "ms": [
+            130,
+            130
+          ],
+          "poses": [
+            "one button pressed",
+            "the other"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 79,
+        "rank": 79,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A controller held in both hands.",
+        "use": "playing",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f3ae",
+          "say": "The buttons are what moves."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.prop.tablet",
+        "class": "vt.part.2",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          20,
+          42,
+          24,
+          18
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 128,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.prop.tablet",
+          "fps": 2.5,
+          "ms": [
+            400,
+            400
+          ],
+          "poses": [
+            "lines of text",
+            "a line further"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 80,
+        "rank": 80,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A small screen with chat running over it. It glows a little on its belly.",
+        "use": "reading chat",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f4f1",
+          "say": "You see its screen from the side."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.prop.sign",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          8,
+          40,
+          48,
+          20
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 81,
+        "rank": 81,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A wooden sign it holds up, empty: the words come from the stream. Keep the middle plain.",
+        "use": "a goal, a poll, back in five minutes",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1faa7",
+          "say": "Plain in the middle, 40 by 12."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.prop.desk",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          0,
+          52,
+          64,
+          12
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 82,
+        "rank": 82,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The edge of a desk across the whole width, in front of it. The wood of your desk in the app.",
+        "use": "just chatting, playing",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "own": "prop2x2.desk.idle",
+          "say": "Your own desk. This is its front edge, close up."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.wear.glasses",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          16,
+          33,
+          32,
+          12
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 83,
+        "rank": 83,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Round glasses. The eyes have to show through them.",
+        "use": "reading, explaining",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f913",
+          "say": "Thin rims."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.wear.headset",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          5,
+          14,
+          54,
+          38
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 84,
+        "rank": 84,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Your headset from gaming mode, larger. A cup on each side, a microphone toward the mouth. Leave a gap in the band where the leaves show.",
+        "use": "playing",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "own": "pet.tomato.gaming",
+          "say": "You drew it already, small."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.wear.shades",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          16,
+          33,
+          32,
+          12
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 85,
+        "rank": 85,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Sunglasses. Black, one glint across both.",
+        "use": "after winning",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f60e",
+          "say": "One glint, slanted."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.wear.scarf",
+        "class": "vt.part.2",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          8,
+          50,
+          48,
+          13
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 128,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.wear.scarf",
+          "fps": 2,
+          "ms": [
+            500,
+            500
+          ],
+          "poses": [
+            "the end hangs",
+            "the end swings"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 86,
+        "rank": 86,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A scarf round its lower third, under the mouth. One end hangs and swings.",
+        "use": "winter",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f9e3",
+          "say": "Not over the mouth."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.wear.crown",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          20,
+          4,
+          24,
+          14
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 87,
+        "rank": 87,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A small crown among the leaves, a little askew.",
+        "use": "a record, a birthday of the channel",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f451",
+          "say": "Three points are enough."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.wear.party",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          22,
+          0,
+          20,
+          20
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 88,
+        "rank": 88,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A paper hat with a string.",
+        "use": "birthdays",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f973",
+          "say": "The hat."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.wear.witch",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          8,
+          0,
+          48,
+          26
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 89,
+        "rank": 89,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A wide hat with a bent tip. The leaves are hidden while it wears it.",
+        "use": "October",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f9d9",
+          "near": true,
+          "say": "The hat, with a wide brim."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.wear.santa",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          14,
+          2,
+          40,
+          24
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 90,
+        "rank": 90,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A red hat with a white rim and a ball that hangs to one side. Darker than the tomato, or there is no edge between them.",
+        "use": "December",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f385",
+          "say": "The hat."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.wear.nightcap",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          14,
+          4,
+          44,
+          26
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 91,
+        "rank": 91,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A nightcap, its tip hanging down.",
+        "use": "asleep, offline",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f6cc",
+          "near": true,
+          "say": "What one wears there."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.throw.can",
+        "class": "vt.throw",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          0,
+          0,
+          24,
+          24
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 24,
+        "h": 24,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 92,
+        "rank": 92,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A watering can. Chat waters it.",
+        "use": "chat throws it",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1faa3",
+          "near": true,
+          "say": "With a spout."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.throw.frog",
+        "class": "vt.throw",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          0,
+          0,
+          24,
+          24
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 24,
+        "h": 24,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 93,
+        "rank": 93,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A frog made of plush.",
+        "use": "chat throws it",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f438",
+          "say": "Soft and round."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.throw.hammer",
+        "class": "vt.throw",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          0,
+          0,
+          24,
+          24
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 24,
+        "h": 24,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 94,
+        "rank": 94,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A squeaky hammer.",
+        "use": "chat throws it",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f528",
+          "say": "Made of rubber, in two loud colours."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.throw.pizza",
+        "class": "vt.throw",
+        "section": "avatar",
+        "level": "wears",
+        "at": [
+          0,
+          0,
+          24,
+          24
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 24,
+        "h": 24,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 95,
+        "rank": 95,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A slice of pizza. It takes this personally.",
+        "use": "chat throws it",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f355",
+          "say": "With tomato sauce."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.emote.hype",
+        "class": "vt.emote",
+        "section": "avatar",
+        "level": "emotes",
+        "at": [
+          0,
+          0,
+          28,
+          28
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 28,
+        "h": 28,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 96,
+        "rank": 96,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Arms up, stars for eyes, shouting.",
+        "use": "the emote a chat uses most",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f929",
+          "say": "Fill the square: an emote is seen at the size of a word."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.emote.laugh",
+        "class": "vt.emote",
+        "section": "avatar",
+        "level": "emotes",
+        "at": [
+          0,
+          0,
+          28,
+          28
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 28,
+        "h": 28,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 97,
+        "rank": 97,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Laughing so hard that it cries.",
+        "use": "something funny",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f602",
+          "say": "Eyes shut, mouth wide."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.emote.lurk",
+        "class": "vt.emote",
+        "section": "avatar",
+        "level": "emotes",
+        "at": [
+          0,
+          0,
+          28,
+          28
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 28,
+        "h": 28,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 98,
+        "rank": 98,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Two eyes over the edge of a leaf. The rest is hidden.",
+        "use": "I am here, I am only watching",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f440",
+          "say": "Eyes at the lower edge."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.emote.wave",
+        "class": "vt.emote.4",
+        "section": "avatar",
+        "level": "emotes",
+        "at": [
+          0,
+          0,
+          28,
+          28
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 28,
+        "h": 112,
+        "frames": 4,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.emote.wave",
+          "fps": 9.1,
+          "ms": [
+            110,
+            110,
+            110,
+            110
+          ],
+          "poses": [
+            "the hand to the left",
+            "upright",
+            "to the right",
+            "upright: copy frame 2"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 99,
+        "rank": 99,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Hello and goodbye. Frame 1 is the still one.",
+        "use": "hello, goodbye",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f44b",
+          "say": "Face and hand, nothing else."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.emote.love",
+        "class": "vt.emote",
+        "section": "avatar",
+        "level": "emotes",
+        "at": [
+          0,
+          0,
+          28,
+          28
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 28,
+        "h": 28,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 100,
+        "rank": 100,
+        "status": "open",
+        "phase": "todo",
+        "brief": "It hugs a heart that is larger than itself.",
+        "use": "thank you, love it",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f970",
+          "say": "The heart in front."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.emote.cry",
+        "class": "vt.emote",
+        "section": "avatar",
+        "level": "emotes",
+        "at": [
+          0,
+          0,
+          28,
+          28
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 28,
+        "h": 28,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 101,
+        "rank": 101,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Two waterfalls.",
+        "use": "a loss",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f62d",
+          "say": "As much water as fits."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.emote.cozy",
+        "class": "vt.emote",
+        "section": "avatar",
+        "level": "emotes",
+        "at": [
+          0,
+          0,
+          28,
+          28
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 28,
+        "h": 28,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 102,
+        "rank": 102,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Rolled into a blanket with a mug, only its face looks out.",
+        "use": "a quiet evening",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "2615",
+          "near": true,
+          "say": "And a blanket."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.emote.smug",
+        "class": "vt.emote",
+        "section": "avatar",
+        "level": "emotes",
+        "at": [
+          0,
+          0,
+          28,
+          28
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 28,
+        "h": 28,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 103,
+        "rank": 103,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Very close, half shut eyes, one corner up.",
+        "use": "told you so",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f60f",
+          "say": "So close that the edges are cut off."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.emote.bonk",
+        "class": "vt.emote.3",
+        "section": "avatar",
+        "level": "emotes",
+        "at": [
+          0,
+          0,
+          28,
+          28
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 28,
+        "h": 84,
+        "frames": 3,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.emote.bonk",
+          "fps": 5.7,
+          "ms": [
+            220,
+            70,
+            240
+          ],
+          "poses": [
+            "the hammer is up",
+            "on its head: flat",
+            "back up, dizzy"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 104,
+        "rank": 104,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The squeaky hammer lands on its head.",
+        "use": "somebody wrote something they should not have",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f528",
+          "say": "Flat in the middle frame."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.emote.gg",
+        "class": "vt.emote",
+        "section": "avatar",
+        "level": "emotes",
+        "at": [
+          0,
+          0,
+          28,
+          28
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 28,
+        "h": 28,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 105,
+        "rank": 105,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A thumb up and two large letters, GG.",
+        "use": "the end of a game",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f44d",
+          "say": "The letters first: they are what is read."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.emote.panic",
+        "class": "vt.emote.2",
+        "section": "avatar",
+        "level": "emotes",
+        "at": [
+          0,
+          0,
+          28,
+          28
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 28,
+        "h": 56,
+        "frames": 2,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.emote.panic",
+          "fps": 14.3,
+          "ms": [
+            70,
+            70
+          ],
+          "poses": [
+            "hands on its head",
+            "a pixel to the side"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 106,
+        "rank": 106,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Tiny dots for eyes, hands on its head, trembling.",
+        "use": "it is all going wrong",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f631",
+          "say": "Pale on top."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.emote.sleep",
+        "class": "vt.emote",
+        "section": "avatar",
+        "level": "emotes",
+        "at": [
+          0,
+          0,
+          28,
+          28
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 28,
+        "h": 28,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 107,
+        "rank": 107,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Asleep under its own leaf, with one z.",
+        "use": "good night",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f634",
+          "say": "One z is enough."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.emote.think",
+        "class": "vt.emote",
+        "section": "avatar",
+        "level": "emotes",
+        "at": [
+          0,
+          0,
+          28,
+          28
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 28,
+        "h": 28,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 108,
+        "rank": 108,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A hand at its chin, one brow up.",
+        "use": "are you sure about that",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f914",
+          "say": "Hand and brow."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.emote.coin",
+        "class": "vt.emote",
+        "section": "avatar",
+        "level": "emotes",
+        "at": [
+          0,
+          0,
+          28,
+          28
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 28,
+        "h": 28,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 109,
+        "rank": 109,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The coin of the channel, with a tomato on it. Viewers collect these by watching.",
+        "use": "channel points",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "own": "icon.coin",
+          "say": "Your coin from the app."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.badge.01",
+        "class": "vt.badge",
+        "section": "avatar",
+        "level": "badges",
+        "at": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 18,
+        "h": 18,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 110,
+        "rank": 110,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A seed.",
+        "use": "the first month",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1fad8",
+          "near": true,
+          "say": "One seed, larger than life."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.badge.02",
+        "class": "vt.badge",
+        "section": "avatar",
+        "level": "badges",
+        "at": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 18,
+        "h": 18,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 111,
+        "rank": 111,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Two first leaves out of a cracked seed.",
+        "use": "two months",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f331",
+          "say": "The two leaves."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.badge.03",
+        "class": "vt.badge",
+        "section": "avatar",
+        "level": "badges",
+        "at": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 18,
+        "h": 18,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 112,
+        "rank": 112,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A little plant with real leaves.",
+        "use": "three months",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f33f",
+          "say": "Three leaves, toothed."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.badge.06",
+        "class": "vt.badge",
+        "section": "avatar",
+        "level": "badges",
+        "at": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 18,
+        "h": 18,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 113,
+        "rank": 113,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A yellow flower. Tomatoes do flower yellow.",
+        "use": "six months",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f33c",
+          "say": "Five yellow petals that bend back."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.badge.09",
+        "class": "vt.badge",
+        "section": "avatar",
+        "level": "badges",
+        "at": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 18,
+        "h": 18,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 114,
+        "rank": 114,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A small green tomato.",
+        "use": "nine months",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1fad2",
+          "near": true,
+          "say": "That green, and round."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.badge.12",
+        "class": "vt.badge",
+        "section": "avatar",
+        "level": "badges",
+        "at": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 18,
+        "h": 18,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 115,
+        "rank": 115,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A ripe one: your tomato.",
+        "use": "a year",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "own": "icon.tomato",
+          "say": "It fits: 16 pixels in a square of 18."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.badge.18",
+        "class": "vt.badge",
+        "section": "avatar",
+        "level": "badges",
+        "at": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 18,
+        "h": 18,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 116,
+        "rank": 116,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The ripe one with sunglasses.",
+        "use": "a year and a half",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f60e",
+          "near": true,
+          "say": "The glasses."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.badge.24",
+        "class": "vt.badge",
+        "section": "avatar",
+        "level": "badges",
+        "at": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 18,
+        "h": 18,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 117,
+        "rank": 117,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The ripe one with a crown.",
+        "use": "two years",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f451",
+          "say": "The crown, small."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.badge.36",
+        "class": "vt.badge",
+        "section": "avatar",
+        "level": "badges",
+        "at": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 18,
+        "h": 18,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 118,
+        "rank": 118,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A golden tomato.",
+        "use": "three years and more",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "own": "icon.coin",
+          "say": "The gold of your coin."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.badge.bits.1",
+        "class": "vt.badge",
+        "section": "avatar",
+        "level": "badges",
+        "at": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 18,
+        "h": 18,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 119,
+        "rank": 119,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A drop of water.",
+        "use": "the first bits",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f4a7",
+          "say": "One drop."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.badge.bits.100",
+        "class": "vt.badge",
+        "section": "avatar",
+        "level": "badges",
+        "at": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 18,
+        "h": 18,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 120,
+        "rank": 120,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A small watering can.",
+        "use": "100 bits",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f6bf",
+          "near": true,
+          "say": "Water, more of it."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.badge.bits.1000",
+        "class": "vt.badge",
+        "section": "avatar",
+        "level": "badges",
+        "at": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 18,
+        "h": 18,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 121,
+        "rank": 121,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A cloud with rain.",
+        "use": "1,000 bits",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f327 fe0f",
+          "say": "Three drops under it."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.badge.bits.5000",
+        "class": "vt.badge",
+        "section": "avatar",
+        "level": "badges",
+        "at": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 18,
+        "h": 18,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 122,
+        "rank": 122,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A rainbow over a wet leaf.",
+        "use": "5,000 bits",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f308",
+          "say": "Four colours are enough."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.stream.picture",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "stream",
+        "at": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 123,
+        "rank": 123,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The picture of the channel: your avatar in front of one flat colour, looking at you. It is cut to a circle, so nothing that matters goes into the corners.",
+        "use": "the channel, everywhere",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "own": "icon.tomato",
+          "say": "With its face, close, on one colour."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.stream.room",
+        "class": "vt.scene",
+        "section": "avatar",
+        "level": "stream",
+        "at": [
+          0,
+          0,
+          320,
+          180
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 320,
+        "h": 180,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 48,
+        "blocks": "later",
+        "order": 124,
+        "rank": 124,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The room behind it: your wall and floor from the shelf, a window, a shelf, a plant. Quiet in the middle, where it sits. A third of the screen is chat.",
+        "use": "just chatting",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "own": "tile.wall.plaster",
+          "say": "Your own wall. It can be laid out of these tiles."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.stream.soon",
+        "class": "vt.scene",
+        "section": "avatar",
+        "level": "stream",
+        "at": [
+          0,
+          0,
+          320,
+          180
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 320,
+        "h": 180,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 48,
+        "blocks": "later",
+        "order": 125,
+        "rank": 125,
+        "status": "open",
+        "phase": "todo",
+        "brief": "An empty pot in the evening light with something green just coming up. Leave the upper third free for words and a clock.",
+        "use": "before the stream",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1fab4",
+          "say": "Not grown yet."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.stream.back",
+        "class": "vt.scene",
+        "section": "avatar",
+        "level": "stream",
+        "at": [
+          0,
+          0,
+          320,
+          180
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 320,
+        "h": 180,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 48,
+        "blocks": "later",
+        "order": 126,
+        "rank": 126,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Its chair, empty, and the mug still steaming. Leave the upper third free.",
+        "use": "back in a moment",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1fa91",
+          "say": "It just left."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.stream.end",
+        "class": "vt.scene",
+        "section": "avatar",
+        "level": "stream",
+        "at": [
+          0,
+          0,
+          320,
+          180
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 320,
+        "h": 180,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 48,
+        "blocks": "later",
+        "order": 127,
+        "rank": 127,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Night in the garden, one light in the window. Leave the left half free for names.",
+        "use": "after the stream",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f319",
+          "say": "The light is still on."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.stream.offline",
+        "class": "vt.scene",
+        "section": "avatar",
+        "level": "stream",
+        "at": [
+          0,
+          0,
+          320,
+          180
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 320,
+        "h": 180,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 48,
+        "blocks": "later",
+        "order": 128,
+        "rank": 128,
+        "status": "open",
+        "phase": "todo",
+        "brief": "It sleeps under a leaf. The lower left corner belongs to Twitch, so leave it empty.",
+        "use": "when nobody is on",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f634",
+          "say": "Quiet and dark."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.stream.frame",
+        "class": "vt.overlay",
+        "section": "avatar",
+        "level": "stream",
+        "at": [
+          0,
+          0,
+          320,
+          180
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 320,
+        "h": 180,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 48,
+        "blocks": "later",
+        "order": 129,
+        "rank": 129,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The frame over a game: vines along the edges, a corner of 72 by 72 at the lower right where it sits, a column of 72 by 120 for chat on the left. Everything else stays clear, since the game is under it.",
+        "use": "over every game",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f5bc fe0f",
+          "near": true,
+          "say": "Thin: the game is what they came for."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.stream.alert",
+        "class": "vt.part",
+        "section": "avatar",
+        "level": "stream",
+        "at": [
+          0,
+          8,
+          64,
+          48
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 64,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 130,
+        "rank": 130,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A leaf rolled out like a banner, for a name to stand on. Plain in the middle.",
+        "use": "a new follower or subscriber",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f4dc",
+          "say": "Plain where the name goes."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.stream.banner",
+        "class": "vt.banner",
+        "section": "avatar",
+        "level": "stream",
+        "at": [
+          0,
+          0,
+          240,
+          96
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 240,
+        "h": 96,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 131,
+        "rank": 131,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The top of the channel page: a row of tomato plants from left to right, seed to ripe. The middle third is what a phone shows.",
+        "use": "the channel page",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f331",
+          "say": "From a seed on the left to red on the right."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.panel.about",
+        "class": "vt.panel",
+        "section": "avatar",
+        "level": "stream",
+        "at": [
+          0,
+          0,
+          64,
+          24
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 24,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 132,
+        "rank": 132,
+        "status": "open",
+        "phase": "todo",
+        "brief": "A sign for the page under the stream, with a face looking out from behind it.",
+        "use": "about",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f44b",
+          "say": "Room for one word."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.panel.rules",
+        "class": "vt.panel",
+        "section": "avatar",
+        "level": "stream",
+        "at": [
+          0,
+          0,
+          64,
+          24
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 24,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 133,
+        "rank": 133,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The same sign, with the squeaky hammer.",
+        "use": "rules",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f528",
+          "say": "Room for one word."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.panel.times",
+        "class": "vt.panel",
+        "section": "avatar",
+        "level": "stream",
+        "at": [
+          0,
+          0,
+          64,
+          24
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 24,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 134,
+        "rank": 134,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The same sign, with a clock.",
+        "use": "when it is on",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f557",
+          "say": "Room for one word."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.panel.links",
+        "class": "vt.panel",
+        "section": "avatar",
+        "level": "stream",
+        "at": [
+          0,
+          0,
+          64,
+          24
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 24,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 135,
+        "rank": 135,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The same sign, with a vine that runs off to the side.",
+        "use": "where else it is",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f517",
+          "near": true,
+          "say": "Room for one word."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.panel.thanks",
+        "class": "vt.panel",
+        "section": "avatar",
+        "level": "stream",
+        "at": [
+          0,
+          0,
+          64,
+          24
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 64,
+        "h": 24,
+        "frames": 1,
+        "strip": false,
+        "framed": null,
+        "letters": null,
+        "colors": 20,
+        "blocks": "later",
+        "order": 136,
+        "rank": 136,
+        "status": "open",
+        "phase": "todo",
+        "brief": "The same sign, with the coin.",
+        "use": "support",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "own": "icon.coin",
+          "say": "Room for one word."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      },
+      {
+        "id": "vt.stream.wipe",
+        "class": "vt.wipe",
+        "section": "avatar",
+        "level": "stream",
+        "at": [
+          0,
+          0,
+          320,
+          180
+        ],
+        "lift": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "w": 320,
+        "h": 1080,
+        "frames": 6,
+        "strip": true,
+        "framed": {
+          "dir": "work/vt.stream.wipe",
+          "fps": 16.7,
+          "ms": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "poses": [
+            "leaves come in from the left",
+            "half way",
+            "the whole screen is green",
+            "still green",
+            "they leave on the right",
+            "the last tips"
+          ],
+          "turns": false
+        },
+        "letters": null,
+        "colors": 48,
+        "blocks": "later",
+        "order": 137,
+        "rank": 137,
+        "status": "open",
+        "phase": "todo",
+        "brief": "Leaves sweep across the screen from left to right, and behind them the scene has changed. Frames 3 and 4 leave nothing clear. The last and the largest: it can wait.",
+        "use": "between two scenes",
+        "sketchNote": null,
+        "sketch": false,
+        "like": {
+          "emoji": "1f343",
+          "say": "Left to right in a third of a second."
+        },
+        "base": null,
+        "bays": null,
+        "drawn": false,
+        "checks": null
+      }
+    ],
+    "working": null
+  }
 }

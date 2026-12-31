@@ -1,0 +1,35 @@
+{
+  "id": "vt.wear.headset",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "wears",
+  "brief": "Your headset from gaming mode, larger. A cup on each side, a microphone toward the mouth. Leave a gap in the band where the leaves show.",
+  "use": "playing",
+  "at": [
+    5,
+    14,
+    54,
+    38
+  ],
+  "order": 84,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "own": "pet.tomato.gaming",
+    "say": "You drew it already, small."
+  },
+  "submissions": []
+}

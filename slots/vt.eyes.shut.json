@@ -1,0 +1,43 @@
+{
+  "id": "vt.eyes.shut",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "alive",
+  "brief": "The same eyes shut: a dark line each, a little curved, low in the box where the lower edge of the open eye is. Dark, never a darker red, or a blink is not seen.",
+  "use": "a tenth of a second at every blink, every two to five seconds",
+  "at": [
+    20,
+    35,
+    24,
+    7
+  ],
+  "order": 3,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "cells": [
+      "......",
+      "......",
+      "......",
+      "......",
+      "#....#",
+      ".####.",
+      "......"
+    ],
+    "say": "One eye shut. It lies low, where the lower lid is."
+  },
+  "submissions": []
+}

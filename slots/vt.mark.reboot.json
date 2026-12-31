@@ -1,0 +1,54 @@
+{
+  "id": "vt.mark.reboot",
+  "class": "vt.part.4",
+  "section": "avatar",
+  "level": "thinks",
+  "brief": "A little bar over its head that fills up while it starts again.",
+  "use": "starting again after something went wrong",
+  "at": [
+    18,
+    3,
+    28,
+    9
+  ],
+  "order": 56,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    250,
+    250,
+    250,
+    600
+  ],
+  "poses": [
+    "an empty bar",
+    "a third",
+    "two thirds",
+    "full"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f50b",
+    "near": true,
+    "say": "It fills from left to right."
+  },
+  "submissions": []
+}

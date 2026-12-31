@@ -1,0 +1,38 @@
+{
+  "id": "vt.mouth.rest",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "alive",
+  "brief": "The mouth when nobody speaks: a short line with its corners up by a pixel. Friendly, not grinning.",
+  "use": "whenever it says nothing",
+  "at": [
+    26,
+    44,
+    12,
+    10
+  ],
+  "order": 4,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "cells": [
+      "#......#",
+      ".######."
+    ],
+    "say": "Eight pixels wide are plenty."
+  },
+  "submissions": []
+}

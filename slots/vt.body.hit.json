@@ -1,0 +1,74 @@
+{
+  "id": "vt.body.hit",
+  "class": "vt.part.5",
+  "section": "avatar",
+  "level": "moves",
+  "brief": "Something hit it on the head. Flat first, then it swings out.",
+  "use": "chat threw something",
+  "at": [
+    3,
+    20,
+    58,
+    40
+  ],
+  "order": 71,
+  "status": "open",
+  "blocks": "later",
+  "base": {
+    "from": "vt.body",
+    "at": [
+      0,
+      0
+    ]
+  },
+  "ms": [
+    60,
+    70,
+    90,
+    110,
+    130
+  ],
+  "poses": [
+    "flat as a pancake",
+    "knocked to the side",
+    "back the other way, too far",
+    "almost",
+    "as it is"
+  ],
+  "lift": [
+    [
+      0,
+      6
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      -2,
+      -1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "pet": "bsod",
+    "action": "failed",
+    "near": true,
+    "say": "The nearest a Codex pet has.",
+    "frames": [
+      "failed/3",
+      "failed/4",
+      "failed/2",
+      "failed/6",
+      "failed/7"
+    ]
+  },
+  "submissions": []
+}

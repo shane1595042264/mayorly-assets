@@ -1,0 +1,53 @@
+{
+  "id": "vt.body.nod",
+  "class": "vt.part.3",
+  "section": "avatar",
+  "level": "moves",
+  "brief": "It nods: its top comes forward, so the bright spot moves down and the body gets two pixels lower.",
+  "use": "yes, listening",
+  "at": [
+    9,
+    22,
+    46,
+    38
+  ],
+  "order": 70,
+  "status": "open",
+  "blocks": "later",
+  "base": {
+    "from": "vt.body",
+    "at": [
+      0,
+      0
+    ]
+  },
+  "ms": [
+    90,
+    130,
+    90
+  ],
+  "poses": [
+    "its top tips forward",
+    "tipped, the bright spot is lower",
+    "on its way back: copy frame 1"
+  ],
+  "lift": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "like": {
+    "emoji": "1f642 200d 2195 fe0f",
+    "say": "Down, and up again."
+  },
+  "submissions": []
+}

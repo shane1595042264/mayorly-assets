@@ -1,0 +1,35 @@
+{
+  "id": "vt.badge.06",
+  "class": "vt.badge",
+  "section": "avatar",
+  "level": "badges",
+  "brief": "A yellow flower. Tomatoes do flower yellow.",
+  "use": "six months",
+  "at": [
+    0,
+    0,
+    18,
+    18
+  ],
+  "order": 113,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f33c",
+    "say": "Five yellow petals that bend back."
+  },
+  "submissions": []
+}

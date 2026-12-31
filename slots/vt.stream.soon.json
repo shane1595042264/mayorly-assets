@@ -1,0 +1,35 @@
+{
+  "id": "vt.stream.soon",
+  "class": "vt.scene",
+  "section": "avatar",
+  "level": "stream",
+  "brief": "An empty pot in the evening light with something green just coming up. Leave the upper third free for words and a clock.",
+  "use": "before the stream",
+  "at": [
+    0,
+    0,
+    320,
+    180
+  ],
+  "order": 125,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1fab4",
+    "say": "Not grown yet."
+  },
+  "submissions": []
+}

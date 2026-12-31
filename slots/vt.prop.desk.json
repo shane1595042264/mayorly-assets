@@ -1,0 +1,35 @@
+{
+  "id": "vt.prop.desk",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "wears",
+  "brief": "The edge of a desk across the whole width, in front of it. The wood of your desk in the app.",
+  "use": "just chatting, playing",
+  "at": [
+    0,
+    52,
+    64,
+    12
+  ],
+  "order": 82,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "own": "prop2x2.desk.idle",
+    "say": "Your own desk. This is its front edge, close up."
+  },
+  "submissions": []
+}

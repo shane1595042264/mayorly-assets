@@ -1,0 +1,35 @@
+{
+  "id": "vt.wear.santa",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "wears",
+  "brief": "A red hat with a white rim and a ball that hangs to one side. Darker than the tomato, or there is no edge between them.",
+  "use": "December",
+  "at": [
+    14,
+    2,
+    40,
+    24
+  ],
+  "order": 90,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f385",
+    "say": "The hat."
+  },
+  "submissions": []
+}

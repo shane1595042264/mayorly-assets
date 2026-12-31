@@ -5,16 +5,15 @@
  *      tf brief grass            any slot whose id contains "grass"
  *      tf brief all              every slot, one line each
  */
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { canvasOf } from '../lib/validate.mjs';
 import { printSlot } from '../lib/print.mjs';
-import { loadQueue } from '../lib/queue.mjs';
+import { loadQueue, readSlots } from '../lib/queue.mjs';
 import { openIssues } from './done.mjs';
 
 const B = s => `\x1b[1m${s}\x1b[0m`, D = s => `\x1b[2m${s}\x1b[0m`, R = s => `\x1b[31m${s}\x1b[0m`;
 const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
-const slots = readdirSync('slots').filter(f => f.endsWith('.json'))
-  .map(f => JSON.parse(readFileSync(`slots/${f}`, 'utf8')))
+const slots = readSlots()
   .sort((a, b) => (a.blocks === b.blocks ? a.id.localeCompare(b.id) : a.blocks < b.blocks ? -1 : 1));
 
 let q = (process.argv[2] || '').toLowerCase();
@@ -28,6 +27,10 @@ if (!q) {
     || queue.find(x => x.st === 'started') || state.find(x => x.st === 'broken') || queue[0];
   if (!cur) { console.log('Nothing in progress and nothing left to draw.'); process.exit(0); }
   hits = [cur.s]; q = cur.s.id.toLowerCase();
+} else if (q.startsWith('vt.')) {
+  const avatar = readSlots('avatar');
+  const exact = avatar.find(s => s.id === q);
+  hits = exact ? [exact] : avatar.filter(s => s.id.includes(q)).sort((a, b) => a.order - b.order);
 } else if (q === 'all') {
   hits = slots; q = '';
 } else {
@@ -47,5 +50,5 @@ if (hits.length > 1 || !q) {
 
 const s = hits[0];
 printSlot(s, classes);
-console.log(D(`\n  tf sketch ${s.id}     renders the sketch as a PNG and opens it`));
+if (!s.section) console.log(D(`\n  tf sketch ${s.id}     renders the sketch as a PNG and opens it`));
 console.log(D(`  tf scaffold ${s.id}`));

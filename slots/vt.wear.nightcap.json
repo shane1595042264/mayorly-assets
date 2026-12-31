@@ -1,0 +1,36 @@
+{
+  "id": "vt.wear.nightcap",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "wears",
+  "brief": "A nightcap, its tip hanging down.",
+  "use": "asleep, offline",
+  "at": [
+    14,
+    4,
+    44,
+    26
+  ],
+  "order": 91,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f6cc",
+    "near": true,
+    "say": "What one wears there."
+  },
+  "submissions": []
+}

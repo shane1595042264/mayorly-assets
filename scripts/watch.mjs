@@ -11,11 +11,13 @@
  */
 import { readFileSync, readdirSync, existsSync, watch, statSync } from 'fs';
 import { basename } from 'path';
-import { canvasOf, isUntouched } from '../lib/validate.mjs';
+import { isUntouched } from '../lib/validate.mjs';
 import { checkSlot } from '../lib/check.mjs';
 import { isBaseOnly } from '../lib/base.mjs';
 import { frameFile, isFramed, syncFrames, watchFrames } from '../lib/frames.mjs';
 import { loadPalette } from '../lib/validate.mjs';
+import { readSlots } from '../lib/queue.mjs';
+import { watchDocuments } from '../lib/avatar-work.mjs';
 
 const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
 const MASTER = existsSync('palette/resurrect-64.hex')
@@ -76,8 +78,9 @@ const bounce = file => {
   pending.set(file, setTimeout(() => { pending.delete(file); check(file); }, 120));
 };
 
-const todo = readdirSync('slots').filter(f => f.endsWith('.json')).length;
-const have = existsSync('art') ? readdirSync('art').filter(f => f.endsWith('.png')).length : 0;
+const app = readSlots();
+const todo = app.length;
+const have = app.filter(s => existsSync(`art/${s.id}@1x.png`)).length;
 console.log(`\n${B('watching art/')}   ${have} files, ${todo} slots`);
 console.log(D('save from Aseprite and the result appears here. ctrl-c to stop.\n'));
 
@@ -88,10 +91,16 @@ watch('art', (_evt, name) => {
   if (name && name.endsWith('.png') && !name.startsWith('.')) bounce(`art/${name}`);
 });
 
+await watchDocuments(readSlots('avatar'), classes, {
+  onSave(id, { extra }) {
+    if (extra.length) console.log(`${id}  ${extra.join(', ')} left out of the strip`);
+  },
+  onError: (id, e) => console.log(`${time()} ${R('x')} ${B(id)}  ${e.message}`),
+});
+
 // A strip drawn one frame at a time (lib/frames.mjs): each save of a frame is stacked into the strip,
 // which the watch on art/ then checks. Frames saved while nothing watched are stacked first.
-for (const f of readdirSync('slots').filter(f => f.endsWith('.json'))) {
-  const slot = JSON.parse(readFileSync(`slots/${f}`, 'utf8'));
+for (const slot of app) {
   const cls = classes[slot.class];
   if (!isFramed(cls) || !existsSync(frameFile(slot.id, 0)) || !existsSync(`art/${slot.id}@1x.png`)) continue;
   try { await syncFrames(slot.id, cls, { split: false }); }

@@ -1,0 +1,47 @@
+{
+  "id": "vt.prop.mug",
+  "class": "vt.part.3",
+  "section": "avatar",
+  "level": "wears",
+  "brief": "A mug that steams.",
+  "use": "just chatting",
+  "at": [
+    22,
+    38,
+    20,
+    22
+  ],
+  "order": 78,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    220,
+    220,
+    220
+  ],
+  "poses": [
+    "steam",
+    "the steam higher",
+    "the steam thinner"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "2615",
+    "say": "Room above it for the steam."
+  },
+  "submissions": []
+}

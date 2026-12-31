@@ -1,0 +1,36 @@
+{
+  "id": "vt.badge.01",
+  "class": "vt.badge",
+  "section": "avatar",
+  "level": "badges",
+  "brief": "A seed.",
+  "use": "the first month",
+  "at": [
+    0,
+    0,
+    18,
+    18
+  ],
+  "order": 110,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1fad8",
+    "near": true,
+    "say": "One seed, larger than life."
+  },
+  "submissions": []
+}

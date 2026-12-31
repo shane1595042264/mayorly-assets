@@ -1,0 +1,35 @@
+{
+  "id": "vt.emote.coin",
+  "class": "vt.emote",
+  "section": "avatar",
+  "level": "emotes",
+  "brief": "The coin of the channel, with a tomato on it. Viewers collect these by watching.",
+  "use": "channel points",
+  "at": [
+    0,
+    0,
+    28,
+    28
+  ],
+  "order": 109,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "own": "icon.coin",
+    "say": "Your coin from the app."
+  },
+  "submissions": []
+}

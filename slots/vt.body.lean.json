@@ -1,0 +1,52 @@
+{
+  "id": "vt.body.lean",
+  "class": "vt.part.2",
+  "section": "avatar",
+  "level": "moves",
+  "brief": "It leans over to the right, toward the chat. Its foot stays, its top goes three pixels over.",
+  "use": "reading chat, curious",
+  "at": [
+    10,
+    21,
+    50,
+    39
+  ],
+  "order": 68,
+  "status": "open",
+  "blocks": "later",
+  "base": {
+    "from": "vt.body",
+    "at": [
+      0,
+      0
+    ]
+  },
+  "ms": [
+    90,
+    600
+  ],
+  "poses": [
+    "begins to lean to the right",
+    "leans, its foot where it was"
+  ],
+  "lift": [
+    [
+      1,
+      0
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "like": {
+    "pet": "hoots",
+    "action": "review",
+    "say": "Leaning in to see better.",
+    "frames": [
+      "review/0",
+      "review/4"
+    ]
+  },
+  "submissions": []
+}

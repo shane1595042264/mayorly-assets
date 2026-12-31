@@ -1,0 +1,35 @@
+{
+  "id": "vt.stream.offline",
+  "class": "vt.scene",
+  "section": "avatar",
+  "level": "stream",
+  "brief": "It sleeps under a leaf. The lower left corner belongs to Twitch, so leave it empty.",
+  "use": "when nobody is on",
+  "at": [
+    0,
+    0,
+    320,
+    180
+  ],
+  "order": 128,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f634",
+    "say": "Quiet and dark."
+  },
+  "submissions": []
+}

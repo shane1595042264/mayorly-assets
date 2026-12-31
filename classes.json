@@ -140,6 +140,165 @@
       "colors": 24,
       "anchor": "feet (8,31)",
       "use": "a character standing still, one tile wide and two tall"
+    },
+    "vt.part": {
+      "section": "avatar",
+      "w": 64,
+      "h": 64,
+      "frames": 1,
+      "colors": 20,
+      "sparse": true,
+      "anchor": "top left (0,0), the tomato stands on row 59",
+      "use": "one part of the tomato, a channel picture or an alert"
+    },
+    "vt.part.2": {
+      "section": "avatar",
+      "w": 64,
+      "h": 64,
+      "frames": 2,
+      "strip": true,
+      "colors": 20,
+      "sparse": true,
+      "anchor": "top left (0,0), the tomato stands on row 59",
+      "use": "a pair of poses, from leaves breathing to a mouth trembling"
+    },
+    "vt.part.3": {
+      "section": "avatar",
+      "w": 64,
+      "h": 64,
+      "frames": 3,
+      "strip": true,
+      "colors": 20,
+      "sparse": true,
+      "anchor": "top left (0,0), the tomato stands on row 59",
+      "use": "three poses, from a yawn to a nod"
+    },
+    "vt.part.4": {
+      "section": "avatar",
+      "w": 64,
+      "h": 64,
+      "frames": 4,
+      "strip": true,
+      "colors": 20,
+      "sparse": true,
+      "anchor": "top left (0,0), the tomato stands on row 59",
+      "use": "four poses, from a wave to a hop"
+    },
+    "vt.part.5": {
+      "section": "avatar",
+      "w": 64,
+      "h": 64,
+      "frames": 5,
+      "strip": true,
+      "colors": 20,
+      "sparse": true,
+      "anchor": "top left (0,0), the tomato stands on row 59",
+      "use": "five poses for a hit or an entrance"
+    },
+    "vt.throw": {
+      "section": "avatar",
+      "w": 24,
+      "h": 24,
+      "frames": 1,
+      "colors": 20,
+      "anchor": "centre (12,12)",
+      "use": "things chat throws at the tomato"
+    },
+    "vt.emote": {
+      "section": "avatar",
+      "w": 28,
+      "h": 28,
+      "frames": 1,
+      "colors": 20,
+      "anchor": "centre (14,14)",
+      "use": "a chat emote or a channel coin"
+    },
+    "vt.emote.2": {
+      "section": "avatar",
+      "w": 28,
+      "h": 28,
+      "frames": 2,
+      "strip": true,
+      "colors": 20,
+      "anchor": "centre (14,14)",
+      "use": "a chat emote that trembles"
+    },
+    "vt.emote.3": {
+      "section": "avatar",
+      "w": 28,
+      "h": 28,
+      "frames": 3,
+      "strip": true,
+      "colors": 20,
+      "anchor": "centre (14,14)",
+      "use": "a chat emote with a blow in the middle"
+    },
+    "vt.emote.4": {
+      "section": "avatar",
+      "w": 28,
+      "h": 28,
+      "frames": 4,
+      "strip": true,
+      "colors": 20,
+      "anchor": "centre (14,14)",
+      "use": "a chat emote that waves"
+    },
+    "vt.badge": {
+      "section": "avatar",
+      "w": 18,
+      "h": 18,
+      "frames": 1,
+      "colors": 20,
+      "anchor": "centre (9,9)",
+      "use": "subscriber and bits badges beside a name"
+    },
+    "vt.panel": {
+      "section": "avatar",
+      "w": 64,
+      "h": 24,
+      "frames": 1,
+      "colors": 20,
+      "anchor": "top left (0,0)",
+      "use": "signs under the stream"
+    },
+    "vt.banner": {
+      "section": "avatar",
+      "w": 240,
+      "h": 96,
+      "frames": 1,
+      "colors": 20,
+      "anchor": "centre (120,48)",
+      "use": "the banner at the top of the channel page"
+    },
+    "vt.scene": {
+      "section": "avatar",
+      "w": 320,
+      "h": 180,
+      "frames": 1,
+      "colors": 48,
+      "opaque": true,
+      "anchor": "top left (0,0)",
+      "use": "a full screen behind the tomato or between streams"
+    },
+    "vt.overlay": {
+      "section": "avatar",
+      "w": 320,
+      "h": 180,
+      "frames": 1,
+      "colors": 48,
+      "overlay": true,
+      "anchor": "top left (0,0)",
+      "use": "a frame with clear space for the game and chat"
+    },
+    "vt.wipe": {
+      "section": "avatar",
+      "w": 320,
+      "h": 180,
+      "frames": 6,
+      "strip": true,
+      "colors": 48,
+      "anchor": "top left (0,0)",
+      "use": "six frames that cover a change of scene"
     }
   }
 }

@@ -1,0 +1,35 @@
+{
+  "id": "vt.brows.up",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "Both brows up by two pixels, in an arc: pleased or surprised, whatever the mouth says.",
+  "use": "happy, excited, shocked, singing",
+  "at": [
+    18,
+    27,
+    28,
+    6
+  ],
+  "order": 18,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f603",
+    "say": "Look at the brows alone."
+  },
+  "submissions": []
+}

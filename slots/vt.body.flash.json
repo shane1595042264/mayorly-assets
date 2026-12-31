@@ -1,0 +1,42 @@
+{
+  "id": "vt.body.flash",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "moves",
+  "brief": "Your body filled with white, nothing else. It shows for a twentieth of a second as something hits it, and that is what makes it hurt.",
+  "use": "the first moment of a hit",
+  "at": [
+    10,
+    22,
+    44,
+    38
+  ],
+  "order": 72,
+  "status": "open",
+  "blocks": "later",
+  "base": {
+    "from": "vt.body",
+    "at": [
+      0,
+      0
+    ]
+  },
+  "ms": [
+    50
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "26aa",
+    "near": true,
+    "say": "The same outline, all white."
+  },
+  "submissions": []
+}

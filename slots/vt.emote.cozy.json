@@ -1,0 +1,36 @@
+{
+  "id": "vt.emote.cozy",
+  "class": "vt.emote",
+  "section": "avatar",
+  "level": "emotes",
+  "brief": "Rolled into a blanket with a mug, only its face looks out.",
+  "use": "a quiet evening",
+  "at": [
+    0,
+    0,
+    28,
+    28
+  ],
+  "order": 102,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "2615",
+    "near": true,
+    "say": "And a blanket."
+  },
+  "submissions": []
+}

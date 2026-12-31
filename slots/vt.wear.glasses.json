@@ -1,0 +1,35 @@
+{
+  "id": "vt.wear.glasses",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "wears",
+  "brief": "Round glasses. The eyes have to show through them.",
+  "use": "reading, explaining",
+  "at": [
+    16,
+    33,
+    32,
+    12
+  ],
+  "order": 83,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f913",
+    "say": "Thin rims."
+  },
+  "submissions": []
+}

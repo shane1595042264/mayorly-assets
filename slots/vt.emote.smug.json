@@ -1,0 +1,35 @@
+{
+  "id": "vt.emote.smug",
+  "class": "vt.emote",
+  "section": "avatar",
+  "level": "emotes",
+  "brief": "Very close, half shut eyes, one corner up.",
+  "use": "told you so",
+  "at": [
+    0,
+    0,
+    28,
+    28
+  ],
+  "order": 103,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f60f",
+    "say": "So close that the edges are cut off."
+  },
+  "submissions": []
+}

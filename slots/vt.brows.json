@@ -1,0 +1,38 @@
+{
+  "id": "vt.brows",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "looks",
+  "brief": "Two short brows, one clear row of red above the eyes. Brows say more than eyes do: with these it can look up, doubt you and be cross.",
+  "use": "whenever its face is at rest",
+  "at": [
+    18,
+    30,
+    28,
+    4
+  ],
+  "order": 8,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "cells": [
+      ".#####.",
+      "#######"
+    ],
+    "say": "One brow. Dark brown reads softer than black."
+  },
+  "submissions": []
+}

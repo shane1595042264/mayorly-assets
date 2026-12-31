@@ -1,0 +1,35 @@
+{
+  "id": "vt.wear.shades",
+  "class": "vt.part",
+  "section": "avatar",
+  "level": "wears",
+  "brief": "Sunglasses. Black, one glint across both.",
+  "use": "after winning",
+  "at": [
+    16,
+    33,
+    32,
+    12
+  ],
+  "order": 85,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f60e",
+    "say": "One glint, slanted."
+  },
+  "submissions": []
+}

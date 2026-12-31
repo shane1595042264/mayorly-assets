@@ -1,0 +1,41 @@
+{
+  "id": "vt.eyes.star",
+  "class": "vt.part.2",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "A star in place of each eye. They twinkle.",
+  "use": "thrilled",
+  "at": [
+    18,
+    33,
+    28,
+    11
+  ],
+  "order": 41,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    150,
+    150
+  ],
+  "poses": [
+    "two stars",
+    "the points a pixel longer"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f929",
+    "say": "The eyes alone."
+  },
+  "submissions": []
+}

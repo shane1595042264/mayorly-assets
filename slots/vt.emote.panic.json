@@ -1,0 +1,41 @@
+{
+  "id": "vt.emote.panic",
+  "class": "vt.emote.2",
+  "section": "avatar",
+  "level": "emotes",
+  "brief": "Tiny dots for eyes, hands on its head, trembling.",
+  "use": "it is all going wrong",
+  "at": [
+    0,
+    0,
+    28,
+    28
+  ],
+  "order": 106,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    70,
+    70
+  ],
+  "poses": [
+    "hands on its head",
+    "a pixel to the side"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f631",
+    "say": "Pale on top."
+  },
+  "submissions": []
+}

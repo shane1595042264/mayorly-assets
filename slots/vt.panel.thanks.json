@@ -1,0 +1,35 @@
+{
+  "id": "vt.panel.thanks",
+  "class": "vt.panel",
+  "section": "avatar",
+  "level": "stream",
+  "brief": "The same sign, with the coin.",
+  "use": "support",
+  "at": [
+    0,
+    0,
+    64,
+    24
+  ],
+  "order": 136,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "own": "icon.coin",
+    "say": "Room for one word."
+  },
+  "submissions": []
+}

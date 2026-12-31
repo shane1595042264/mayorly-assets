@@ -1,0 +1,35 @@
+{
+  "id": "vt.badge.02",
+  "class": "vt.badge",
+  "section": "avatar",
+  "level": "badges",
+  "brief": "Two first leaves out of a cracked seed.",
+  "use": "two months",
+  "at": [
+    0,
+    0,
+    18,
+    18
+  ],
+  "order": 111,
+  "status": "open",
+  "blocks": "later",
+  "base": null,
+  "ms": [
+    100
+  ],
+  "poses": [
+    "still"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f331",
+    "say": "The two leaves."
+  },
+  "submissions": []
+}

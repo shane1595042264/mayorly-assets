@@ -1,0 +1,48 @@
+{
+  "id": "vt.leaves.droop",
+  "class": "vt.part.2",
+  "section": "avatar",
+  "level": "feels",
+  "brief": "The leaves hang down over the forehead. Tired or sad, never wilted: it is not dying.",
+  "use": "sad, sleepy, scolded",
+  "at": [
+    13,
+    14,
+    38,
+    18
+  ],
+  "order": 28,
+  "status": "open",
+  "blocks": "later",
+  "base": {
+    "from": "vt.leaves",
+    "at": [
+      0,
+      0
+    ]
+  },
+  "ms": [
+    1100,
+    1100
+  ],
+  "poses": [
+    "hanging",
+    "a pixel lower"
+  ],
+  "lift": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "like": {
+    "emoji": "1f940",
+    "near": true,
+    "say": "Only the hanging. Yours stay green."
+  },
+  "submissions": []
+}
