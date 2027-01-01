@@ -195,6 +195,8 @@ async function main() {
     console.log('Art Desk.app needs a Mac. Run npm run desk for the browser, or npm run shortcut on Windows.');
     return;
   }
+  const hooks = spawnSync('git', ['config', 'core.hooksPath', '.githooks'], { cwd: root, stdio: 'ignore' });
+  if (hooks.status !== 0) console.warn('Warning: Could not set up the art commit hook. Run npm run setup to try again.');
   const app = await build();
   if (process.argv.includes('--no-install')) return console.log(`Built ${app}`);
   let dest;

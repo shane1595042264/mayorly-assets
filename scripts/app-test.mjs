@@ -136,6 +136,39 @@ async function macTest() {
   const title = read('desk/index.html').match(/<title>([^<]+)<\/title>/)[1];
   const args = ['--no-sync', '--no-app'];
 
+  function startLink(port) {
+    const shot = join(temp, 'background.png');
+    const app = spawn(executable, [], {
+      env: { ...process.env, PATH: '/usr/bin:/bin', DESK_PORT: String(port), ART_DESK_UNSEEN: '1',
+        ART_DESK_LINK: 'mayorly-art://start/ignored?argument=ignored#ignored',
+        ART_DESK_SHOT: shot, ART_DESK_ARGS: args.join(' ') },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let stdout = '', stderr = '';
+    app.stdout.on('data', (data) => { stdout += data; });
+    app.stderr.on('data', (data) => { stderr += data; });
+    const ended = once(app, 'exit');
+    return { app, ended, shot, output: () => stdout, errors: () => stderr };
+  }
+
+  async function linkExit(link) {
+    const timeout = AbortSignal.timeout(10_000);
+    if (link.app.exitCode == null && link.app.signalCode == null) await once(link.app, 'exit', { signal: timeout });
+    assert.deepEqual(await link.ended, [0, null], link.errors());
+    assert.ok(!existsSync(link.shot), 'A start link must not load or capture the page');
+  }
+
+  async function stopLink(link) {
+    if (link.app.exitCode != null || link.app.signalCode != null) return;
+    link.app.kill('SIGTERM');
+    try {
+      await once(link.app, 'exit', { signal: AbortSignal.timeout(5000) });
+    } finally {
+      if (link.app.exitCode == null && link.app.signalCode == null) link.app.kill('SIGKILL');
+      await link.ended;
+    }
+  }
+
   async function launch(port, expected) {
     const shot = join(temp, expected + '.png');
     const env = { ...process.env, PATH: '/usr/bin:/bin', DESK_PORT: String(port), ART_DESK_UNSEEN: '1',
@@ -161,6 +194,28 @@ async function macTest() {
     await freePort(port);
     console.log('PASS  Started a private desk, drew its slots and released its port');
 
+    const background = startLink(port);
+    try {
+      for (let i = 0; i < 100 && !background.output().includes('\n') && background.app.exitCode == null; i++) await wait(100);
+      const ready = JSON.parse(background.output());
+      assert.equal(ready.desk, 'background');
+      assert.equal(ready.page, false);
+      assert.equal(ready.window, false);
+      assert.ok(Number.isInteger(ready.pid) && ready.pid > 0);
+      assert.equal((await state(port)).slots.length, slots);
+      await wait(200);
+      assert.equal(background.app.exitCode, null, background.errors());
+      // The desk handles SIGTERM with the same stop() and exit(0) used by --quit-idle.
+      process.kill(ready.pid, 'SIGTERM');
+      await linkExit(background);
+      assert.equal(background.output().trim().split('\n').length, 1, 'No second child was started');
+      await freePort(port);
+      assert.throws(() => process.kill(ready.pid, 0), { code: 'ESRCH' });
+      console.log('PASS  A start link kept its private desk alive without a page, then quit on its clean exit');
+    } finally {
+      await stopLink(background);
+    }
+
     const existing = spawn(process.execPath, ['scripts/desk.mjs', '--no-open', '--quit-idle', ...args], {
       env: { ...process.env, DESK_PORT: String(port) }, stdio: 'ignore',
     });
@@ -175,6 +230,16 @@ async function macTest() {
       assert.equal(existing.exitCode, null);
       assert.equal((await state(port)).slots.length, slots);
       console.log('PASS  Used a running desk and left it running');
+      const background = startLink(port);
+      try {
+        await linkExit(background);
+        assert.equal(background.output(), '', 'An existing desk needs no hidden parent');
+        assert.equal(existing.exitCode, null);
+        assert.equal((await state(port)).slots.length, slots);
+        console.log('PASS  A start link quit quietly and left an existing desk alone');
+      } finally {
+        await stopLink(background);
+      }
     } finally {
       existing.kill('SIGTERM');
       await ended;

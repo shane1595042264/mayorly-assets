@@ -196,7 +196,7 @@ That gets Git and Node.js if they are missing (winget asks first), finds this re
 
 The desk keeps the clone and GitHub in step by itself (`lib/sync.mjs`; `--no-sync` turns it off). It pulls when it starts and every two minutes. **Mark done** and **Reopen** are committed and pushed to `main` straight away, through the hook like any commit. A drawing in progress (on a slot not marked done, passing or not) never goes to `main`: half a minute after your last save it goes to the branch `desk-wip`, one commit on top of `main` that is replaced every time, so the website shows it and a desk starting on another computer puts it into its `art/` to carry on (only where that computer has not drawn on the file since). The header says where the sync is; click it to sync now. Hand edits to `slots/` are left for you to commit. `desk.json` is what the website reads: the hook writes it from what is staged, like the README table.
 
-On a Mac, the website's **Start** button opens Art Desk through `mayorly-art://start` once you have installed it with `npm run app`. The desk finds Aseprite in Applications or Steam's folder, or where `ASEPRITE` says.
+On a Mac the same **Start** works once Art Desk is installed with `npm run app`: `mayorly-art://start` starts the desk with no window and the page turns live, as on Windows. The page's own set-up section has the one line for a Mac that has no clone yet. Open Art Desk from Spotlight at any time for the desk in a window of its own; closing that window leaves a desk the website started running, and it ends by itself ten minutes after its last page. The desk finds Aseprite in Applications or Steam's folder, or where `ASEPRITE` says.
 
 ## The four commands
 

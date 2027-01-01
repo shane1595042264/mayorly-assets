@@ -71,7 +71,7 @@ private final class LocalOnly: NSObject, URLSessionTaskDelegate {
 private enum Answer { case desk, offline, occupied }
 
 @MainActor
-private final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate {
+private final class Desk: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigationDelegate {
     let background = NSColor(srgbRed: 11/255, green: 12/255, blue: 14/255, alpha: 1)
     var window: NSWindow?
     var page: WKWebView?
@@ -81,6 +81,14 @@ private final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate 
     var capture: Task<Void, Never>?
     var lastCrash: Date?
     var quitting = false
+    var finishedLaunching = false
+    var began = false
+    var beganHidden = false
+    var hidden = true
+    var failed = false
+    var launchVerb: String?
+    var previousApp = NSWorkspace.shared.frontmostApplication
+    var givesBackUntil = Date.distantPast
     var signals: [DispatchSourceSignal] = []
     let session: URLSession = {
         let config = URLSessionConfiguration.ephemeral
@@ -92,6 +100,17 @@ private final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate 
         return URLSession(configuration: config, delegate: LocalOnly(), delegateQueue: nil)
     }()
 
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        NSAppleEventManager.shared().setEventHandler(self, andSelector: #selector(getURL(_:reply:)),
+            forEventClass: AEEventClass(kInternetEventClass), andEventID: AEEventID(kAEGetURL))
+        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(activated(_:)),
+            name: NSWorkspace.didActivateApplicationNotification, object: nil)
+        // This injection is only for the no-window test executable.
+        if unseen, let link = environment["ART_DESK_LINK"], let url = URL(string: link) {
+            receive([url])
+        }
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         for sig in [SIGTERM, SIGINT, SIGHUP] {
             signal(sig, SIG_IGN)
@@ -100,13 +119,72 @@ private final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate 
             source.resume()
             signals.append(source)
         }
-        if !unseen {
+        finishedLaunching = true
+        // A link may arrive before or after this. A launch that is not a default one waits for it, so no
+        // window flashes up. macOS also says "not default" when it restores windows after a restart, and
+        // then no link comes: the wait ends by itself.
+        if let launchVerb {
+            begin(launchVerb)
+        } else if unseen || (notification.userInfo?[NSApplication.launchIsDefaultUserInfoKey] as? Bool) != false {
+            begin("open")
+        } else {
+            Task {
+                try? await Task.sleep(for: .seconds(1))
+                begin("open")
+            }
+        }
+    }
+
+    func begin(_ verb: String) {
+        guard !began, !quitting else { return }
+        began = true
+        beganHidden = verb == "start"
+        hidden = beganHidden
+        if hidden { backgroundMode() } else { front() }
+        connect()
+    }
+
+    @objc func activated(_ notification: Notification) {
+        if let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
+           app.processIdentifier != ProcessInfo.processInfo.processIdentifier {
+            previousApp = app
+        }
+    }
+
+    func returnKeyboard() {
+        guard !unseen, NSApp.isActive, let previousApp, !previousApp.isTerminated,
+              previousApp.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return }
+        NSApp.yieldActivation(to: previousApp)
+        previousApp.activate(options: [])
+    }
+
+    // macOS brings an app to the front for its link, sometimes only after the link itself. Later than
+    // that it is somebody opening Art Desk, who wants it in front.
+    func applicationDidBecomeActive(_ notification: Notification) {
+        if hidden && Date() < givesBackUntil { returnKeyboard() }
+    }
+
+    func backgroundMode() {
+        hidden = true
+        givesBackUntil = Date().addingTimeInterval(2)
+        window?.orderOut(nil)
+        if !unseen { NSApp.setActivationPolicy(.accessory) }
+        returnKeyboard()
+    }
+
+    func front() {
+        guard !quitting else { return }
+        hidden = false
+        guard !unseen else { return }
+        NSApp.setActivationPolicy(.regular)
+        if window == nil {
             menus()
             let frame = NSRect(x: 0, y: 0, width: 1360, height: 900)
             let win = NSWindow(contentRect: frame, styleMask: [.titled, .closable, .miniaturizable, .resizable],
                                backing: .buffered, defer: false)
             win.title = "Art Desk"
             win.isReleasedWhenClosed = false
+            win.isRestorable = false
             win.appearance = NSAppearance(named: .darkAqua)
             win.backgroundColor = background
             win.titlebarAppearsTransparent = true
@@ -115,32 +193,62 @@ private final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate 
             win.setFrame(frame, display: false)
             if !win.setFrameUsingName("Art Desk") { win.center() }
             win.setFrameAutosaveName("Art Desk")
+            win.delegate = self
             window = win
         }
-        connect()
-        front()
-    }
-
-    func front() {
-        guard !unseen, !quitting else { return }
         window?.deminiaturize(nil)
         window?.makeKeyAndOrderFront(nil)
         NSApp.activate()
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        front()
+        if !began {
+            launchVerb = "open"
+            if finishedLaunching { begin("open") }
+        } else {
+            showDesk()
+        }
         return false
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
+        receive(urls)
+    }
+
+    @objc func getURL(_ event: NSAppleEventDescriptor, reply: NSAppleEventDescriptor) {
+        guard let text = event.paramDescriptor(forKeyword: AEKeyword(keyDirectObject))?.stringValue,
+              let url = URL(string: text) else { return }
+        receive([url])
+    }
+
+    func receive(_ urls: [URL]) {
         // The website can bring up this desk. No part of the link is a page, path or argument.
-        for url in urls where url.scheme?.lowercased() == "mayorly-art" {
-            if let verb = url.host?.lowercased(), ["start", "open"].contains(verb) {
-                front()
-                break
-            }
+        let verb = urls.first(where: {
+            $0.scheme?.lowercased() == "mayorly-art" && ["start", "open"].contains($0.host?.lowercased() ?? "")
+        })?.host?.lowercased()
+        if !began {
+            let initialVerb = verb ?? "open"
+            launchVerb = initialVerb
+            if finishedLaunching { begin(initialVerb) }
+        } else if verb == "open" || (verb == "start" && failed) {
+            showDesk()
+        } else if verb == "start" && hidden {
+            backgroundMode()
         }
+    }
+
+    func showDesk() {
+        let needsPage = hidden
+        front()
+        if failed { tryAgain() } else if needsPage { connect() }
+    }
+
+    func discardPage() {
+        capture?.cancel()
+        page?.navigationDelegate = nil
+        page?.stopLoading()
+        window?.contentView = nil
+        page = nil
     }
 
     func message(_ heading: String, detail: String? = nil, retry: Bool = false) {
@@ -179,13 +287,14 @@ private final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate 
 
     func fail(_ reason: String, occupied: Bool = false) {
         guard !quitting else { return }
+        failed = true
         connection?.cancel()
-        capture?.cancel()
-        page = nil
+        discardPage()
         if unseen || shot != nil {
             report(["desk": occupied ? "conflict" : "error", "error": reason, "slots": 0, "title": ""])
             return
         }
+        front()
         var tail: String?
         if !occupied, let url = logURL, let log = try? String(contentsOf: url, encoding: .utf8) {
             tail = log.split(whereSeparator: \.isNewline).suffix(10).joined(separator: "\n")
@@ -195,11 +304,13 @@ private final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate 
 
     @objc func tryAgain() {
         lastCrash = nil
+        front()
         connect()
     }
 
     func choose(_ prompt: String, key: String, validate: (String) -> String?) -> String? {
         guard !unseen else { return nil }
+        front()
         let panel = NSOpenPanel()
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
@@ -272,8 +383,8 @@ private final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate 
 
     func connect() {
         connection?.cancel()
-        capture?.cancel()
-        page = nil
+        discardPage()
+        failed = false
         message("Opening the desk")
         connection = Task {
             folder = repository()
@@ -283,6 +394,16 @@ private final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate 
                 guard !Task.isCancelled else { return }
                 switch answer {
                 case .desk:
+                    if hidden {
+                        if child == nil {
+                            requestQuit()
+                        } else if unseen, let child {
+                            // A readiness record lets tests stop exactly our child, without LaunchServices.
+                            writeReport(["desk": "background", "pid": child.processIdentifier,
+                                         "page": page != nil, "window": window != nil])
+                        }
+                        return
+                    }
                     await load()
                     // Only our own process sends us an exit notification.
                     while child == nil && !Task.isCancelled {
@@ -319,6 +440,9 @@ private final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate 
         child = nil
         if quitting {
             NSApp.reply(toApplicationShouldTerminate: true)
+        } else if hidden && process.terminationReason == .exit && process.terminationStatus == 0 {
+            // --quit-idle (and the desk's graceful signal shutdown) exits with 0.
+            requestQuit()
         } else {
             crashed()
         }
@@ -333,9 +457,18 @@ private final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate 
         }
     }
 
-    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { !beganHidden }
+
+    func windowWillClose(_ notification: Notification) {
+        guard beganHidden, !quitting else { return }
+        connection?.cancel()
+        discardPage()
+        backgroundMode()
+        if child == nil { requestQuit() }
+    }
 
     func requestQuit() {
+        connection?.cancel()
         // Leave the main queue free to receive callbacks while AppKit waits.
         NSApp.perform(#selector(NSApplication.terminate(_:)), with: nil, afterDelay: 0)
     }
@@ -366,6 +499,7 @@ private final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate 
 
     // The navigation delegate handles links. The rules also cover images, scripts and requests.
     func load() async {
+        guard !hidden else { return }
         let rules = #"""
         [
           {"trigger":{"url-filter":".*"},"action":{"type":"block"}},
@@ -384,12 +518,12 @@ private final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate 
             } else {
                 store = .default()
             }
-            guard let list = try await store?.compileContentRuleList(forIdentifier: "Desk", encodedContentRuleList: rules),
-                  let url = URL(string: origin + "/") else {
+            let list = try await store?.compileContentRuleList(forIdentifier: "Desk", encodedContentRuleList: rules)
+            guard !Task.isCancelled, !hidden else { return }
+            guard let list, let url = URL(string: origin + "/") else {
                 fail("The desk could not set up its page.")
                 return
             }
-            guard !Task.isCancelled else { return }
             config.userContentController.add(list)
             let size = window?.contentView?.bounds ?? NSRect(x: 0, y: 0, width: 1360, height: 900)
             let web = WKWebView(frame: size, configuration: config)
@@ -464,10 +598,14 @@ private final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate 
     }
 
     func report(_ values: [String: Any]) {
+        writeReport(values)
+        requestQuit()
+    }
+
+    func writeReport(_ values: [String: Any]) {
         if let line = try? JSONSerialization.data(withJSONObject: values) {
             FileHandle.standardOutput.write(line + Data([10]))
         }
-        requestQuit()
     }
 
     func menus() {
@@ -557,9 +695,11 @@ private final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate 
 @main
 private enum ArtDesk {
     @MainActor static func main() {
-        let app = NSApplication.shared
-        app.setActivationPolicy(unseen ? .prohibited : .regular)
         let desk = Desk()
+        let app = NSApplication.shared
+        // An app with a Dock icon until a start link says otherwise: one that turns into one later can
+        // come up with a menu bar that does not answer.
+        app.setActivationPolicy(unseen ? .prohibited : .regular)
         app.delegate = desk
         withExtendedLifetime(desk) { app.run() }
     }
