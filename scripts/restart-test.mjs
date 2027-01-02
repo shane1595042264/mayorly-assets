@@ -76,8 +76,8 @@ try {
   assert.equal((await fetch(`${url}/api/state`, { headers: from })).headers.get('access-control-allow-origin'), dev);
   console.log('ok    only the website is trusted, and what the desk was started with');
 
-  if (process.platform !== 'darwin') {
-    console.log('skip  the restart itself is for a Mac');
+  if (process.env.ART_DESK_SKIP_MAC_TESTS === '1' || process.platform !== 'darwin') {
+    console.log('skip  the Mac restart is disabled or this is not a Mac');
   } else {
     assert.ok(untouched() === null || untouched() >= 0);
     // A drawing in progress that GitHub has not seen, and a newer program on the disk.
@@ -117,7 +117,7 @@ try {
     console.log('ok    a drawing that is not as it was is said');
 
     // The page's button. A stand-in for the app: it starts the desk, and goes with it as the hidden one does.
-    const post = path => fetch(`${url}${path}`, { method: 'POST', headers: { 'x-art-desk': '1' } });
+    const post = path => fetch(`${url}${path}`, { method: 'POST', headers: { origin: url, 'x-art-desk': '1' } });
     assert.match((await (await post('/api/update')).json()).error, /newest desk already/);
     writeFileSync(join(root, 'lib/newer.mjs'), '// pulled once more\n');
     await post('/api/sync');

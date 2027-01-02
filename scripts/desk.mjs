@@ -39,8 +39,7 @@ import { petNames, petSheet } from '../lib/codexpets.mjs';
 import { FONT_SLOTS, NEEDED, buildFont, loadFont } from '../lib/font.mjs';
 import { encodePixels, extraFrames, frameFile, isFramed } from '../lib/frames.mjs';
 import { pickVersion, prepareStrip, saveStrip, versions, watchStrips } from '../lib/strip-work.mjs';
-import { aseFile, observe, palette, put, strip, time as savedAt } from '../lib/work.mjs';
-import { setTimes } from '../lib/ase.mjs';
+import { aseFile, observe, palette, putTimes, strip, timesOf } from '../lib/work.mjs';
 import { readSlots } from '../lib/queue.mjs';
 import { prepareAvatar, saveAvatar, watchDocuments } from '../lib/avatar-work.mjs';
 import { deskStates, productNames, slotStates } from '../lib/deskstate.mjs';
@@ -106,9 +105,6 @@ let lastSeen = Date.now();
 
 // ---------------------------------------------------------------- state
 
-/** A slot's own times, as its file should have them. */
-const timesOf = (framed, frames) => framed.ms ?? Array(frames).fill(Math.round(1000 / framed.fps));
-
 const same = (a, b) => existsSync(a) && existsSync(b) && readFileSync(a).equals(readFileSync(b));
 
 /** Every slot as the page shows it (lib/deskstate.mjs), with what only this computer knows. */
@@ -122,7 +118,7 @@ async function snapshot() {
       ...s,
       // Any frame beyond the class's, sitting in work/ and left out of the strip.
       // The times in the saved file, where they are not the slot's: the app plays the slot's.
-      framed: s.framed ? { ...s.framed, extra, fileMs: !s.framed.turns && doc?.ms?.length === s.frames && doc.ms.join() !== timesOf(s.framed, s.frames).join() ? doc.ms : undefined } : null,
+      framed: s.framed ? { ...s.framed, extra, fileMs: !s.framed.turns && doc?.ms?.length === s.frames && doc.ms.join() !== timesOf({ ms: s.framed.ms }, { frames: s.frames, fps: s.framed.fps }).join() ? doc.ms : undefined } : null,
       ...(s.section ? { extra } : {}),
       error: doc?.error,
       // Two drawings of one slot (lib/strip-work.mjs): nothing goes on until one is picked.
@@ -290,20 +286,17 @@ async function keep(id, which, key) {
   }
 }
 
-/** The slot's times put into its file, and nothing else. */
-async function times(id) {
+/** The right times put into a drawing's file, and nothing else (`putTimes`). */
+function times(id) {
   const found = slotOf(id);
   const file = aseFile(id);
   if (!found || !isFramed(found.cls) || !existsSync(file)) return { status: 404, body: { error: `no animation file for "${id}"` } };
-  const { slot, cls } = found;
   try {
-    const at = savedAt(file), bytes = setTimes(readFileSync(file), timesOf({ ms: slot.ms, fps: cls.fps ?? 4 }, cls.frames));
-    if (savedAt(file) !== at) throw new Error('The file was saved just now. Press again.');
-    put(file, bytes);
-    documents.set(id, await (slot.section ? saveAvatar : saveStrip)(slot, cls));
-    log(`${id}: the slot's times are in ${file}`);
+    const { kept, ms } = putTimes(found.slot, found.cls);
+    documents.set(id, { ...documents.get(id), ms });
+    log(`${id}: the frame times are in ${file}; the file as it was is ${kept}`);
     refresh(0);
-    return { status: 200, body: { times: true } };
+    return { status: 200, body: { times: true, kept } };
   } catch (e) { return { status: 409, body: { error: e.message } }; }
 }
 
@@ -380,18 +373,22 @@ function send(res, status, body, type = 'application/json; charset=utf-8', cache
  * Who may ask what. Only this computer's own name for the desk (a page that renamed itself to
  * 127.0.0.1 through DNS is turned away); reads for this desk's page and the website's; and anything
  * that changes something only with X-Art-Desk, a header no page can send without the browser asking
- * here first (the preflight below), which only those origins pass.
+ * here first (the preflight below), which only those origins pass. The website presses what its own
+ * buttons are for (SITE) and nothing else, and what is the artist's alone to press (OWN) comes from this
+ * desk's page or from nowhere.
  */
-function guard(req, res) {
+const SITE = /^\/api\/(start|done|reopen)\//, OWN = /^\/api\/(update|times|keep)(\/|$)/;
+function guard(req, res, path) {
   if (!HOSTS.has(req.headers.host ?? '')) return send(res, 421, { error: 'not this desk' }), false;
-  const origin = req.headers.origin;
-  const allowed = !origin || origin === URL_ || ORIGINS.has(origin);
+  const origin = req.headers.origin, own = origin === URL_;
+  const allowed = own || (origin ? ORIGINS.has(origin) : true);
+  const press = own || (origin ? allowed && SITE.test(path) : !OWN.test(path));
   if (origin && ORIGINS.has(origin)) {
     res.setHeader('access-control-allow-origin', origin);
     res.setHeader('vary', 'Origin');
   }
   if (req.method === 'OPTIONS') {
-    if (!allowed) return send(res, 403, { error: 'origin not allowed' }), false;
+    if (!allowed || (req.headers['access-control-request-method'] === 'POST' && !press)) return send(res, 403, { error: 'origin not allowed' }), false;
     const h = { 'access-control-allow-methods': 'GET, POST', 'access-control-allow-headers': 'X-Art-Desk, Content-Type', 'access-control-max-age': '600' };
     // Chrome asks before a public page reaches this computer (Private Network Access).
     if (req.headers['access-control-request-private-network']) h['access-control-allow-private-network'] = 'true';
@@ -399,7 +396,7 @@ function guard(req, res) {
     res.end();
     return false;
   }
-  if (req.method === 'POST' && (!allowed || req.headers['x-art-desk'] !== '1')) return send(res, 403, { error: 'ask from the art desk page' }), false;
+  if (req.method === 'POST' && (!press || req.headers['x-art-desk'] !== '1')) return send(res, 403, { error: 'ask from the art desk page' }), false;
   return true;
 }
 
@@ -411,8 +408,8 @@ function pathOf(req) {
 
 const server = createServer(async (req, res) => {
   try {
-    if (!guard(req, res)) return;
     const path = pathOf(req);
+    if (!guard(req, res, path ?? '')) return;
     if (path === null) return send(res, 400, { error: 'that address cannot be read' });
     if (req.method === 'GET' && path === '/events') {
       // For this desk's own page alone: it also says what is first today.

@@ -498,7 +498,7 @@ $('detail').addEventListener('click', (e) => {
   const s = state.slots.find((x) => x.id === sel);
   // As they were shown: saved again meanwhile, the desk shows both anew.
   if (which && s?.conflict) return void change(keep(s.id, which, s.conflict.key), 'Kept. Close both tabs in Aseprite, then press Open in Aseprite.');
-  if (e.target.closest('[data-times]') && s) return void change(setTimes(s.id), 'The times are in the file. If it is open in Aseprite, close its tab and open it again from here.');
+  if (e.target.closest('[data-times]') && s) return void change(setTimes(s.id), 'The times are in the file. Open in Aseprite opens it.');
   const btn = e.target.closest('[data-act]');
   if (btn) act(btn.dataset.act, btn.dataset.id);
 });

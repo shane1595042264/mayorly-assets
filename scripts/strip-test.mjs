@@ -450,7 +450,7 @@ async function deskTest(home) {
     };
     await import('./scripts/desk.mjs');
     await ready;
-    const headers = { host: '127.0.0.1:0', 'x-art-desk': '1' };
+    const headers = { host: '127.0.0.1:0', origin: 'http://127.0.0.1:0', 'x-art-desk': '1' };
     async function request(url, method = 'GET', status = 200) {
       let body;
       const res = {

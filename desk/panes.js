@@ -63,8 +63,10 @@ export function savedLine(s) {
 /** The saved file plays at other times than the app will. */
 export function timesHtml(s) {
   if (!s.framed?.fileMs) return '';
-  return `<p class="note times">The file plays its frames for ${s.framed.fileMs.join(', ')} ms. The app plays them for ${s.framed.ms.map((n) => Math.round(n)).join(', ')} ms.
-    <button class="btn ghost" data-times>Put the app's times in the file</button></p>`;
+  const [who, whose] = s.ticket ? ['The ticket asks for', "ticket's"] : s.section === 'avatar' ? ['The avatar plays them for', "avatar's"] : ['The app plays them for', "app's"];
+  return `<div class="note times"><p>The file plays its frames for ${s.framed.fileMs.join(', ')} ms. ${who} ${s.framed.ms.map((n) => Math.round(n)).join(', ')} ms.</p>
+    <p><b>Is the file open in Aseprite? Save it there and close its tab first.</b> An open tab still has the old times and puts them back with its next save.</p>
+    <p><button class="btn ghost" data-times>Put the ${whose} times in the file</button> Only the times change. The file as it is now is kept beside it.</p></div>`;
 }
 
 export function checksHtml(s) {
