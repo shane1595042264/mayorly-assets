@@ -1,5 +1,5 @@
 // The same lists, stages and drawing panes for both sources.
-import { action, connect, embedded, picked, store } from './source.js';
+import { action, connect, embedded, keep, picked, store, versionUrl } from './source.js';
 import { setup, mark, starting } from './setup.js';
 import { createStage } from './alive.js';
 import { example, lettersExample, turnExamples } from './examples.js';
@@ -87,7 +87,7 @@ async function loadFont() {
 }
 
 function primary(s) {
-  if (s.error) return { verb: 'start', label: 'Open in Aseprite', cls: 'ghost' };
+  if (s.error || s.conflict) return { verb: 'start', label: 'Open in Aseprite', cls: 'ghost' };
   if (s.phase === 'todo') return { verb: 'start', label: 'Start working', cls: 'go' };
   if (s.phase === 'passing') return { verb: 'done', label: 'Mark done', cls: 'ok' };
   return { verb: 'start', label: 'Open in Aseprite', cls: s.phase === 'done' ? 'ghost' : 'go' };
@@ -119,7 +119,7 @@ function rowHtml(s, n) {
         <div class="row-use">${esc(s.use)}</div>
         <div class="row-meta">
           ${s.id === state.working ? '<span class="chip working">on your desk</span>' : ''}
-          <span class="chip ${s.error ? 'bad' : going ? 'blank' : cls}">${s.error ? 'check file' : esc(bad)}</span>
+          <span class="chip ${s.error || s.conflict ? 'bad' : going ? 'blank' : cls}">${s.error ? 'check file' : s.conflict ? 'two versions' : esc(bad)}</span>
           <span class="chip">${esc(s.class)} ${dimensions(s)}${s.frames > 1 ? `, ${s.frames} frames` : ''}</span>
           ${s.framed ? '<span class="chip">frame by frame</span>' : ''}
           ${s.wip ? '<span class="chip drawing">in progress</span>' : ''}
@@ -142,6 +142,36 @@ function renderList() {
   }).join('');
   const fold = $('list').querySelector('details.group');
   fold?.addEventListener('toggle', () => { doneOpen = fold.open; store.set('desk.doneOpen', doneOpen ? '1' : '0'); });
+}
+
+/** Said once, before a drawing made as numbered frames gets its one file (the desk holds the first press back). */
+let first = null;
+const firstHtml = (s) => `
+  <div class="ask" role="alertdialog" aria-label="Before the new file opens">
+    <h3>This drawing moves into one file now</h3>
+    <p>Did you draw in the old <code>frame-1</code> tab since you last saved it? Save it there first. Then close that tab, and draw in the new file from now on. Your old frames stay where they are.</p>
+    <div class="ask-do"><button class="btn go" data-open="${esc(s.id)}">Saved and closed, open the new file</button>
+    <button class="btn ghost" data-open="">Not yet</button></div>
+  </div>`;
+
+const clock = (ms) => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+
+/** The file and the old frames hold different drawings: both, playing, and one to pick. */
+function conflictHtml(s, box) {
+  const { frames, key } = s.conflict;
+  const still = (src) => frames.slice(0, 4).map((n) => `<figure data-frame="${n}">${pic(src, s, 72, { frame: n - 1 }).html}<figcaption>${n}</figcaption></figure>`).join('');
+  const side = (which, title, at) => `
+    <div class="pane"><div class="pane-label"><span>${title}, saved ${clock(at)}</span></div>
+      <div class="pane-box">${pic(versionUrl(s.id, which, key), s, box, { play: true }).html}</div>
+      <div class="ask-frames">${still(versionUrl(s.id, which, key))}</div>
+      <button class="btn go" data-keep="${which}">Keep this one</button></div>`;
+  return `
+  <div class="ask" role="group" aria-label="Two versions of this drawing">
+    <h3>There are two versions of this drawing</h3>
+    <p>The new file and the old frame tab were both saved, and ${frames.length === 1 ? `frame ${frames[0]} is` : `frames ${frames.slice(0, -1).join(', ')} and ${frames.at(-1)} are`} different. Pick the one to keep. Neither is thrown away, and Mark done waits until you have picked.</p>
+    <div class="stage versions">${side('file', 'The new file', s.conflict.file)}${side('frames', 'The old frames', s.conflict.numbered)}</div>
+    <p>After that, close both tabs in Aseprite and press Open in Aseprite. The file opens with the version you kept.</p>
+  </div>`;
 }
 
 function renderDetail() {
@@ -179,12 +209,16 @@ function renderDetail() {
   const bays = s.bays
     ? `<div class="d-section"><h3>What the app draws on it</h3><p>${esc(s.bays.holds)}, in ${s.bays.rects.length === 1 ? 'one area' : `${s.bays.rects.length} areas`}: ${s.bays.rects.map(([x, y, w, h]) => `${w}x${h} at (${x},${y})`).join(', ')}. Keep ${s.bays.rects.length === 1 ? 'it' : 'each'} flat: fully opaque, at most 3 colours.</p></div>`
     : '';
+  // News from the desk draws this anew: a question keeps the keyboard.
+  const held = document.activeElement?.closest?.('.ask button');
+  const again = held && (held.dataset.keep ? `[data-keep="${held.dataset.keep}"]` : `[data-open="${held.dataset.open}"]`);
   $('detail').innerHTML = `
     <div class="d-head">
       <div>
         <h2>${esc(s.id)}</h2>
         <div class="chips">
           <span class="chip ${s.letters && s.phase === 'drawing' ? 'blank' : cls}">${esc(s.letters && s.phase === 'drawing' ? `${s.letters.drawn} of ${s.letters.total} letters` : label)}</span>
+          ${s.conflict ? '<span class="chip bad">two versions</span>' : ''}
           <span class="chip">${esc(s.class)} ${dimensions(s)}${s.frames > 1 ? `, ${s.frames} frames` : ''}</span>
           <span class="chip">up to ${s.colors} colours</span>
           ${s.wip ? '<span class="chip drawing">in progress</span>' : ''}
@@ -193,6 +227,7 @@ function renderDetail() {
       </div>
       <div class="d-actions">${actions}</div>
     </div>
+    ${s.conflict ? conflictHtml(s, box) : first === s.id ? firstHtml(s) : ''}
     ${avatar ? `<div class="d-section"><h3>The brief</h3><p>${esc(s.brief)}</p></div>` : ''}
     <div class="stage ${avatar && (s.w > 128 || (s.like?.pet && box < 192)) ? 'one' : sketch || beside || s.id.startsWith('font.') ? '' : 'one'}">
       <div class="pane">
@@ -216,6 +251,7 @@ function renderDetail() {
     ${s.sketchNote ? `<div class="d-section"><h3>About the sketch</h3><p>${esc(s.sketchNote)}</p></div>` : ''}
     ${bays}
     <div class="d-section"><h3>Checks</h3>${checksHtml(s)}</div>`;
+  if (again) $('detail').querySelector(`.ask ${again}`)?.focus({ preventScroll: true });
   $('bays')?.addEventListener('change', (e) => { showBays = e.target.checked; store.set('desk.bays', showBays ? '1' : '0'); renderDetail(); });
   if (avatar) studio.draw();
 }
@@ -336,6 +372,16 @@ async function act(verb, id) {
     toast(say);
     const res = await request;
     const body = await res.json();
+    if (body.first && data) {
+      first = id;
+      if (sel !== id) pick(id);
+      else renderDetail();
+      $('toast').classList.remove('on');
+      const ask = $('detail').querySelector('.ask');
+      ask?.scrollIntoView({ block: 'nearest' });
+      return ask?.querySelector('button').focus({ preventScroll: true });
+    }
+    first = null;
     if (!res.ok) return toast(body.error ?? 'That did not work.', true);
     if (verb === 'start' && body.one === true) toast(`Opening ${id} in Aseprite with every frame on one timeline. Save with ${SAVE}.`);
     else if (body.layered) toast(`Opening ${id}. Draw on “draw here” and save with ${SAVE}.`);
@@ -361,9 +407,29 @@ $('detail').addEventListener('input', (e) => {
   store.set('desk.words', words);
   $('lines').innerHTML = linesHtml();
 });
+/** Keep one of two versions, as they were shown: saved again meanwhile, the desk shows both anew. */
+async function choose(s, which) {
+  try {
+    const res = await keep(s.id, which, s.conflict.key);
+    const body = await res.json();
+    toast(res.ok ? 'Kept. Close both tabs in Aseprite, then press Open in Aseprite.' : body.error, !res.ok);
+  } catch {
+    toast('The desk is not answering. Is npm run desk still running?', true);
+  }
+}
+
 $('detail').addEventListener('click', (e) => {
   const link = e.target.closest('[data-jump]');
   if (link) return pick(link.dataset.jump, true);
+  const open = e.target.closest('[data-open]');
+  if (open) {
+    first = null;
+    renderDetail();
+    return open.dataset.open ? void act('start', open.dataset.open) : undefined;
+  }
+  const which = e.target.closest('[data-keep]')?.dataset.keep;
+  const s = state.slots.find((x) => x.id === sel);
+  if (which && s?.conflict) return void choose(s, which);
   const btn = e.target.closest('[data-act]');
   if (btn) act(btn.dataset.act, btn.dataset.id);
 });
@@ -379,7 +445,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'j' || e.key === 'ArrowDown') pick(ids[Math.min(ids.length - 1, i + 1)] ?? ids[0], true);
   else if (e.key === 'k' || e.key === 'ArrowUp') pick(ids[Math.max(0, i - 1)] ?? ids[0], true);
   else if (e.key === 'Enter' && s) act('start', s.id);
-  else if (e.key === 'd' && s?.phase === 'passing' && !s.error) act('done', s.id);
+  else if (e.key === 'd' && s?.phase === 'passing' && !s.error && !s.conflict) act('done', s.id);
   else return;
   if (e.target.closest?.('button, summary')) e.target.blur();
   e.preventDefault();
@@ -396,7 +462,7 @@ function select(place, id, verb) {
   }
   const inAvatar = place ? place === 'avatar' : data.avatar.slots.some(s => s.id === id);
   const slot = (inAvatar ? data.avatar : data).slots.find(s => s.id === id);
-  if (!slot || (verb === 'done' && (slot.phase !== 'passing' || slot.error)) ||
+  if (!slot || (verb === 'done' && (slot.phase !== 'passing' || slot.error || slot.conflict)) ||
       (verb === 'reopen' && slot.phase !== 'done')) return;
   changePlace(inAvatar, id);
   pick(id, true);

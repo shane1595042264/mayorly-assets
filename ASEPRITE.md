@@ -40,7 +40,7 @@ Use **Start working**, `tf scaffold <id>` or `npm run frames -- <id>`. Aseprite 
 
 Save with **Cmd+S** or **Ctrl+S**. The desk, `tf watch` or the running frames command writes the visible layers to `art/<id>@1x.png`. Keep the canvas size and frame count. Missing frames leave blanks and extra frames stay in the document only. You can add layers, hide sketches and keep notes.
 
-Old numbered PNGs stay in place. Close those tabs and any strip tab once you switch, since saving one still updates the drawing. To pick up a newer strip, reopen from the desk at least two minutes after the last document save. Look beside the new document for the old copy named `replaced-<time>.aseprite`.
+Old numbered PNGs stay in place. Close those tabs once you switch: if one is saved with something the document does not have, the desk shows both versions and waits until you pick one. Close any strip tab too, since saving one still updates the drawing. To pick up a newer strip, reopen from the desk at least two minutes after the last document save. Look beside the new document for the old copy named `replaced-<time>.aseprite`.
 
 ## Other canvases
 

@@ -170,6 +170,18 @@ details.group[open] > summary h2::before { content: '−'; }
 .saved.ok { color: var(--ok); }
 .saved.bad { color: var(--bad); }
 
+/* Something only the artist can answer, above the drawing */
+.ask { margin-top: 16px; padding: 14px; border: 1px solid rgb(249 194 43 / 0.5); border-radius: 8px; background: rgb(249 194 43 / 0.07); }
+.ask h3 { margin: 0 0 6px; font-size: 15px; font-weight: 650; }
+.ask p { margin: 0; color: var(--ink-2); }
+.ask code { font: 500 12px var(--mono); color: var(--ink); }
+.ask-do { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ask .stage { margin: 12px 0; }
+.ask .btn { justify-content: center; }
+.ask-frames { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ask-frames figure { margin: 0; text-align: center; font: 500 11px var(--mono); color: var(--dim); }
+@container (max-width: 430px) { .ask .stage { grid-template-columns: 1fr; } }
+
 .d-section { margin-top: 16px; }
 .d-section h3 { margin: 0 0 6px; font-size: 11px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 .d-section p { margin: 0; color: var(--ink-2); }

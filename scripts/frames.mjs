@@ -28,7 +28,7 @@ if (avatar) await saveAvatar(slot, cls);
 if (extra.length) log(`${extra.join(', ')} left out of ${strip}`);
 const watch = avatar ? watchAvatar : watchFrames;
 watch(slot, cls, {
-  onSave: ({ extra }) => log(extra.length ? `${extra.join(', ')} left out of ${strip}` : `saved ${strip}`),
+  onSave: ({ extra, conflict }) => log(conflict ? 'the file and the old frames differ: nothing was written. Pick one on the desk (npm run desk)' : extra.length ? `${extra.join(', ')} left out of ${strip}` : `saved ${strip}`),
   onError: e => log(e.message),
 });
 if (!noOpen) openAseprite([file]);

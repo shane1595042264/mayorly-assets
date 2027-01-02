@@ -6,7 +6,8 @@
  * also copied into it (the app's `npm run art -- --watch`), so the app shows it straight away.
  *
  * A strip opens as one timed Aseprite document. The visible layers of every frame
- * go to art/ on save. An older numbered PNG tab can still save there too.
+ * go to art/ on save. An older numbered PNG tab is still heard: where it holds something the document
+ * has not, the desk shows both and waits until one is picked.
  *
  * It keeps this clone and GitHub in step while it runs (lib/sync.mjs): pulls at start and every two
  * minutes, commits and pushes what is finished (Mark done, Reopen, a done slot's art) to main, and
@@ -36,15 +37,16 @@ import { checkSlot } from '../lib/check.mjs';
 import { isBaseOnly, newCanvas } from '../lib/base.mjs';
 import { petNames, petSheet } from '../lib/codexpets.mjs';
 import { FONT_SLOTS, NEEDED, buildFont, loadFont } from '../lib/font.mjs';
-import { extraFrames, isFramed } from '../lib/frames.mjs';
-import { prepareStrip, saveStrip, watchStrips } from '../lib/strip-work.mjs';
-import { aseFile, observe, strip } from '../lib/work.mjs';
+import { encodePixels, extraFrames, frameFile, isFramed } from '../lib/frames.mjs';
+import { pickVersion, prepareStrip, saveStrip, versions, watchStrips } from '../lib/strip-work.mjs';
+import { aseFile, observe, palette, strip } from '../lib/work.mjs';
 import { readSlots } from '../lib/queue.mjs';
 import { prepareAvatar, saveAvatar, watchDocuments } from '../lib/avatar-work.mjs';
 import { slotStates } from '../lib/deskstate.mjs';
 import { createSync } from '../lib/sync.mjs';
 import { findAseprite, openAseprite, openFile } from '../lib/open.mjs';
 import { renderSketch } from '../lib/sketch.mjs';
+import { programVersion } from '../lib/version.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(root);
@@ -74,6 +76,9 @@ const ORIGINS = new Set(['https://shanejli.com', 'https://www.shanejli.com', 'ht
 const HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
 const sync = args.includes('--no-sync') ? null : createSync({ root, log, onChange: () => refresh(60) });
 
+/** The program this desk runs, whatever a pull has brought to the disk since. */
+const version = await programVersion();
+
 /** The slot being drawn (the last one started or opened here), and the last save of each file. */
 let working = null, avatarWorking = null;
 const documents = new Map();
@@ -99,6 +104,8 @@ async function snapshot() {
       framed: s.framed ? { ...s.framed, extra } : null,
       ...(s.section ? { extra } : {}),
       error: doc?.error,
+      // Two drawings of one slot (lib/strip-work.mjs): nothing goes on until one is picked.
+      conflict: doc?.conflict,
       mtime: has ? Math.round(statSync(file).mtimeMs) : 0,
       saved: saved.get(s.id) ?? null,
       inApp: !s.section && withApp && (s.phase === 'passing' || s.phase === 'done') ? same(file, join(APP_ART, `${s.id}.png`)) : null,
@@ -108,7 +115,7 @@ async function snapshot() {
   const avatar = { slots: (await slotStates('avatar')).map(local), working: avatarWorking };
   const font = await fontState();
   const syncState = sync ? { ...sync.status } : { on: false, state: 'off', message: 'started with --no-sync', at: null, wip: [] };
-  return { at: Date.now(), host: hostname(), working, aseprite: !!findAseprite(), app: withApp, sync: syncState, font, codex: petNames(), stock: existsSync(STOCK), slots, avatar };
+  return { at: Date.now(), host: hostname(), desk: version, working, aseprite: !!findAseprite(), app: withApp, sync: syncState, font, codex: petNames(), stock: existsSync(STOCK), slots, avatar };
 }
 
 /** The founder's font as far as it is drawn: how many letters, what the app still waits for, and when it last changed. */
@@ -161,9 +168,10 @@ if (withApp) watchDir(APP_ART);
 async function watchAllFrames() {
   const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
   const callbacks = {
-    onSave(id, { extra, joined }) {
+    onSave(id, { extra, joined, conflict }) {
       if (joined) log(`${id} saved to art/${id}@1x.png`);
-      documents.set(id, { extra });
+      if (conflict && documents.get(id)?.conflict?.key !== conflict.key) log(`${id}: the file and the old frames differ (frame ${conflict.frames.join(', ')}): waiting for a pick`);
+      documents.set(id, { extra, conflict });
       refresh();
     },
     onError(id, error) {
@@ -185,6 +193,13 @@ function slotOf(id) {
   return { slot, classes, cls: classes[slot.class], file: `art/${id}@1x.png` };
 }
 
+/**
+ * Said once to somebody who drew a slot as numbered frames, before its one file is made: their old tab
+ * is probably still open, with strokes in it that were never saved. The next press makes the file.
+ */
+const told = new Map();
+const TELL = 'This drawing moves into one file now. If you drew in the old frame-1 tab since you last saved it, save it there first, then close that tab. Then press again and draw in the new file.';
+
 async function start(id) {
   const found = slotOf(id);
   if (!found) return { status: 404, body: { error: `no slot "${id}"` } };
@@ -192,8 +207,13 @@ async function start(id) {
   if (slot.section === 'avatar' || isFramed(cls)) {
     try {
       const avatar = slot.section === 'avatar';
-      const { file: target, created, extra } = await (avatar ? prepareAvatar : prepareStrip)(slot, cls);
-      documents.set(id, { extra });
+      if (!avatar && !existsSync(aseFile(id)) && Array.from({ length: cls.frames }, (_, f) => frameFile(id, f)).some(existsSync)) {
+        // A double click is one press: it has not read anything yet.
+        if (!told.has(id)) told.set(id, Date.now());
+        if (Date.now() - told.get(id) < 1000) return { status: 409, body: { error: TELL, first: true } };
+      }
+      const { file: target, created, extra, conflict } = await (avatar ? prepareAvatar : prepareStrip)(slot, cls);
+      documents.set(id, { extra, conflict });
       const opened = openAseprite([target]);
       if (avatar) avatarWorking = id;
       else working = id;
@@ -231,6 +251,23 @@ async function start(id) {
   return { status: 200, body: { created, opened, frames: 0, split: false } };
 }
 
+/** Which of two drawings stays: the document ('file') or the old numbered frames ('frames'). */
+async function keep(id, which, key) {
+  const found = slotOf(id);
+  if (!found || found.slot.section || !isFramed(found.cls)) return { status: 404, body: { error: `no animation "${id}"` } };
+  try {
+    await pickVersion(found.slot, found.cls, which, key);
+    const { extra, conflict } = await saveStrip(found.slot, found.cls);
+    documents.set(id, { extra, conflict });
+    log(`${id}: kept ${which === 'file' ? aseFile(id) : 'the old frames'}`);
+    refresh(0);
+    return { status: 200, body: { kept: which } };
+  } catch (e) {
+    refresh(0);
+    return { status: 409, body: { error: e.message } };
+  }
+}
+
 const gh = (...a) => new Promise((ok) => execFile('gh', a, { timeout: 8000, windowsHide: true }, (err, out) => ok(err ? null : String(out).trim())));
 
 /** Done: it passes, so the slot is drawn and in use; its GitHub issue is closed when gh can reach it. */
@@ -245,6 +282,10 @@ async function done(id) {
       refresh(0);
       return { status: 409, body: { error: e.message } };
     }
+  }
+  if (documents.get(id)?.conflict) {
+    refresh(0);
+    return { status: 409, body: { error: 'There are two versions of this drawing. Pick the one to keep first.' } };
   }
   if (!existsSync(file)) return { status: 409, body: { error: 'Nothing drawn yet.' } };
   const master = loadPalette(readFileSync('palette/resurrect-64.hex', 'utf8'));
@@ -320,11 +361,17 @@ function guard(req, res) {
   return true;
 }
 
+/** The path asked for, or null where the address cannot be read: anything on this computer can send one. */
+function pathOf(req) {
+  try { return decodeURIComponent(new URL(req.url, URL_).pathname); }
+  catch { return null; }
+}
+
 const server = createServer(async (req, res) => {
-  const url = new URL(req.url, URL_);
-  const path = decodeURIComponent(url.pathname);
   try {
     if (!guard(req, res)) return;
+    const path = pathOf(req);
+    if (path === null) return send(res, 400, { error: 'that address cannot be read' });
     if (req.method === 'GET' && path === '/events') {
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
       clients.add(res);
@@ -344,7 +391,20 @@ const server = createServer(async (req, res) => {
       const out = verb === 'start' ? await start(id) : verb === 'done' ? await done(id) : reopen(id);
       return send(res, out.status, out.body);
     }
-    let m = /^\/art\/([\w.-]+)\.png$/.exec(path);
+    let m = /^\/api\/keep\/([\w.-]+)\/(file|frames)\/([\d.-]+)$/.exec(path);
+    if (req.method === 'POST' && m) {
+      const out = await keep(m[1], m[2], m[3]);
+      return send(res, out.status, out.body);
+    }
+    // The two drawings of a slot that has two, to choose between.
+    m = /^\/version\/([\w.-]+)\/(file|frames)\.png$/.exec(path);
+    if (req.method === 'GET' && m) {
+      const found = documents.get(m[1])?.conflict && slotOf(m[1]);
+      if (!found) return send(res, 404, { error: 'one version only' });
+      const { cls, slot } = found;
+      return send(res, 200, Buffer.from(await encodePixels(cls.w, cls.h * cls.frames, (await versions(slot, cls))[m[2]], palette())), TYPES['.png']);
+    }
+    m = /^\/art\/([\w.-]+)\.png$/.exec(path);
     if (req.method === 'GET' && m) {
       const f = `art/${m[1]}@1x.png`;
       return existsSync(f) ? send(res, 200, readFileSync(f), TYPES['.png']) : send(res, 404, { error: 'not drawn' });
@@ -378,6 +438,7 @@ const server = createServer(async (req, res) => {
     send(res, 404, { error: 'not found' });
   } catch (e) {
     log('\x1b[31merror\x1b[0m', e.message);
+    if (res.headersSent) return res.end();
     send(res, 500, { error: e.message });
   }
 });

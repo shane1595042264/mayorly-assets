@@ -34,8 +34,14 @@ export function action(verb, id) {
     return;
   }
   const path = verb === 'sync' ? 'sync' : `${verb}/${encodeURIComponent(id)}`;
-  return fetch(`./api/${path}`, { method: 'POST', headers: { 'X-Art-Desk': '1' } });
+  return post(path);
 }
+
+const post = path => fetch(`./api/${path}`, { method: 'POST', headers: { 'X-Art-Desk': '1' } });
+
+// Two drawings of one slot are only ever on the computer they were made on.
+export const keep = (id, which, key) => post(`keep/${encodeURIComponent(id)}/${which}/${key}`);
+export const versionUrl = (id, which, key) => `./version/${encodeURIComponent(id)}/${which}.png?v=${key}`;
 
 // A slot without times of its own plays at its class's speed.
 function prepare(slots) {

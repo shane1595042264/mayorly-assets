@@ -9,7 +9,7 @@ import { checkSlot } from '../lib/check.mjs';
 import { slotStates } from '../lib/deskstate.mjs';
 import { encodePixels, frameFile, framesDir, isFramed, samePixels } from '../lib/frames.mjs';
 import { readSlots } from '../lib/queue.mjs';
-import { prepareStrip, saveStrip, watchStrips } from '../lib/strip-work.mjs';
+import { pickVersion, prepareStrip, saveStrip, versions as twoStrips, watchStrips } from '../lib/strip-work.mjs';
 import { aseFile, palette, readStrip, strip, time } from '../lib/work.mjs';
 
 const { classes } = JSON.parse(readFileSync('classes.json'));
@@ -237,21 +237,18 @@ async function saves() {
 
 async function watching() {
   const first = frameFile(id, 0);
-  const one = await encodePixels(w, h, dots({ ...cls, frames: 1 }, 22), pal);
-  writeFileSync(first, one);
-  date(first, 42);
   writeFileSync(file, edit(dots(cls, 10)));
   date(file, 41);
   date(png, 40);
   const before = versions();
-  let error;
+  let error, result;
   const stop = await watchStrips({
-    onSave() {},
+    onSave: (_, r) => { result = r; },
     onError: (_, e) => { error = e; },
   });
   try {
     assert.deepEqual(versions(), before);
-    assert.ok(samePixels((await pixels()).subarray(0, w * h * 4), dots({ ...cls, frames: 1 }, 22)));
+    assert.deepEqual(await pixels(), dots(cls, 10));
     const until = async expected => {
       for (let n = 0; n < 60 && !error; n++) {
         if (samePixels(await pixels(), expected)) return;
@@ -263,18 +260,16 @@ async function watching() {
     writeFileSync(file + '.tmp', own);
     renameSync(file + '.tmp', file);
     await until(dots(cls, 20));
-    date(file, 43);
-    date(png, 44);
-    writeFileSync(first, one);
-    const legacy = dots(cls);
-    legacy.set(dots({ ...cls, frames: 1 }, 22));
-    legacy.set([1, 2, 3, 255], legacy.length - 4);
-    await until(legacy);
+
+    // An old tab is heard as well, and nothing is settled by it.
+    const made = dots(cls, 20);
+    writeFileSync(first, await encodePixels(w, h, dots({ ...cls, frames: 1 }, 22), pal));
+    for (let n = 0; n < 60 && !result?.conflict && !error; n++) await wait(50);
+    if (error) throw error;
+    assert.ok(result.conflict, 'the old tab was missed');
+    assert.deepEqual(await pixels(), made);
     assert.deepEqual(read(), own);
-    await prepareStrip(slot, cls);
-    assert.deepEqual(readAse(read()).px, legacy);
-    assert.ok(readdirSync(folder).some(f => f.startsWith('replaced-') && readFileSync(join(folder, f)).equals(own)));
-    assert.deepEqual(readFileSync(first), Buffer.from(one));
+    rmSync(first);
 
     // A slot that a pull brings while the desk runs is listened to like the others.
     const late = { ...slot, id: 'came.later', base: undefined };
@@ -288,7 +283,104 @@ async function watching() {
     }
     if (error) throw error;
   } finally { stop(); }
-  console.log('ok    startup leaves work alone, atomic Aseprite saves and older PNG tabs both update the strip');
+  console.log('ok    startup leaves work alone, atomic Aseprite saves and old PNG tabs are both heard');
+}
+
+/** A drawing begun as numbered PNGs, then opened in its one file, with the old tab still about. */
+async function twoVersions() {
+  for (const [n, order] of ['file, then the old tab', 'the old tab, then the file'].entries()) {
+    for (const keep of ['file', 'frames']) {
+      const s = { ...slot, id: `two.${n}.${keep}`, base: undefined };
+      const doc = aseFile(s.id), art = strip(s.id), dir = framesDir(s.id);
+      const old = f => frameFile(s.id, f);
+      const shown = async () => readStrip(readFileSync(art), cls);
+      const numbered = async (px, at) => {
+        for (let f = 0; f < frames; f++) {
+          writeFileSync(old(f), await encodePixels(w, h, px.subarray(f * w * h * 4, (f + 1) * w * h * 4), pal));
+          date(old(f), at);
+        }
+      };
+      const draw = (px, at) => { writeFileSync(doc, edit(px)); date(doc, at); };
+      mkdirSync(dir, { recursive: true });
+      await numbered(dots(cls, 1), 1);
+      assert.ok((await saveStrip(s, cls)).joined);
+      await prepareStrip(s, cls);
+      assert.deepEqual(readAse(readFileSync(doc)).px, dots(cls, 1));
+
+      // Drawn on in the file: the frames it was made of are behind now, and that is no question.
+      draw(dots(cls, 5), 10);
+      date(art, 9);
+      assert.ok((await saveStrip(s, cls)).joined);
+      // Aseprite asks as the old tab is closed, and it is saved as it was.
+      await numbered(dots(cls, 1), 20);
+      assert.equal((await saveStrip(s, cls)).conflict, undefined);
+      assert.deepEqual(await shown(), dots(cls, 5));
+
+      // Now both have something of their own, moments apart.
+      const mine = dots(cls, 7), theirs = dots(cls, 1);
+      theirs.set(dots({ ...cls, frames: 1 }, 12), 2 * w * h * 4);
+      if (n) { await numbered(theirs, 30); await saveStrip(s, cls); draw(mine, 31); } else { draw(mine, 30); date(art, 29); await saveStrip(s, cls); await numbered(theirs, 31); }
+      const before = { art: readFileSync(art), doc: readFileSync(doc) };
+      const files = readdirSync(dir).sort();
+      for (const run of [saveStrip, prepareStrip, saveStrip]) {
+        const { conflict } = await run(s, cls);
+        assert.deepEqual(conflict.frames, [3], `${order}: the one frame of the old tab that is new`);
+        assert.deepEqual(readFileSync(art), before.art, 'nothing is picked by itself');
+        assert.deepEqual(readFileSync(doc), before.doc);
+        assert.deepEqual(readdirSync(dir).sort(), files);
+      }
+      const { conflict } = await saveStrip(s, cls);
+      const both = await twoStrips(s, cls);
+      assert.deepEqual([both.file, both.frames], [mine, theirs]);
+      await assert.rejects(pickVersion(s, cls, keep, '1-2'), /saved again/);
+      assert.deepEqual(readFileSync(art), before.art);
+
+      await pickVersion(s, cls, keep, conflict.key);
+      const want = keep === 'file' ? mine : theirs;
+      assert.deepEqual(await shown(), want);
+      assert.deepEqual(readAse(readFileSync(doc)).px, want);
+      // The other one is still there.
+      const kept = readdirSync(dir).filter(f => f.startsWith('replaced-'));
+      assert.equal(kept.length, keep === 'file' ? 0 : 1);
+      if (kept.length) assert.deepEqual(readAse(readFileSync(join(dir, kept[0]))).px, mine);
+      for (let f = 0; f < frames; f++) assert.deepEqual(await readStrip(readFileSync(old(f)), { w, h, frames: 1 }), theirs.slice(f * w * h * 4, (f + 1) * w * h * 4));
+      assert.equal((await saveStrip(s, cls)).conflict, undefined);
+      assert.deepEqual(await shown(), want);
+
+      if (keep === 'frames') {
+        // Aseprite still has the file that gave way, and saves it with one more stroke.
+        const again = mine.slice();
+        again.set([1, 2, 3, 255], 4 * 40);
+        draw(again, 800);
+        assert.ok((await saveStrip(s, cls)).conflict, 'the file that gave way does not come back by itself');
+        assert.deepEqual(await shown(), want);
+        // The new file with one more stroke is no question.
+        const on = theirs.slice();
+        on.set([1, 2, 3, 255], 4 * 40);
+        draw(on, 801);
+        date(art, 800);
+        assert.equal((await saveStrip(s, cls)).conflict, undefined);
+        assert.deepEqual(await shown(), on);
+        // Picked the other way after all: nothing is asked about it again.
+        draw(again, 802);
+        const { conflict } = await saveStrip(s, cls);
+        await pickVersion(s, cls, 'file', conflict.key);
+        assert.equal((await saveStrip(s, cls)).conflict, undefined);
+        assert.deepEqual(await shown(), again);
+      }
+
+      // Drawn on after that, and the old tab once more.
+      draw(dots(cls, 15), 900);
+      date(art, 899);
+      assert.ok((await saveStrip(s, cls)).joined);
+      assert.deepEqual(await shown(), dots(cls, 15));
+      await numbered(dots(cls, 18), 901);
+      assert.ok((await saveStrip(s, cls)).conflict);
+      await assert.rejects(pickVersion(s, cls, keep, conflict.key), /saved again/);
+      assert.deepEqual(await shown(), dots(cls, 15));
+    }
+  }
+  console.log('ok    the file and the old frames, saved in either order: nothing is settled, both are kept, the pick counts');
 }
 
 async function migration() {
@@ -308,6 +400,8 @@ async function migration() {
   assert.deepEqual(doc.px, dots(cls, 12));
   assert.deepEqual(readFileSync(a), Buffer.from(old));
   assert.ok(!existsSync(frameFile(s.id, 0)));
+  // The frame that gave way to the newer strip was never in the document: that is asked, not assumed.
+  assert.deepEqual((await saveStrip(s, cls)).conflict.frames, [2]);
   console.log('ok    newer strip wins without filling or overwriting numbered files, fractional frame times round');
 }
 
@@ -324,7 +418,7 @@ async function deskTest(home) {
     export const findAseprite = () => true;
     export const openFile = () => assert.fail('unexpected browser');
     export function openAseprite(files) {
-      assert.deepEqual(files, ['work/icon.coin.spin/icon.coin.spin.aseprite']);
+      assert.match(files.join(), /^work\\/(icon\\.coin\\.spin|old\\.frames)\\/\\1\\.aseprite$/);
       return true;
     }
   `);
@@ -339,10 +433,12 @@ async function deskTest(home) {
   writeFileSync(join(root, 'passing.aseprite'), edit(dots(cls, 7)));
   writeFileSync(join(root, 'wrong.aseprite'), edit(new Uint8Array(15 * h * 4), 15));
   writeFileSync(join(root, 'extra.aseprite'), edit(dots({ ...cls, frames: 5 })));
-  execFileSync(process.execPath, ['--input-type=module'], { ...options, input: `
+  writeFileSync(join(root, 'slots/old.frames.json'), JSON.stringify({ ...slot, id: 'old.frames', base: undefined, sketch: undefined }));
+  for (let n = 1; n <= 5; n++) writeFileSync(join(root, `seven-${n}.png`), await encodePixels(w, h, dots({ ...cls, frames: 1 }, n === 5 ? 9 : 7), pal));
+  execFileSync(process.execPath, ['--input-type=module'], { ...options, timeout: 20000, input: `
     import assert from 'node:assert/strict';
     import { Server } from 'node:http';
-    import { copyFileSync, readFileSync } from 'node:fs';
+    import { copyFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
     import { setTimeout as wait } from 'node:timers/promises';
     process.argv.push('desk', '--no-sync', '--no-app', '--no-open');
     let handle, ready;
@@ -362,8 +458,11 @@ async function deskTest(home) {
       };
       await handle({ url, method, headers }, res);
       assert.equal(res.code, status, String(body));
-      return url === '/' ? res : JSON.parse(body);
+      return url === '/' ? res : url.endsWith('.png') ? body : JSON.parse(body);
     }
+    // Any page can send a browser here with an address nobody can read.
+    for (const bad of ['/%', '/api/state%E0%A4%A', '/art/%ff.png', '//']) await request(bad, 'GET', 400);
+    await request('/api/state');
     const page = await request('/');
     assert.equal(page['content-security-policy'], "frame-ancestors 'self' https://shanejli.com https://www.shanejli.com http://localhost:3000");
     const file = 'work/icon.coin.spin/icon.coin.spin.aseprite';
@@ -392,9 +491,55 @@ async function deskTest(home) {
     assert.ok((await request('/api/done/icon.coin.spin', 'POST')).done);
     assert.notDeepEqual(readFileSync(png), before);
     await until(s => s.phase === 'done' && !s.error && !s.framed.extra.length);
+
+    // A drawing begun as numbered frames: said once, then opened.
+    const old = 'work/old.frames/', doc = old + 'old.frames.aseprite', strip = 'art/old.frames@1x.png';
+    const frame = (n, from) => copyFileSync('seven-' + from + '.png', old + 'frame-' + n + '.png');
+    mkdirSync(old, { recursive: true });
+    for (const n of [1, 2, 3, 4]) frame(n, n);
+    const ask = (verb, status) => request('/api/' + verb + '/old.frames', 'POST', status);
+    const now = async () => (await request('/api/state')).slots.find(s => s.id === 'old.frames');
+    async function see(check) {
+      for (let n = 0; n < 80; n++) { const s = await now(); if (check(s)) return s; await wait(50); }
+      assert.fail('no desk update: ' + JSON.stringify(await now()));
+    }
+    await see(s => s.phase === 'passing');
+    for (const press of [1, 2]) {
+      const said = await ask('start', 409);
+      assert.ok(said.first && /close that tab/.test(said.error), 'a double click has not read it');
+    }
+    assert.ok(!readdirSync(old).includes('old.frames.aseprite'), 'nothing is made before it was read');
+    await wait(1050);
+    assert.ok((await ask('start')).created);
+    assert.ok(!(await now()).conflict);
+    await request('/version/old.frames/file.png', 'GET', 404);
+
+    // Both saved: nothing goes on until one is picked, whatever is pressed.
+    copyFileSync('passing.aseprite', doc);
+    frame(2, 5);
+    const two = await see(s => s.conflict?.frames.join() === '2');
+    const was = readFileSync(strip), made = readFileSync(doc);
+    assert.match((await ask('done', 409)).error, /two versions/);
+    assert.equal((await ask('start')).created, false);
+    assert.deepEqual([readFileSync(strip), readFileSync(doc)], [was, made]);
+    assert.equal((await now()).phase, 'passing');
+    const both = [];
+    for (const which of ['file', 'frames']) both.push(await request('/version/old.frames/' + which + '.png'));
+    assert.notDeepEqual(both[0], both[1]);
+    const pick = (which, key, status) => request('/api/keep/old.frames/' + which + '/' + key, 'POST', status);
+    await pick('file', '1-2', 409);
+    await pick('neither', two.conflict.key, 404);
+    headers['x-art-desk'] = '0';
+    await pick('file', two.conflict.key, 403);
+    headers['x-art-desk'] = '1';
+    await pick('frames', two.conflict.key);
+    assert.deepEqual(readFileSync(strip), both[1]);
+    await see(s => !s.conflict && s.phase === 'passing');
+    assert.ok((await ask('done')).done);
     process.exit(0);
   ` });
   console.log('ok    scaffold base, HTML frame policy, Start, passing, extras, errors and Mark done before the watcher');
+  console.log('ok    unreadable addresses answered, the move to one file said once, two versions shown and Mark done waiting');
 }
 
 const home = process.cwd();
@@ -409,6 +554,7 @@ try {
   await ownership();
   await saves();
   await watching();
+  await twoVersions();
   await migration();
   await deskTest(home);
 } finally {

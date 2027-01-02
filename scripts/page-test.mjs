@@ -33,8 +33,11 @@ Object.assign(local, {
   codex: ['stand-in'], stock: false, aseprite: true, app: true,
   font: { have: '', missing: '', at: 1 }, sync: { state: 'off' },
 });
+const twice = 'pet.tomato.work', moving = 'pet.tomato.held';
 for (const s of all(local)) {
   s.mtime = s.drawn ? Date.now() : 0;
+  // Both the file and the old frames were saved.
+  if (s.id === twice) Object.assign(s, { phase: 'passing', checks: { ok: true, blocking: [], warnings: [] }, mtime: 1, conflict: { frames: [2], file: 1000.5, numbered: 2000, key: '1000.5-2000' } });
   if (s.id === id) s.framed.file = `work/${id}/${id}.aseprite`;
   if (s.id === 'icon.coin.spin') delete s.framed.file; // b04b70c
 }
@@ -198,6 +201,27 @@ function probe(github, slot, sha) {
           check(text('#detail').includes('frame-1.png'), 'legacy instructions');
           key('Enter');
         }
+      } else if (m.check === 'first') {
+        $('.row[data-id="pet.tomato.held"]').click();
+        key('Enter');
+        for (let i = 0; i < 100 && !$('.ask'); i++) await new Promise(r => setTimeout(r, 10));
+        shown($('.ask h3'), 'the move to one file');
+        check(text('.ask').includes('Save it there first') && text('.ask').includes('close that tab'), 'what to do with the old tab');
+        check(document.activeElement === $('.ask [data-open="pet.tomato.held"]'), 'its button has the keyboard');
+        $('.ask [data-open=""]').click();
+        check(!$('.ask'), 'Not yet');
+        key('Enter');
+        for (let i = 0; i < 100 && !$('.ask'); i++) await new Promise(r => setTimeout(r, 10));
+        document.activeElement.click();
+      } else if (m.check === 'two') {
+        $('.row[data-id="pet.tomato.work"]').click();
+        layout(innerWidth);
+        for (const el of document.querySelectorAll('.ask h3, .ask .pane-box .px, .ask [data-frame="2"] .px, .ask [data-keep]')) { el.scrollIntoView({ block: 'center' }); shown(el, 'two versions'); }
+        const drawn = [...document.querySelectorAll('.ask .pane-box .px')].map(el => getComputedStyle(el).backgroundImage);
+        check(drawn.length === 2 && drawn[0].includes('/file.png') && drawn[1].includes('/frames.png'), 'both versions');
+        check(!$('#detail [data-act="done"]') && !$('.row[data-id="pet.tomato.work"] [data-act="done"]'), 'Mark done while two versions stand');
+        key('d');
+        $('.ask [data-keep="frames"]').click();
       } else if (m.check === 'avatar') {
         check(text('.d-head h2') === 'vt.leaves', 'avatar pick');
         if (github) check(text('.chips').includes('in progress'), 'avatar draft');
@@ -289,7 +313,12 @@ async function host(site, desk, heads, id) {
         await test('toast', { expect: 'one timeline' });
       }
       await test('coin');
-      if (!github) await test('toast', { expect: 'Agree to load' });
+      if (!github) {
+        await test('toast', { expect: 'Agree to load' });
+        await test('first');
+        await test('toast', { expect: 'one timeline' });
+        for (const width of [1360, 390]) { frame.width = width; frame.getBoundingClientRect(); await test('two'); await test('toast', { expect: 'Kept.' }); }
+      }
       send({ type: 'pick', place: 'avatar', id: 'vt.leaves' });
       await message('picked', { place: 'avatar', id: 'vt.leaves' });
       await widths('avatar');
@@ -302,6 +331,7 @@ async function host(site, desk, heads, id) {
 
 async function serve() {
   const requests = [], errors = [];
+  let presses = 0;
   const website = createServer(handle), computer = createServer(handle);
   async function listen(server) {
     server.listen(0, '127.0.0.1');
@@ -359,8 +389,11 @@ async function serve() {
     if (!published && /^\/(art|sketch)\/[\w.-]+\.png$/.test(path)) return send('image/png', png);
     if (!published && path === '/codex/stand-in.webp' && req.headers['sec-fetch-site'] === 'same-origin') return send('image/png', standIn);
     if (!published && path.startsWith('/api/start/') && req.method === 'POST' && req.headers['x-art-desk'] === '1') {
-      return send('application/json', JSON.stringify({ opened: true, frames: 4, one: path.endsWith(id) }));
+      if (path.endsWith(moving) && presses++ < 2) return send('application/json', JSON.stringify({ error: 'old tab', first: true }));
+      return send('application/json', JSON.stringify({ opened: true, frames: 4, one: path.endsWith(id) || path.endsWith(moving) }));
     }
+    if (!published && path.startsWith('/version/' + twice + '/') && /\/(file|frames)\.png$/.test(path)) return send('image/png', png);
+    if (!published && path === '/api/keep/' + twice + '/frames/1000.5-2000' && req.method === 'POST' && req.headers['x-art-desk'] === '1') return send('application/json', '{"kept":"frames"}');
     errors.push('unexpected request ' + path);
     res.writeHead(404).end();
   }
@@ -375,7 +408,8 @@ async function serve() {
       assert.ok(firstLocal > 0);
       assert.ok(!requests.slice(0, firstLocal).some(p => p.includes('codex/')), 'GitHub requested Codex');
       assert.ok(requests.includes('/codex/stand-in.webp'), 'desk did not load its example');
-      assert.deepEqual(requests.filter(p => p.startsWith('/api/')), ['/api/start/' + id, '/api/start/icon.coin.spin']);
+      assert.deepEqual(requests.filter(p => p.startsWith('/api/')), ['/api/start/' + id, '/api/start/icon.coin.spin',
+        ...Array(3).fill('/api/start/' + moving), ...Array(2).fill('/api/keep/' + twice + '/frames/1000.5-2000')]);
     },
     close() {
       for (const server of [website, computer]) { server.close(); server.closeAllConnections(); }
