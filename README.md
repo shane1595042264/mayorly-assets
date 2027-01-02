@@ -56,7 +56,7 @@ Aseprite specifics, including the three settings to get right once: **[ASEPRITE.
 ## What to draw
 
 <!-- STATUS:START -->
-**20 of 62 drawn. 26 of today's still to draw.**
+**21 of 62 drawn. 25 of today's still to draw.**
 
 | | slot | canvas | frames | max colours | when | where it shows in the app | state |
 |---|---|---|---|---|---|---|---|
@@ -73,6 +73,7 @@ Aseprite specifics, including the three settings to get right once: **[ASEPRITE.
 | &#9745; | `prop1x1.mailtray` | **16&times;16** | 1 | 20 | app | Capture in the Plus menu, and on the desk in the shelf scene while the tray holds entries | 4/20 colours |
 | &#9745; | `prop2x2.desk.idle` | **32&times;32** | 1 | 24 | app | the desk in the shelf scene, and the empty Flow | 8/24 colours |
 | &#9745; | `prop2x4.bookshelf` | **32&times;64** | 1 | 24 | app | the Shelf tab: your ledgers stand on it as spines, up to the nine it holds | 5/24 colours |
+| &#9745; | `prop3x2.sofa` | **48&times;32** | 1 | 24 | app | the sofa in the Shelf tab, between the bookshelf and the desk: the way into Leisure | 6/24 colours |
 | &#9745; | `prop4x3.ledger.open` | **64&times;48** | 1 | 24 | app | the Shelf tab: the ledger you point at or pick, out of the shelf and open beside it, with its name and numbers written on the pages | 5/24 colours |
 | &#9745; | `tile.floor.wood` | **16&times;16** | 1 | 16 | app | the floor of the shelf scene | 4/16 colours |
 | &#9745; | `tile.terrain.dirt_path` | **16&times;16** | 1 | 16 | app | the path through the Leisure tab's band | 2/16 colours |
@@ -121,7 +122,6 @@ Aseprite specifics, including the three settings to get right once: **[ASEPRITE.
 | &#9744; | `pet.tomato.think` | **24&times;96** | 4 stacked | 16 | **today** | the pet while an AI reads what you said to it | not started |
 | &#9744; | `pet.tomato.wave` | **24&times;96** | 4 stacked | 16 | **today** | the pet as Mayorly opens, and when a block has ended and the next one waits for you | not started |
 | &#9744; | `pet.tomato.work.loop` | **24&times;96** | 4 stacked | 16 | **today** | the pet while a focus block runs, in place of the two frames of pet.tomato.work | not started |
-| &#9744; | `prop3x2.sofa` | **48&times;32** | 1 | 24 | **today** | the sofa in the Shelf tab, between the bookshelf and the desk: the way into Leisure | not started |
 <!-- STATUS:END -->
 
 ## The app is not waiting for you

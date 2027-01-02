@@ -1,12 +1,11 @@
 {
   "id": "prop3x2.sofa",
   "class": "prop3x2",
-  "status": "open",
-  "blocks": "today",
+  "status": "done",
+  "blocks": "app",
   "brief": "The sofa in the Shelf's room, where Leisure is: a click on it opens the couch and the market. Wide enough for two, soft, a little worn, somewhere the tomato would fall asleep in front of a game. It stands on the floor between the bookshelf and the desk, so it wants the same light and the same outline as those two. Purple is the leisure colour.",
   "use": "the sofa in the Shelf tab, between the bookshelf and the desk: the way into Leisure",
   "submissions": [],
-  "order": 1,
   "sketch": [
     "................................................",
     "................................................",
