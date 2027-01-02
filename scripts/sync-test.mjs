@@ -1,8 +1,7 @@
 // node scripts/sync-test.mjs. The desk and GitHub stay in step whatever lands when: tickets from other
 // chats before and after Mark done and Reopen, with a drawing in progress and without, on copies.
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { chmodSync, existsSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { encodePixels } from '../lib/frames.mjs';
 import { findSlot } from '../lib/tickets.mjs';
@@ -199,6 +198,20 @@ const quiet = () => round('quiet', async t => {
   await t.desk.sync();
   await inStep(t, { wip: ['pet.tomato.idle'] }, 'the reader changed');
   console.log('ok    the desk sends without asking a test');
+
+  // Pressed, and pressed back while that is being committed: the last press is what counts.
+  const slow = mine.file('.desk/hooks');
+  mkdirSync(slow);
+  writeFileSync(join(slow, 'pre-commit'), '#!/bin/sh\ntouch .desk/committing\nsleep 1.5\nexec sh .githooks/pre-commit\n', { mode: 0o755 });
+  mine.git('config', 'core.hooksPath', slow);
+  await t.desk.press('done/pet.tomato.idle');
+  await until(() => existsSync(mine.file('.desk/committing')), 'the commit');
+  await t.desk.press('reopen/pet.tomato.idle');
+  await until(() => JSON.parse(all.github('main', 'slots/pet.tomato.idle.json')).status === 'done', 'the first press on GitHub');
+  await t.desk.sync();
+  await until(() => JSON.parse(all.github('main', 'slots/pet.tomato.idle.json')).status === 'open', 'the second press on GitHub');
+  await inStep(t, { open: ['pet.tomato.idle'] }, 'pressed twice');
+  console.log('ok    a press while the last one is being committed counts too');
 });
 
 const rounds = { tickets: () => tickets(false), alone: () => tickets(true), app, trouble, quiet }, only = process.argv[2];

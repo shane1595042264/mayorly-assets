@@ -71,7 +71,7 @@ try {
   git('add', '-A');
   git('-c', 'core.hooksPath=/dev/null', 'commit', '--quiet', '-m', 'A copy');
   git('remote', 'add', 'origin', github);
-  git('push', '--quiet', 'origin', 'main');
+  git('push', '--quiet', '--no-verify', 'origin', 'main');
   const file = (...args) => execFileSync(process.execPath, [join(root, 'scripts/ticket.mjs'), ...args], { cwd: scratch, encoding: 'utf8', env: { ...process.env, ART_DESK_TICKET_SELF: '1' } });
 
   const fake = join(scratch, 'aseprite'), opened = join(scratch, 'opened');

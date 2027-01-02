@@ -53,7 +53,7 @@ export function copies(name, undrawn = []) {
   sh(first, 'git', ['add', '-A']);
   sh(first, 'git', ['-c', 'core.hooksPath=/dev/null', 'commit', '--quiet', '-m', 'A copy']);
   sh(first, 'git', ['remote', 'add', 'origin', hub]);
-  sh(first, 'git', ['push', '--quiet', 'origin', 'main']);
+  sh(first, 'git', ['push', '--quiet', '--no-verify', 'origin', 'main']);
 
   /** Another computer: its own clone. `git`, `node` run there, `file` is a path in it. */
   function clone(where) {
