@@ -6,6 +6,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from
 import { join, resolve } from 'node:path';
 import { readSlots } from '../lib/queue.mjs';
 import { deskJson } from '../lib/deskstate.mjs';
+import { readTickets } from '../lib/tickets.mjs';
 
 mkdirSync('.desk', { recursive: true });
 const dir = mkdtempSync(resolve('.desk', 'sections-'));
@@ -27,7 +28,8 @@ try {
   run(dir, 'scripts/build-manifest.mjs');
   const manifest = read('manifest.json');
   const desk = JSON.parse(await deskJson());
-  assert.equal(desk.slots.length, app.length);
+  assert.deepEqual(desk.slots.filter(s => !s.ticket).map(s => s.id).sort(), app.map(s => s.id).sort());
+  assert.deepEqual(desk.slots.filter(s => s.ticket).map(s => s.id).sort(), readTickets().map(s => s.id).sort());
   assert.ok(desk.slots.every(s => !s.section && !s.id.startsWith('vt.')));
   assert.equal(desk.avatar.slots.length, 137);
   assert.equal(desk.avatar.working, null);

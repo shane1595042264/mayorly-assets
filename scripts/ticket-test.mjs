@@ -5,10 +5,12 @@ import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
+import { readTickets } from '../lib/tickets.mjs';
 
 const home = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const start = Date.now(), deadline = start + 240_000; // for what hangs: a busy computer is no failure
-const scratch = mkdtempSync(join(home, '.ticket-test-'));
+mkdirSync(join(home, '.desk'), { recursive: true });
+const scratch = mkdtempSync(join(home, '.desk', 'ticket-test-'));
 const seed = join(scratch, 'seed'), github = join(scratch, 'github.git'), artist = join(scratch, 'artist');
 const elsewhere = join(scratch, 'elsewhere'), temp = join(scratch, 'temp');
 const children = new Set();
@@ -55,8 +57,11 @@ try {
   for (const dir of [seed, elsewhere, temp]) mkdirSync(dir, { recursive: true });
   writeFileSync(env.GIT_CONFIG_GLOBAL, '[user]\n\tname = Not the author\n\temail = not-the-author@example.org\n');
   const files = git(home, 'ls-files', '-z', '--cached', '--others', '--exclude-standard').split('\0');
+  // This test owns its tickets and their pictures.
+  const pictures = new Set(readTickets(home).map(s => `art/${s.id}@1x.png`));
   for (const file of new Set(files)) {
-    if (!file || file.startsWith('.ticket-test-') || !existsSync(join(home, file))) continue;
+    if (!file || !existsSync(join(home, file))) continue;
+    if (/^tickets\/.*\.json$/.test(file) || pictures.has(file)) continue;
     mkdirSync(dirname(join(seed, file)), { recursive: true });
     cpSync(join(home, file), join(seed, file));
   }

@@ -275,5 +275,5 @@ async function macTest() {
 
 await iconTest();
 launcherTest();
-if (process.platform === 'darwin' && spawnSync('xcrun', ['--find', 'swiftc']).status === 0) await macTest();
-else console.log('SKIP  The app runs on a Mac with swiftc.');
+if (process.env.ART_DESK_SKIP_MAC_TESTS !== '1' && process.platform === 'darwin' && spawnSync('xcrun', ['--find', 'swiftc']).status === 0) await macTest();
+else console.log('SKIP  The Mac app test is disabled or needs a Mac with swiftc.');

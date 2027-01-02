@@ -2,19 +2,19 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { dirname, join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
-import { deskStates, productNames, slotStates } from '../lib/deskstate.mjs';
+import { productNames, slotStates } from '../lib/deskstate.mjs';
 import { chromePath } from '../lib/headless.mjs';
 import { example } from '../desk/examples.js';
 import { esc, framesHtml } from '../desk/panes.js';
 import { fromDesk, fromGitHub } from '../desk/source.js';
 
 process.chdir(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
-const main = { products: productNames, slots: await deskStates(), avatar: { slots: await slotStates('avatar') } };
+const main = { products: productNames, slots: await slotStates(), avatar: { slots: await slotStates('avatar') } };
 // A drawing another product asked for, whatever is really asked for just now.
 const asked = 'tomato.test-hands';
 main.slots.push({ ...main.slots.find(s => s.phase === 'todo' && !s.strip && !s.letters), id: asked, class: null, product: 'tomato', ticket: true, tool: 'aseprite',
@@ -504,7 +504,8 @@ async function devtools(profile, url, child) {
 
 async function browser(chrome) {
   const server = await serve();
-  const scratch = mkdtempSync(resolve('.page-test-'));
+  mkdirSync('.desk', { recursive: true });
+  const scratch = mkdtempSync(resolve('.desk', 'page-test-'));
   const profile = join(scratch, 'profile');
   const cdp = typeof WebSocket !== 'undefined';
   const child = spawn(chrome, [

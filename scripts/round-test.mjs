@@ -12,6 +12,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { readAse, writeAse } from '../lib/ase.mjs';
 import { readToday } from '../lib/today.mjs';
+import { readTickets } from '../lib/tickets.mjs';
 import { loadPalette, parsePNG } from '../lib/validate.mjs';
 
 const home = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -59,8 +60,9 @@ let desk;
 try {
   mkdirSync(root);
   const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: home, encoding: 'utf8' }).split('\n').filter(f => f && existsSync(join(home, f)));
-  // The tickets that are really open are somebody's: this round has its own.
-  for (const f of files) if (!/^tickets\/.*\.json$/.test(f)) cpSync(join(home, f), join(root, f));
+  // This round owns its tickets and their pictures.
+  const pictures = new Set(readTickets(home).map(s => `art/${s.id}@1x.png`));
+  for (const f of files) if (!/^tickets\/.*\.json$/.test(f) && !pictures.has(f)) cpSync(join(home, f), join(root, f));
   execFileSync('git', ['init', '--quiet', '--bare', '-b', 'main', github]);
   git('init', '--quiet', '-b', 'main');
   git('config', 'user.name', 'Test');

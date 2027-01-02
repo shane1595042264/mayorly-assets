@@ -3,7 +3,7 @@ name: validate
 on:
   pull_request:
   push:
-    branches: [main]
+    branches-ignore: [desk-wip]
 
 # Deliberately read-only. Validation needs no secrets, so this workflow is
 # safe to run on pull requests from forks. Failure detail goes to the job
@@ -18,7 +18,7 @@ jobs:
   # What the desk does with a drawing, and what its page shows of each frame.
   desk:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
@@ -35,6 +35,9 @@ jobs:
       - run: node scripts/tickets-test.mjs
       - run: node scripts/ticket-test.mjs
       - run: node scripts/round-test.mjs
+      - run: node scripts/times-test.mjs
+      - run: node scripts/sync-test.mjs
+      - run: node scripts/real-tickets-test.mjs
 
   validate:
     runs-on: ubuntu-latest

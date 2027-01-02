@@ -9,6 +9,7 @@ import { checkSlot } from '../lib/check.mjs';
 import { deskJson } from '../lib/deskstate.mjs';
 import { encodeIndexedPNG } from '../lib/png.mjs';
 import { readSlots } from '../lib/queue.mjs';
+import { readTickets } from '../lib/tickets.mjs';
 import { isUntouched, loadPalette, parsePNG, validate } from '../lib/validate.mjs';
 
 const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
@@ -101,10 +102,11 @@ const desk = JSON.parse(await deskJson());
 assert.deepEqual(desk.avatar.slots.map((s) => s.id), [...byId.keys()]);
 assert.doesNotMatch(JSON.stringify(desk.avatar), /\p{Extended_Pictographic}|data:image|<svg|\.webp/iu);
 const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' }).split('\0');
+const tickets = new Set(readTickets().map(s => s.id));
 const pictures = files.filter((f) => /\.(aseprite|ase|svg|png|jpe?g|webp|gif|avif|bmp|ico|icns|tiff?)$/i.test(f));
 for (const f of pictures) {
   if (/^palette\/resurrect-64\.(ase|png)$/.test(f)) continue;
   const id = /^art\/([\w.-]+)@1x\.png$/.exec(f)?.[1];
-  assert.ok(app.has(id) || byId.has(id), `Unexpected picture in the repository: ${f}`);
+  assert.ok(app.has(id) || byId.has(id) || tickets.has(id), `Unexpected picture in the repository: ${f}`);
 }
 console.log('ok    examples stay off the canvas and out of the repository');
