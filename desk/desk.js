@@ -1,9 +1,9 @@
 // The same lists, stages and drawing panes for both sources.
-import { action, connect, embedded, keep, picked, store, versionUrl } from './source.js';
+import { action, connect, embedded, keep, picked, setTimes, store, versionUrl } from './source.js';
 import { setup, mark, starting } from './setup.js';
 import { createStage } from './alive.js';
 import { example, lettersExample, turnExamples } from './examples.js';
-import { esc, still, pic, framesHtml, exampleHtml, savedLine, checksHtml, sheetHtml } from './panes.js';
+import { esc, still, pic, framesHtml, exampleHtml, savedLine, checksHtml, sheetHtml, timesHtml } from './panes.js';
 import { createStudio } from './studio.js';
 import { firstSlot, layerHelp, renderLevels, tally } from './levels.js';
 
@@ -191,12 +191,12 @@ function renderDetail() {
   const extra = s.framed?.extra?.length
     ? `<p class="note bad">${s.framed.extra.map(esc).join(', ')} ${s.framed.extra.length === 1 ? 'is' : 'are'} beyond this slot's ${s.frames} frames and left out of the strip. Delete the extra frame in Aseprite's timeline, then save.</p>`
     : '';
-  const framed = avatar ? layerHelp(s, SAVE, esc) : s.framed?.file
+  const framed = avatar ? layerHelp(s, SAVE, esc, timesHtml(s)) : s.framed?.file
     ? `<div class="d-section"><h3>One file in Aseprite</h3>
         <p>${s.phase === 'todo' ? 'Start working' : 'Open in Aseprite'} opens <code>${esc(s.framed.file)}</code>.
         Every frame is on the timeline with its time set and a tag naming the pose.
         <kbd>F3</kbd> turns on onion skin and <kbd>Enter</kbd> plays the loop.
-        Save with <kbd>${SAVE}</kbd>. The desk puts the frames into <code>art/${esc(s.id)}@1x.png</code> and checks it.</p>${extra}</div>`
+        Save with <kbd>${SAVE}</kbd>. The desk puts the frames into <code>art/${esc(s.id)}@1x.png</code> and checks it.</p>${timesHtml(s)}${extra}</div>`
     : s.framed
     ? `<div class="d-section"><h3>Drawn one frame at a time</h3>
         <p>${s.phase === 'todo' ? 'Start working' : 'Open in Aseprite'} opens <code>${esc(s.framed.dir)}/frame-1.png</code>, one ${s.w}x${fh} frame with its middle at the canvas's middle. Aseprite asks to load the ${s.frames} numbered frames as an animation: <b>Agree</b>, and they sit on one timeline. <kbd>F3</kbd> shows the other frames faintly while you draw, <kbd>Enter</kbd> plays the loop. Save with <kbd>${SAVE}</kbd> and Agree to write the ${s.frames} files: the desk stacks them into <code>art/${esc(s.id)}@1x.png</code> at once, top to bottom, and checks it here.</p>${extra}</div>`
@@ -407,12 +407,12 @@ $('detail').addEventListener('input', (e) => {
   store.set('desk.words', words);
   $('lines').innerHTML = linesHtml();
 });
-/** Keep one of two versions, as they were shown: saved again meanwhile, the desk shows both anew. */
-async function choose(s, which) {
+/** Something the desk does to the file of a drawing, and what the artist does next. */
+async function change(request, next) {
   try {
-    const res = await keep(s.id, which, s.conflict.key);
+    const res = await request;
     const body = await res.json();
-    toast(res.ok ? 'Kept. Close both tabs in Aseprite, then press Open in Aseprite.' : body.error, !res.ok);
+    toast(res.ok ? next : body.error, !res.ok);
   } catch {
     toast('The desk is not answering. Is npm run desk still running?', true);
   }
@@ -429,7 +429,9 @@ $('detail').addEventListener('click', (e) => {
   }
   const which = e.target.closest('[data-keep]')?.dataset.keep;
   const s = state.slots.find((x) => x.id === sel);
-  if (which && s?.conflict) return void choose(s, which);
+  // As they were shown: saved again meanwhile, the desk shows both anew.
+  if (which && s?.conflict) return void change(keep(s.id, which, s.conflict.key), 'Kept. Close both tabs in Aseprite, then press Open in Aseprite.');
+  if (e.target.closest('[data-times]') && s) return void change(setTimes(s.id), 'The times are in the file. If it is open in Aseprite, close its tab and open it again from here.');
   const btn = e.target.closest('[data-act]');
   if (btn) act(btn.dataset.act, btn.dataset.id);
 });

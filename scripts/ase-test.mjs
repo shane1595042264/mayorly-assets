@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { inflateSync } from 'node:zlib';
-import { readAse, renewAse, writeAse } from '../lib/ase.mjs';
+import { readAse, renewAse, writeAse, setTimes } from '../lib/ase.mjs';
 import { samePixels } from '../lib/frames.mjs';
 import { findAseprite } from '../lib/open.mjs';
 import { loadPalette, parsePNG } from '../lib/validate.mjs';
@@ -139,11 +139,23 @@ const at = (px, x, y) => [...px.subarray((y * w + x) * 4, (y * w + x + 1) * 4)];
     assert.deepEqual([...inflateSync(guide.subarray(26)).subarray(0, expected.length)], expected);
   }
 }
-console.log('ok    Aseprite links, clipping, groups, raw cels, grey, old and new palettes, unknown chunks');
+{
+  // Other times, and every other byte as it was.
+  const px = new Uint8Array(8 * 8 * 4 * 3).fill(255);
+  const was = writeAse({ id: 'times', w: 8, h: 8, ms: [10, 20, 30], px, palette: [0xffffff] });
+  const now = setTimes(was, [500, 20, 70]);
+  assert.deepEqual(readAse(now).ms, [500, 20, 70]);
+  assert.deepEqual(readAse(now).px, readAse(was).px);
+  assert.equal(now.length, was.length);
+  assert.ok([...now].filter((b, i) => b !== was[i]).length <= 4, 'the times alone');
+  assert.deepEqual(readAse(was).ms, [10, 20, 30]);
+  assert.throws(() => setTimes(Buffer.from('no document'), [1]));
+}
+console.log('ok    Aseprite links, clipping, groups, raw cels, grey, old and new palettes, unknown chunks, times alone');
 
 async function batch() {
   const app = findAseprite();
-  if (!app) return console.log('skip  Aseprite is not installed');
+  if (!app) return console.log('skip  Aseprite is not installed; Aseprite itself was not asked');
   const exe = app.endsWith('.app') ? join(app, 'Contents', 'MacOS', 'aseprite') : app;
   mkdirSync('.desk', { recursive: true });
   const dir = mkdtempSync(resolve('.desk', 'ase-test-'));

@@ -28,10 +28,10 @@ export function renderLevels(list, slots, working, row) {
   list.innerHTML = active + levels;
 }
 
-export function layerHelp(s, save, esc) {
+export function layerHelp(s, save, esc, times = '') {
   const extra = s.extra?.length ? `<p class="note bad">${s.extra.join(', ')} left out of the PNG. This slot takes ${s.frames} ${s.frames === 1 ? 'frame' : 'frames'}.</p>` : '';
   const error = s.error ? `<p class="note bad">${esc(s.error)}</p>` : '';
   return `<div class="d-section"><h3>In Aseprite</h3>
     <p>Save <code>work/${s.id}/${s.id}.aseprite</code> with <kbd>${save}</kbd>.
-    The desk takes your visible layers and leaves out the locked guides.${s.frames > 1 ? ' Use F3 for onion skin and Enter to play.' : ''}</p>${extra}${error}</div>`;
+    The desk takes your visible layers and leaves out the locked guides.${s.frames > 1 ? ' Use F3 for onion skin and Enter to play.' : ''}</p>${times}${extra}${error}</div>`;
 }

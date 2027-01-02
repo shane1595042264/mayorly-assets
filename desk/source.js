@@ -2,7 +2,10 @@
 // page gets commit ids from its parent and reads immutable snapshots by id.
 const remote = globalThis.location?.pathname.includes('/art-desk/page/');
 const RAW = 'https://raw.githubusercontent.com/shane1595042264/mayorly-assets';
-const origins = new Set(['https://shanejli.com', 'https://www.shanejli.com', 'http://localhost:3000']);
+// Who may talk to this page: from GitHub, the site that serves it; from a desk, the website, and what
+// that desk was started with (DESK_ORIGINS, which it writes into the page).
+const origins = new Set(remote ? [location.origin] : ['https://shanejli.com', 'https://www.shanejli.com',
+  ...(globalThis.document?.querySelector('meta[name="art-desk-sites"]')?.content.split(' ') ?? [])]);
 export const embedded = typeof window !== 'undefined' && window.parent !== window;
 
 // A sandbox has no storage. Keep its tab preferences for this page's lifetime.
@@ -41,6 +44,7 @@ const post = path => fetch(`./api/${path}`, { method: 'POST', headers: { 'X-Art-
 
 // Two drawings of one slot are only ever on the computer they were made on.
 export const keep = (id, which, key) => post(`keep/${encodeURIComponent(id)}/${which}/${key}`);
+export const setTimes = id => post(`times/${encodeURIComponent(id)}`);
 export const versionUrl = (id, which, key) => `./version/${encodeURIComponent(id)}/${which}.png?v=${key}`;
 
 // A slot without times of its own plays at its class's speed.

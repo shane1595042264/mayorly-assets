@@ -26,6 +26,8 @@ jobs:
         with: { node-version: '22' }
       - run: node scripts/slots-test.mjs
       - run: node scripts/avatar-test.mjs
+      # The part of scripts/ase-test.mjs that asks Aseprite itself runs only where it is installed.
+      # GitHub runners do not have Aseprite.
       - run: node scripts/ase-test.mjs
       - run: node scripts/work-test.mjs
       - run: node scripts/strip-test.mjs
@@ -78,11 +80,12 @@ jobs:
   # A path-filtered job registered as a required check sits Pending forever and
   # blocks merges. This fixed-name job always runs, so it is safe to require.
   gate:
-    needs: [validate]
+    needs: [desk, validate]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - name: result
         run: |
           [ "${{ needs.validate.result }}" = "success" ] || exit 1
+          [ "${{ needs.desk.result }}" = "success" ] || exit 1
           echo "all checks passed"

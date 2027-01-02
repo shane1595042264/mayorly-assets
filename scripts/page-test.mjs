@@ -33,11 +33,12 @@ Object.assign(local, {
   codex: ['stand-in'], stock: false, aseprite: true, app: true,
   font: { have: '', missing: '', at: 1 }, sync: { state: 'off' },
 });
-const twice = 'pet.tomato.work', moving = 'pet.tomato.held';
+const twice = 'pet.tomato.work', moving = 'pet.tomato.held', late = 'pet.tomato.ready';
 for (const s of all(local)) {
   s.mtime = s.drawn ? Date.now() : 0;
   // Both the file and the old frames were saved.
   if (s.id === twice) Object.assign(s, { phase: 'passing', checks: { ok: true, blocking: [], warnings: [] }, mtime: 1, conflict: { frames: [2], file: 1000.5, numbered: 2000, key: '1000.5-2000' } });
+  if (s.id === late) s.framed.fileMs = [333, 333];
   if (s.id === id) s.framed.file = `work/${id}/${id}.aseprite`;
   if (s.id === 'icon.coin.spin') delete s.framed.file; // b04b70c
 }
@@ -222,6 +223,12 @@ function probe(github, slot, sha) {
         check(!$('#detail [data-act="done"]') && !$('.row[data-id="pet.tomato.work"] [data-act="done"]'), 'Mark done while two versions stand');
         key('d');
         $('.ask [data-keep="frames"]').click();
+      } else if (m.check === 'times') {
+        $('.row[data-id="pet.tomato.ready"]').click();
+        $('.times').scrollIntoView({ block: 'center' });
+        shown($('.times button'), 'the button for the times');
+        check(text('.times').includes('333, 333 ms') && text('.times').includes('The app plays them for'), 'times ' + text('.times'));
+        $('.times button').click();
       } else if (m.check === 'avatar') {
         check(text('.d-head h2') === 'vt.leaves', 'avatar pick');
         if (github) check(text('.chips').includes('in progress'), 'avatar draft');
@@ -317,6 +324,8 @@ async function host(site, desk, heads, id) {
         await test('toast', { expect: 'Agree to load' });
         await test('first');
         await test('toast', { expect: 'one timeline' });
+        await test('times');
+        await test('toast', { expect: 'The times are in the file.' });
         for (const width of [1360, 390]) { frame.width = width; frame.getBoundingClientRect(); await test('two'); await test('toast', { expect: 'Kept.' }); }
       }
       send({ type: 'pick', place: 'avatar', id: 'vt.leaves' });
@@ -366,13 +375,14 @@ async function serve() {
     const name = published ? path.startsWith(prefix) && path.slice(prefix.length) : path.slice(1) || 'index.html';
     if (name === 'index.html') {
       const script = `<script>(${probe})(${published}, ${JSON.stringify(idle)}, '${heads.wip.sha}')</script>`;
-      return send('text/html', readFileSync('desk/index.html', 'utf8').replace('<head>', '<head>' + script));
+      // The desk writes the address of a dev server it was started with into its page (DESK_ORIGINS).
+      const sites = published ? '' : `<meta name="art-desk-sites" content="${site}">`;
+      return send('text/html', readFileSync('desk/index.html', 'utf8').replace('<head>', '<head>' + sites + script));
     }
     if (/^\w+\.(js|css)$/.test(name)) {
       let file = readFileSync('desk/' + name, 'utf8');
       // Only this in-memory copy knows the random host port and fake raw origin.
-      if (name === 'source.js') file = file.replace('http://localhost:3000', site)
-        .replace('https://raw.githubusercontent.com/shane1595042264/mayorly-assets', desk + '/raw');
+      if (name === 'source.js') file = file.replace('https://raw.githubusercontent.com/shane1595042264/mayorly-assets', desk + '/raw');
       return send(name.endsWith('.js') ? 'text/javascript' : 'text/css', file);
     }
     if (!published && path.startsWith('/raw/')) {
@@ -393,6 +403,7 @@ async function serve() {
       return send('application/json', JSON.stringify({ opened: true, frames: 4, one: path.endsWith(id) || path.endsWith(moving) }));
     }
     if (!published && path.startsWith('/version/' + twice + '/') && /\/(file|frames)\.png$/.test(path)) return send('image/png', png);
+    if (!published && path === '/api/times/' + late && req.method === 'POST' && req.headers['x-art-desk'] === '1') return send('application/json', '{"times":true}');
     if (!published && path === '/api/keep/' + twice + '/frames/1000.5-2000' && req.method === 'POST' && req.headers['x-art-desk'] === '1') return send('application/json', '{"kept":"frames"}');
     errors.push('unexpected request ' + path);
     res.writeHead(404).end();
@@ -409,7 +420,7 @@ async function serve() {
       assert.ok(!requests.slice(0, firstLocal).some(p => p.includes('codex/')), 'GitHub requested Codex');
       assert.ok(requests.includes('/codex/stand-in.webp'), 'desk did not load its example');
       assert.deepEqual(requests.filter(p => p.startsWith('/api/')), ['/api/start/' + id, '/api/start/icon.coin.spin',
-        ...Array(3).fill('/api/start/' + moving), ...Array(2).fill('/api/keep/' + twice + '/frames/1000.5-2000')]);
+        ...Array(3).fill('/api/start/' + moving), '/api/times/' + late, ...Array(2).fill('/api/keep/' + twice + '/frames/1000.5-2000')]);
     },
     close() {
       for (const server of [website, computer]) { server.close(); server.closeAllConnections(); }

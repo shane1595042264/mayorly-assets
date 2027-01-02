@@ -60,6 +60,13 @@ export function savedLine(s) {
   return `<span class="saved ${ok ? 'ok' : 'bad'}">saved ${at}, ${ok ? 'passes' : `${s.checks?.blocking.length ?? 0} to fix`}</span>`;
 }
 
+/** The saved file plays at other times than the app will. */
+export function timesHtml(s) {
+  if (!s.framed?.fileMs) return '';
+  return `<p class="note times">The file plays its frames for ${s.framed.fileMs.join(', ')} ms. The app plays them for ${s.framed.ms.map((n) => Math.round(n)).join(', ')} ms.
+    <button class="btn ghost" data-times>Put the app's times in the file</button></p>`;
+}
+
 export function checksHtml(s) {
   if (s.section === 'avatar' && s.phase === 'todo') return '<p>Start working opens a layered canvas with the palette ready. Draw on the bottom layer.</p>';
   if (s.phase === 'todo') return `<p>Nothing drawn yet. Start working makes the canvas, the right size with the palette built in${s.base ? `, with ${esc(s.base)} already placed to draw from` : ''}, and opens it${s.sketchUrl ? ' beside its sketch' : ''}.</p>`;

@@ -440,6 +440,7 @@ async function deskTest(home) {
     import { Server } from 'node:http';
     import { copyFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
     import { setTimeout as wait } from 'node:timers/promises';
+    import { readAse } from './lib/ase.mjs';
     process.argv.push('desk', '--no-sync', '--no-app', '--no-open');
     let handle, ready;
     Server.prototype.listen = function (port, host, start) {
@@ -464,7 +465,7 @@ async function deskTest(home) {
     for (const bad of ['/%', '/api/state%E0%A4%A', '/art/%ff.png', '//']) await request(bad, 'GET', 400);
     await request('/api/state');
     const page = await request('/');
-    assert.equal(page['content-security-policy'], "frame-ancestors 'self' https://shanejli.com https://www.shanejli.com http://localhost:3000");
+    assert.equal(page['content-security-policy'], "frame-ancestors 'self' https://shanejli.com https://www.shanejli.com");
     const file = 'work/icon.coin.spin/icon.coin.spin.aseprite';
     const png = 'art/icon.coin.spin@1x.png';
     const start = () => request('/api/start/icon.coin.spin', 'POST');
@@ -488,6 +489,15 @@ async function deskTest(home) {
     await request('/api/done/icon.coin.spin', 'POST', 409);
     assert.deepEqual(readFileSync(png), before);
     copyFileSync('passing.aseprite', file);
+    // That save plays at 333 ms a frame, the app at the slot's. One press puts that right and nothing else.
+    const odd = await until(s => s.framed.fileMs);
+    assert.deepEqual(odd.framed.fileMs, [333, 333, 333, 333]);
+    const drawn = readAse(readFileSync(file)).px;
+    await request('/api/times/icon.coin.spin', 'POST');
+    assert.deepEqual(readAse(readFileSync(file)).ms, [100, 100, 100, 100]);
+    assert.deepEqual(readAse(readFileSync(file)).px, drawn);
+    await until(s => !s.framed.fileMs);
+    await request('/api/times/icon.tomato', 'POST', 404);
     assert.ok((await request('/api/done/icon.coin.spin', 'POST')).done);
     assert.notDeepEqual(readFileSync(png), before);
     await until(s => s.phase === 'done' && !s.error && !s.framed.extra.length);

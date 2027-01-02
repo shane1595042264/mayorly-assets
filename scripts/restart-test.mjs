@@ -26,9 +26,9 @@ const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8', stdi
 const port = await new Promise(ok => { const s = createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => ok(port)); }); });
 const url = `http://127.0.0.1:${port}`;
 const children = [];
-function start(args = []) {
-  const child = spawn(process.execPath, ['scripts/desk.mjs', '--no-open', '--no-app', '--log', '.desk/desk.log', ...args],
-    { cwd: root, stdio: 'ignore', env: { ...process.env, DESK_PORT: String(port), DESK_ORIGINS: '', ASEPRITE: join(root, 'no-aseprite') } });
+function start(origins = '') {
+  const child = spawn(process.execPath, ['scripts/desk.mjs', '--no-open', '--no-app', '--log', '.desk/desk.log'],
+    { cwd: root, stdio: 'ignore', env: { ...process.env, DESK_PORT: String(port), DESK_ORIGINS: origins, ASEPRITE: join(root, 'no-aseprite') } });
   children.push(child);
   return child;
 }
@@ -60,6 +60,22 @@ try {
   assert.equal(first.exitCode, null);
   console.log('ok    an address nobody can read gets a 400, and the desk goes on');
 
+  // Another program on this computer is nobody to the desk, until it is started with its address.
+  const dev = 'http://localhost:3000', from = { origin: dev, 'x-art-desk': '1' };
+  const head = async () => { const r = await fetch(`${url}/`); return [r.headers.get('content-security-policy'), await r.text()]; };
+  assert.equal((await fetch(`${url}/api/sync`, { method: 'POST', headers: from })).status, 403);
+  assert.equal((await fetch(`${url}/api/state`, { headers: from })).headers.get('access-control-allow-origin'), null);
+  assert.ok(!(await head()).join().includes('localhost:3000'));
+  first.kill();
+  await new Promise(ok => first.once('exit', ok));
+  const open = start(`${dev}, "><script>`);
+  await until(async () => (await state()).sync.state === 'ok', 'the desk for the dev server');
+  const [csp, html] = await head();
+  assert.equal(csp, `frame-ancestors 'self' https://shanejli.com https://www.shanejli.com ${dev}`);
+  assert.ok(html.includes(`<meta name="art-desk-sites" content="${dev}">`) && !html.includes('"><script>"'));
+  assert.equal((await fetch(`${url}/api/state`, { headers: from })).headers.get('access-control-allow-origin'), dev);
+  console.log('ok    only the website is trusted, and what the desk was started with');
+
   if (process.platform !== 'darwin') {
     console.log('skip  the restart itself is for a Mac');
   } else {
@@ -79,13 +95,13 @@ try {
     for (const path of drawings(root).keys()) utimesSync(join(root, path), hourAgo, hourAgo);
     await assert.rejects(go({ idle: () => 60_000 }), /touched 1 min ago.*Nothing was touched/);
     await assert.rejects(restart({ root: home, port, idle: () => 1e9, start }), /something else/);
-    assert.equal(first.exitCode, null, 'the desk was left alone');
+    assert.equal(open.exitCode, null, 'the desk was left alone');
 
     const wip = () => { try { return execFileSync('git', ['--git-dir', github, 'ls-tree', '-r', '--name-only', 'desk-wip'], { encoding: 'utf8' }); } catch { return ''; } };
     assert.ok(!wip().includes(`art/${slot.id}@1x.png`), 'not sent yet');
     const before = drawings(root);
     const r = await go();
-    assert.equal(first.exitCode, 0, 'a clean stop');
+    assert.equal(open.exitCode, 0, 'a clean stop');
     assert.ok(wip().includes(`art/${slot.id}@1x.png`), 'what was unsent went out first');
     assert.notEqual(r.pid, r.old);
     assert.equal(r.now.hash, programHash(root));

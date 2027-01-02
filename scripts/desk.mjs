@@ -39,7 +39,8 @@ import { petNames, petSheet } from '../lib/codexpets.mjs';
 import { FONT_SLOTS, NEEDED, buildFont, loadFont } from '../lib/font.mjs';
 import { encodePixels, extraFrames, frameFile, isFramed } from '../lib/frames.mjs';
 import { pickVersion, prepareStrip, saveStrip, versions, watchStrips } from '../lib/strip-work.mjs';
-import { aseFile, observe, palette, strip } from '../lib/work.mjs';
+import { aseFile, observe, palette, put, strip, time as savedAt } from '../lib/work.mjs';
+import { setTimes } from '../lib/ase.mjs';
 import { readSlots } from '../lib/queue.mjs';
 import { prepareAvatar, saveAvatar, watchDocuments } from '../lib/avatar-work.mjs';
 import { slotStates } from '../lib/deskstate.mjs';
@@ -71,8 +72,12 @@ if (logFile) {
 const time = () => new Date().toTimeString().slice(0, 8);
 const log = (...a) => console.log(`\x1b[2m${time()}\x1b[0m`, ...a);
 
-/** Pages elsewhere that may use this desk: the website's element, and its dev server. */
-const ORIGINS = new Set(['https://shanejli.com', 'https://www.shanejli.com', 'http://localhost:3000', ...(process.env.DESK_ORIGINS ?? '').split(',').filter(Boolean)]);
+/**
+ * Pages elsewhere that may use this desk: the website's element, and what DESK_ORIGINS names (the site's
+ * dev server while it is worked on, DESK_ORIGINS=http://localhost:3000). Nothing on this computer by itself.
+ */
+const MORE = (process.env.DESK_ORIGINS ?? '').split(',').map((o) => o.trim()).filter((o) => /^https?:\/\/[\w.-]+(:\d+)?$/.test(o));
+const ORIGINS = new Set(['https://shanejli.com', 'https://www.shanejli.com', ...MORE]);
 const HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
 const sync = args.includes('--no-sync') ? null : createSync({ root, log, onChange: () => refresh(60) });
 
@@ -88,6 +93,9 @@ let lastSeen = Date.now();
 
 // ---------------------------------------------------------------- state
 
+/** A slot's own times, as its file should have them. */
+const timesOf = (framed, frames) => framed.ms ?? Array(frames).fill(Math.round(1000 / framed.fps));
+
 const same = (a, b) => existsSync(a) && existsSync(b) && readFileSync(a).equals(readFileSync(b));
 
 /** Every slot as the page shows it (lib/deskstate.mjs), with what only this computer knows. */
@@ -101,7 +109,8 @@ async function snapshot() {
     return {
       ...s,
       // Any frame beyond the class's, sitting in work/ and left out of the strip.
-      framed: s.framed ? { ...s.framed, extra } : null,
+      // The times in the saved file, where they are not the slot's: the app plays the slot's.
+      framed: s.framed ? { ...s.framed, extra, fileMs: !s.framed.turns && doc?.ms?.length === s.frames && doc.ms.join() !== timesOf(s.framed, s.frames).join() ? doc.ms : undefined } : null,
       ...(s.section ? { extra } : {}),
       error: doc?.error,
       // Two drawings of one slot (lib/strip-work.mjs): nothing goes on until one is picked.
@@ -168,10 +177,10 @@ if (withApp) watchDir(APP_ART);
 async function watchAllFrames() {
   const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
   const callbacks = {
-    onSave(id, { extra, joined, conflict }) {
+    onSave(id, { extra, ms, joined, conflict }) {
       if (joined) log(`${id} saved to art/${id}@1x.png`);
       if (conflict && documents.get(id)?.conflict?.key !== conflict.key) log(`${id}: the file and the old frames differ (frame ${conflict.frames.join(', ')}): waiting for a pick`);
-      documents.set(id, { extra, conflict });
+      documents.set(id, { extra, ms, conflict });
       refresh();
     },
     onError(id, error) {
@@ -212,8 +221,8 @@ async function start(id) {
         if (!told.has(id)) told.set(id, Date.now());
         if (Date.now() - told.get(id) < 1000) return { status: 409, body: { error: TELL, first: true } };
       }
-      const { file: target, created, extra, conflict } = await (avatar ? prepareAvatar : prepareStrip)(slot, cls);
-      documents.set(id, { extra, conflict });
+      const { file: target, created, extra, ms, conflict } = await (avatar ? prepareAvatar : prepareStrip)(slot, cls);
+      documents.set(id, { extra, ms, conflict });
       const opened = openAseprite([target]);
       if (avatar) avatarWorking = id;
       else working = id;
@@ -257,8 +266,7 @@ async function keep(id, which, key) {
   if (!found || found.slot.section || !isFramed(found.cls)) return { status: 404, body: { error: `no animation "${id}"` } };
   try {
     await pickVersion(found.slot, found.cls, which, key);
-    const { extra, conflict } = await saveStrip(found.slot, found.cls);
-    documents.set(id, { extra, conflict });
+    documents.set(id, await saveStrip(found.slot, found.cls));
     log(`${id}: kept ${which === 'file' ? aseFile(id) : 'the old frames'}`);
     refresh(0);
     return { status: 200, body: { kept: which } };
@@ -266,6 +274,23 @@ async function keep(id, which, key) {
     refresh(0);
     return { status: 409, body: { error: e.message } };
   }
+}
+
+/** The slot's times put into its file, and nothing else. */
+async function times(id) {
+  const found = slotOf(id);
+  const file = aseFile(id);
+  if (!found || !isFramed(found.cls) || !existsSync(file)) return { status: 404, body: { error: `no animation file for "${id}"` } };
+  const { slot, cls } = found;
+  try {
+    const at = savedAt(file), bytes = setTimes(readFileSync(file), timesOf({ ms: slot.ms, fps: cls.fps ?? 4 }, cls.frames));
+    if (savedAt(file) !== at) throw new Error('The file was saved just now. Press again.');
+    put(file, bytes);
+    documents.set(id, await (slot.section ? saveAvatar : saveStrip)(slot, cls));
+    log(`${id}: the slot's times are in ${file}`);
+    refresh(0);
+    return { status: 200, body: { times: true } };
+  } catch (e) { return { status: 409, body: { error: e.message } }; }
 }
 
 const gh = (...a) => new Promise((ok) => execFile('gh', a, { timeout: 8000, windowsHide: true }, (err, out) => ok(err ? null : String(out).trim())));
@@ -386,9 +411,9 @@ const server = createServer(async (req, res) => {
       await sync.now();
       return send(res, 200, sync.status);
     }
-    if (req.method === 'POST' && /^\/api\/(start|done|reopen)\/[\w.-]+$/.test(path)) {
+    if (req.method === 'POST' && /^\/api\/(start|done|reopen|times)\/[\w.-]+$/.test(path)) {
       const [, , verb, id] = path.split('/');
-      const out = verb === 'start' ? await start(id) : verb === 'done' ? await done(id) : reopen(id);
+      const out = await { start, done, reopen, times }[verb](id);
       return send(res, out.status, out.body);
     }
     let m = /^\/api\/keep\/([\w.-]+)\/(file|frames)\/([\d.-]+)$/.exec(path);
@@ -434,6 +459,10 @@ const server = createServer(async (req, res) => {
     // Your own font, made of the letters drawn so far, every time it is asked for.
     if (req.method === 'GET' && path === '/font.ttf') return send(res, 200, Buffer.from(buildFont((await loadFont()).glyphs)), TYPES['.ttf']);
     const file = path === '/' ? 'desk/index.html' : /^\/[\w.-]+\.(css|js)$/.test(path) ? `desk${path}` : null;
+    if (req.method === 'GET' && path === '/' && MORE.length) {
+      // The page takes messages from the site alone, and from what this desk was started with.
+      return send(res, 200, readFileSync(file, 'utf8').replace('<head>', `<head><meta name="art-desk-sites" content="${MORE.join(' ')}">`), TYPES['.html']);
+    }
     if (req.method === 'GET' && file && existsSync(file)) return send(res, 200, readFileSync(file), TYPES[file.slice(file.lastIndexOf('.'))]);
     send(res, 404, { error: 'not found' });
   } catch (e) {
