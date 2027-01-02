@@ -22,6 +22,10 @@ export async function openIssues() {
 /** Validate, close the issue, refresh the tracker. Returns true if it closed something. */
 export async function finish(id) {
   const file = `art/${id}@1x.png`;
+  if (existsSync(`tickets/${id}.json`)) {
+    console.log('Use Mark done on the desk (npm run desk). Tickets have no issues.');
+    return false;
+  }
   if (!existsSync(`slots/${id}.json`)) throw new Error(`no slot "${id}"`);
   const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
   const slot = JSON.parse(readFileSync(`slots/${id}.json`, 'utf8'));

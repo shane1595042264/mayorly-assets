@@ -18,11 +18,11 @@ process.chdir(root);
 
 let json;
 if (process.argv.includes('--staged')) {
-  // What is staged, written out on its own (art, slots, classes, palette), and read from there.
+  // What is staged, written out on its own (art, slots, tickets, classes, palette), and read from there.
   const dir = '.desk/staged';
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
-  const files = execFileSync('git', ['ls-files', '-z', '--', 'art', 'slots', 'classes.json', 'palette'], { encoding: 'utf8' });
+  const files = execFileSync('git', ['ls-files', '-z', '--', 'art', 'slots', 'tickets', 'classes.json', 'palette'], { encoding: 'utf8' });
   execFileSync('git', ['checkout-index', '-f', '-z', '--stdin', `--prefix=${dir}/`], { input: files });
   mkdirSync(`${dir}/art`, { recursive: true });
   process.chdir(dir);
@@ -34,4 +34,5 @@ if (process.argv.includes('--staged')) {
 }
 writeFileSync('desk.json', json);
 const { slots, avatar } = JSON.parse(json);
-console.log(`desk.json: ${slots.length} app slots, ${avatar.slots.length} avatar slots`);
+const tickets = slots.filter((s) => s.ticket).length;
+console.log(`desk.json: ${slots.length - tickets} app slots, ${avatar.slots.length} avatar slots, ${tickets} tickets`);

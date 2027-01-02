@@ -1,11 +1,14 @@
 // Exercise Start working and save in an empty copy. No drawing or work file comes from the desk.
 import assert from 'node:assert/strict';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { readAse, writeAse } from '../lib/ase.mjs';
 import { aseFile, prepareAvatar, saveAvatar, watchDocuments } from '../lib/avatar-work.mjs';
 import { encodePixels } from '../lib/frames.mjs';
 import { loadPalette, parsePNG } from '../lib/validate.mjs';
+import { observe } from '../lib/work.mjs';
 
 const ids = ['vt.body', 'vt.eyes.open', 'vt.mouth.rest', 'vt.leaves', 'vt.body.hop', 'vt.body.in', 'vt.mouth.laugh', 'vt.throw.can'];
 const json = (f) => JSON.parse(readFileSync(f, 'utf8'));
@@ -184,4 +187,22 @@ try {
 } finally {
   process.chdir(home);
   rmSync(dir, { recursive: true, force: true });
+}
+
+// A notice the system never gave: the file is heard of all the same, and one that was given is heard once.
+{
+  const dir = mkdtempSync(join(tmpdir(), 'art-desk-unheard-')), file = join(dir, 'a.aseprite'), other = join(dir, 'b.aseprite');
+  const names = [];
+  let tell;
+  writeFileSync(file, '1');
+  const stop = observe(dir, [file, other], name => names.push(name), (_, heard) => { tell = heard; return { on() { return this; }, close() {} }; });
+  try {
+    writeFileSync(other, 'told');
+    tell('change', 'b.aseprite');
+    writeFileSync(file, 'saved without a word');
+    for (let i = 0; i < 100 && names.length < 2; i++) await sleep(100);
+    await sleep(3200);
+    assert.deepEqual(names, ['b.aseprite', 'a.aseprite']);
+  } finally { stop(); rmSync(dir, { recursive: true, force: true }); }
+  console.log('ok    a save the system said nothing of is heard within seconds');
 }

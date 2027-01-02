@@ -9,7 +9,7 @@
 // On a runner it also starts this desk, with a stand-in for the Codex pets, and presses Start on the site.
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
@@ -17,6 +17,7 @@ import { openPage } from '../lib/headless.mjs';
 import { encodePNG } from '../lib/png.mjs';
 import { cell } from '../desk/examples.js';
 import { fromGitHub } from '../desk/source.js';
+import { asSlot, classOf } from '../lib/tickets.mjs';
 
 process.chdir(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
 const SITE = (process.argv.slice(2).find(a => a !== '--prove') ?? 'https://shanejli.com').replace(/\/$/, '');
@@ -57,15 +58,15 @@ async function sameFiles(sha) {
 const framed = data => ({ app: data.slots.filter(s => s.framed), avatar: data.avatar.slots.filter(s => s.framed) });
 const ids = groups => Object.fromEntries(Object.entries(groups).map(([k, v]) => [k, v.map(s => s.id)]));
 
-/** The slot files decide what must be shown, even if a snapshot has lost every strip. */
+/** The slot and ticket files decide what must be shown, even if a snapshot has lost every strip. */
 function required(sha) {
   const read = file => sha ? git('show', `${sha}:${file}`) : readFileSync(file, 'utf8');
   const { classes } = JSON.parse(read('classes.json'));
-  const files = sha ? git('ls-tree', '--name-only', sha, 'slots/').trim().split('\n')
-    : readdirSync('slots').map(f => `slots/${f}`);
+  const files = ['slots', 'tickets'].flatMap(dir => sha ? git('ls-tree', '--name-only', sha, `${dir}/`).trim().split('\n')
+    : existsSync(dir) ? readdirSync(dir).map(f => `${dir}/${f}`) : []);
   const groups = { app: [], avatar: [] };
   for (const file of files.filter(f => f.endsWith('.json'))) {
-    const s = JSON.parse(read(file)), cls = classes[s.class];
+    const raw = JSON.parse(read(file)), s = file.startsWith('tickets/') ? asSlot(raw) : raw, cls = classOf(s, classes);
     assert.ok(cls, `${s.id}: unknown class`);
     if (!cls.strip || cls.frames <= 1) continue;
     assert.equal(s.poses?.length, cls.frames, `${s.id}: one pose per frame`);

@@ -115,6 +115,46 @@ try {
     // Something that changes a drawing meanwhile is said, not passed over.
     await assert.rejects(go({ start: async () => { writeFileSync(join(root, 'art/icon.tomato@1x.png'), readFileSync(join(root, 'art/tile.floor.wood@1x.png'))); start(); } }), /changed meanwhile: art\/icon\.tomato@1x\.png/);
     console.log('ok    a drawing that is not as it was is said');
+
+    // The page's button. A stand-in for the app: it starts the desk, and goes with it as the hidden one does.
+    const post = path => fetch(`${url}${path}`, { method: 'POST', headers: { 'x-art-desk': '1' } });
+    assert.match((await (await post('/api/update')).json()).error, /newest desk already/);
+    writeFileSync(join(root, 'lib/newer.mjs'), '// pulled once more\n');
+    await post('/api/sync');
+    await until(async () => (await state()).desk.newer, 'the newer one');
+    assert.equal((await state()).desk.update, false);
+    assert.match((await (await post('/api/update')).json()).error, /npm run desk/, 'a desk in a terminal is the terminal\'s');
+    children.at(-1).kill();
+    await until(async () => !(await state().catch(() => null)), 'the end of that one');
+    const bin = join(scratch, 'bin'), app = join(scratch, 'app.mjs'), pids = join(scratch, 'pids');
+    mkdirSync(bin);
+    writeFileSync(app, `import { spawn } from 'node:child_process'; import { appendFileSync } from 'node:fs';
+      const desk = spawn(process.execPath, ['scripts/desk.mjs', '--no-open', '--no-app', '--log', '.desk/desk.log'], { cwd: ${JSON.stringify(root)}, stdio: 'ignore' });
+      appendFileSync(${JSON.stringify(pids)}, process.pid + '\\n' + desk.pid + '\\n');
+      desk.on('exit', code => process.exit(code));`);
+    writeFileSync(join(bin, 'open'), `#!/bin/sh\necho "$@" >> "${scratch}/opened"\nexec -a "/Applications/Art Desk" "${process.execPath}" "${app}" &\n`.replace('#!/bin/sh', '#!/bin/bash'), { mode: 0o755 });
+    const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, DESK_PORT: String(port), DESK_ORIGINS: '', ASEPRITE: join(root, 'no-aseprite') };
+    try {
+      execFileSync(join(bin, 'open'), ['first'], { env, stdio: 'ignore' });
+      const old = await until(async () => { const s = await state(); return s.sync.state === 'ok' && s; }, 'the desk under the app');
+      assert.deepEqual([old.desk.update, old.desk.newer], [true, null]);
+      assert.equal((await post('/api/update')).status, 409);
+      writeFileSync(join(root, 'lib/newer.mjs'), '// and once more\n');
+      await post('/api/sync');
+      await until(async () => (await state()).desk.newer, 'the newer one');
+      assert.equal((await fetch(`${url}/api/update`, { method: 'POST', headers: { origin: 'https://example.com', 'x-art-desk': '1' } })).status, 403);
+      const held = drawings(root);
+      assert.equal((await post('/api/update')).status, 200);
+      const fresh = await until(async () => { const s = await state(); return s.desk.hash !== old.desk.hash && s; }, 'the newer desk');
+      assert.equal(fresh.desk.hash, programHash(root));
+      assert.equal(fresh.desk.newer, null);
+      assert.deepEqual(readFileSync(join(scratch, 'opened'), 'utf8').trim().split('\n'), ['first', '-g mayorly-art://start']);
+      assert.deepEqual(drawings(root), held);
+      console.log('ok    the page says that a newer desk was pulled, and one press takes it');
+    } finally {
+      for (const pid of (existsSync(pids) ? readFileSync(pids, 'utf8').trim().split('\n') : []).map(Number)) try { process.kill(pid); } catch { /* gone */ }
+      await sleep(500);
+    }
   }
 } finally {
   for (const c of children) c.kill();

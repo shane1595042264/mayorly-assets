@@ -44,6 +44,7 @@ const post = path => fetch(`./api/${path}`, { method: 'POST', headers: { 'X-Art-
 
 // Two drawings of one slot are only ever on the computer they were made on.
 export const keep = (id, which, key) => post(`keep/${encodeURIComponent(id)}/${which}/${key}`);
+export const update = () => post('update');
 export const setTimes = id => post(`times/${encodeURIComponent(id)}`);
 export const versionUrl = (id, which, key) => `./version/${encodeURIComponent(id)}/${which}.png?v=${key}`;
 
@@ -82,6 +83,7 @@ export function fromGitHub(heads, main, wip) {
     }));
   }
   return {
+    products: main.products ?? {},
     slots: merge(main.slots, wip?.slots),
     avatar: { slots: merge(main.avatar.slots, wip?.avatar?.slots) },
     petHint: 'The example shows once the desk runs on your computer.',

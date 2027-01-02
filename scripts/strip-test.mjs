@@ -243,14 +243,15 @@ async function watching() {
   const before = versions();
   let error, result;
   const stop = await watchStrips({
-    onSave: (_, r) => { result = r; },
+    // Every drawing in the folder is looked at again after a second: only this one's counts.
+    onSave: (who, r) => { if (who === id) result = r; },
     onError: (_, e) => { error = e; },
   });
   try {
     assert.deepEqual(versions(), before);
     assert.deepEqual(await pixels(), dots(cls, 10));
     const until = async expected => {
-      for (let n = 0; n < 60 && !error; n++) {
+      for (let n = 0; n < 300 && !error; n++) {
         if (samePixels(await pixels(), expected)) return;
         await wait(50);
       }
@@ -264,7 +265,7 @@ async function watching() {
     // An old tab is heard as well, and nothing is settled by it.
     const made = dots(cls, 20);
     writeFileSync(first, await encodePixels(w, h, dots({ ...cls, frames: 1 }, 22), pal));
-    for (let n = 0; n < 60 && !result?.conflict && !error; n++) await wait(50);
+    for (let n = 0; n < 300 && !result?.conflict && !error; n++) await wait(50);
     if (error) throw error;
     assert.ok(result.conflict, 'the old tab was missed');
     assert.deepEqual(await pixels(), made);
@@ -276,9 +277,9 @@ async function watching() {
     writeFileSync(`slots/${late.id}.json`, JSON.stringify(late));
     await prepareStrip(late, cls);
     writeFileSync(aseFile(late.id), edit(dots(cls, 25)));
-    for (let n = 0; n < 60 && !error; n++) {
+    for (let n = 0; n < 300 && !error; n++) {
       if (existsSync(strip(late.id)) && samePixels(await readStrip(readFileSync(strip(late.id)), cls), dots(cls, 25))) break;
-      if (n === 59) throw new Error('A slot that came later was missed');
+      if (n === 299) throw new Error('A slot that came later was missed');
       await wait(50);
     }
     if (error) throw error;

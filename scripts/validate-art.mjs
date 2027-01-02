@@ -7,9 +7,9 @@ import { readFileSync, readdirSync, existsSync } from 'fs';
 import { basename } from 'path';
 import { summarise } from '../lib/validate.mjs';
 import { checkSlot } from '../lib/check.mjs';
+import { findSlot } from '../lib/tickets.mjs';
 import { loadPalette } from '../lib/validate.mjs';
 
-const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
 const MASTER = existsSync('palette/resurrect-64.hex')
   ? loadPalette(readFileSync('palette/resurrect-64.hex', 'utf8')) : null;
 const files = process.argv.slice(2).length
@@ -21,13 +21,12 @@ if (!files.length) { console.log('nothing to validate'); process.exit(0); }
 let bad = 0;
 for (const file of files) {
   const id = basename(file).replace(/@1x\.png$/, '');
-  const slotFile = `slots/${id}.json`;
-  if (!existsSync(slotFile)) {
+  const found = findSlot(id);
+  if (!found) {
     console.log(`FAIL  ${file}\n        - no slot exists with id "${id}"`);
     bad++; continue;
   }
-  const slot = JSON.parse(readFileSync(slotFile, 'utf8'));
-  const cls = classes[slot.class];
+  const { slot, cls } = found;
   if (!cls) { console.log(`FAIL  ${file}\n        - unknown class "${slot.class}"`); bad++; continue; }
 
   const r = await checkSlot(new Uint8Array(readFileSync(file)), slot, cls, { master: MASTER });

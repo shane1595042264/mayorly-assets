@@ -1,10 +1,19 @@
 {
   "about": "Every slot of the art desk, for shanejli.com/art-desk. Written by scripts/desk-state.mjs (the pre-commit hook) and the desk's sync; never edit it by hand.",
   "repo": "mayorly-assets",
+  "products": {
+    "mayorly": "Mayorly",
+    "site": "shanejli.com",
+    "vlog": "The vlog",
+    "brand": "The brand",
+    "avatar": "The streaming avatar",
+    "tomato": "The tomato"
+  },
   "slots": [
     {
       "id": "char.clerk.stand",
       "class": "char.stand",
+      "product": "mayorly",
       "w": 16,
       "h": 32,
       "frames": 1,
@@ -37,6 +46,7 @@
     {
       "id": "font.digits",
       "class": "font",
+      "product": "mayorly",
       "w": 72,
       "h": 8,
       "frames": 1,
@@ -62,6 +72,7 @@
     {
       "id": "font.lower",
       "class": "font.sheet",
+      "product": "mayorly",
       "w": 118,
       "h": 39,
       "frames": 1,
@@ -92,6 +103,7 @@
     {
       "id": "font.marks",
       "class": "font.sheet",
+      "product": "mayorly",
       "w": 118,
       "h": 39,
       "frames": 1,
@@ -122,6 +134,7 @@
     {
       "id": "font.upper",
       "class": "font.sheet",
+      "product": "mayorly",
       "w": 118,
       "h": 39,
       "frames": 1,
@@ -152,6 +165,7 @@
     {
       "id": "glyph.barbell",
       "class": "icon",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -180,6 +194,7 @@
     {
       "id": "glyph.briefcase",
       "class": "icon",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -208,6 +223,7 @@
     {
       "id": "glyph.briefcase_metal",
       "class": "icon",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -236,6 +252,7 @@
     {
       "id": "icon.clerk",
       "class": "icon",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -268,6 +285,7 @@
     {
       "id": "icon.coin",
       "class": "icon",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -298,6 +316,7 @@
     {
       "id": "icon.coin.spin",
       "class": "icon.anim",
+      "product": "mayorly",
       "w": 16,
       "h": 64,
       "frames": 4,
@@ -344,6 +363,7 @@
     {
       "id": "icon.couch",
       "class": "icon",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -372,6 +392,7 @@
     {
       "id": "icon.eye",
       "class": "icon",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -397,6 +418,7 @@
     {
       "id": "icon.eye.due",
       "class": "icon",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -422,6 +444,7 @@
     {
       "id": "icon.eye.low",
       "class": "icon",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -447,6 +470,7 @@
     {
       "id": "icon.eye.rest",
       "class": "icon",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -472,6 +496,7 @@
     {
       "id": "icon.ledger.closed",
       "class": "icon",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -502,6 +527,7 @@
     {
       "id": "icon.ledger.locked",
       "class": "icon",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -532,6 +558,7 @@
     {
       "id": "icon.ledger.open",
       "class": "icon",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -562,6 +589,7 @@
     {
       "id": "icon.letter",
       "class": "icon",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -587,6 +615,7 @@
     {
       "id": "icon.market",
       "class": "icon",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -615,6 +644,7 @@
     {
       "id": "icon.stamp",
       "class": "icon",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -640,6 +670,7 @@
     {
       "id": "icon.tomato",
       "class": "icon",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -670,6 +701,7 @@
     {
       "id": "pet.tomato.cheer",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -722,6 +754,7 @@
     {
       "id": "pet.tomato.couch",
       "class": "pet",
+      "product": "mayorly",
       "w": 24,
       "h": 24,
       "frames": 1,
@@ -752,6 +785,7 @@
     {
       "id": "pet.tomato.couch.loop",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -804,6 +838,7 @@
     {
       "id": "pet.tomato.far",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -856,6 +891,7 @@
     {
       "id": "pet.tomato.gaming",
       "class": "pet",
+      "product": "mayorly",
       "w": 24,
       "h": 24,
       "frames": 1,
@@ -892,6 +928,7 @@
     {
       "id": "pet.tomato.gaming.loop",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -944,6 +981,7 @@
     {
       "id": "pet.tomato.held",
       "class": "pet.anim",
+      "product": "mayorly",
       "w": 24,
       "h": 48,
       "frames": 2,
@@ -990,6 +1028,7 @@
     {
       "id": "pet.tomato.hold",
       "class": "pet",
+      "product": "mayorly",
       "w": 24,
       "h": 24,
       "frames": 1,
@@ -1020,6 +1059,7 @@
     {
       "id": "pet.tomato.hold.loop",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -1072,6 +1112,7 @@
     {
       "id": "pet.tomato.idle",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -1124,6 +1165,7 @@
     {
       "id": "pet.tomato.look",
       "class": "pet.look",
+      "product": "mayorly",
       "w": 24,
       "h": 192,
       "frames": 8,
@@ -1188,6 +1230,7 @@
     {
       "id": "pet.tomato.oops",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -1239,6 +1282,7 @@
     {
       "id": "pet.tomato.ready",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -1291,6 +1335,7 @@
     {
       "id": "pet.tomato.rest",
       "class": "pet",
+      "product": "mayorly",
       "w": 24,
       "h": 24,
       "frames": 1,
@@ -1321,6 +1366,7 @@
     {
       "id": "pet.tomato.rest.loop",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -1373,6 +1419,7 @@
     {
       "id": "pet.tomato.run.down",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -1426,6 +1473,7 @@
     {
       "id": "pet.tomato.run.down_left",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -1479,6 +1527,7 @@
     {
       "id": "pet.tomato.run.down_right",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -1532,6 +1581,7 @@
     {
       "id": "pet.tomato.run.left",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -1584,6 +1634,7 @@
     {
       "id": "pet.tomato.run.right",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -1636,6 +1687,7 @@
     {
       "id": "pet.tomato.run.up",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -1688,6 +1740,7 @@
     {
       "id": "pet.tomato.run.up_left",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -1741,6 +1794,7 @@
     {
       "id": "pet.tomato.run.up_right",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -1794,6 +1848,7 @@
     {
       "id": "pet.tomato.think",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -1846,6 +1901,7 @@
     {
       "id": "pet.tomato.wave",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -1898,6 +1954,7 @@
     {
       "id": "pet.tomato.work",
       "class": "pet.anim",
+      "product": "mayorly",
       "w": 24,
       "h": 48,
       "frames": 2,
@@ -1946,6 +2003,7 @@
     {
       "id": "pet.tomato.work.loop",
       "class": "pet.loop",
+      "product": "mayorly",
       "w": 24,
       "h": 96,
       "frames": 4,
@@ -1998,6 +2056,7 @@
     {
       "id": "prop1x1.mailtray",
       "class": "prop1x1",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -2028,6 +2087,7 @@
     {
       "id": "prop2x2.desk.idle",
       "class": "prop2x2",
+      "product": "mayorly",
       "w": 32,
       "h": 32,
       "frames": 1,
@@ -2058,6 +2118,7 @@
     {
       "id": "prop2x2.desk.working",
       "class": "prop2x2",
+      "product": "mayorly",
       "w": 32,
       "h": 32,
       "frames": 1,
@@ -2083,6 +2144,7 @@
     {
       "id": "prop2x4.bookshelf",
       "class": "prop2x4",
+      "product": "mayorly",
       "w": 32,
       "h": 64,
       "frames": 1,
@@ -2141,6 +2203,7 @@
     {
       "id": "prop3x2.sofa",
       "class": "prop3x2",
+      "product": "mayorly",
       "w": 48,
       "h": 32,
       "frames": 1,
@@ -2174,6 +2237,7 @@
     {
       "id": "prop4x3.ledger.open",
       "class": "prop4x3",
+      "product": "mayorly",
       "w": 64,
       "h": 48,
       "frames": 1,
@@ -2226,6 +2290,7 @@
     {
       "id": "tile.floor.wood",
       "class": "tile",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -2256,6 +2321,7 @@
     {
       "id": "tile.terrain.dirt_path",
       "class": "tile",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -2286,6 +2352,7 @@
     {
       "id": "tile.terrain.grass_a",
       "class": "tile",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -2316,6 +2383,7 @@
     {
       "id": "tile.wall.plaster",
       "class": "tile",
+      "product": "mayorly",
       "w": 16,
       "h": 16,
       "frames": 1,
@@ -2346,6 +2414,7 @@
     {
       "id": "ui9.panel.parchment",
       "class": "ui9",
+      "product": "mayorly",
       "w": 24,
       "h": 24,
       "frames": 1,
@@ -2382,6 +2451,7 @@
     {
       "id": "ui9.panel.wood",
       "class": "ui9",
+      "product": "mayorly",
       "w": 24,
       "h": 24,
       "frames": 1,
@@ -2421,6 +2491,7 @@
       {
         "id": "vt.body",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "alive",
         "at": [
@@ -2463,6 +2534,7 @@
       {
         "id": "vt.eyes.open",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "alive",
         "at": [
@@ -2513,6 +2585,7 @@
       {
         "id": "vt.eyes.shut",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "alive",
         "at": [
@@ -2563,6 +2636,7 @@
       {
         "id": "vt.mouth.rest",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "alive",
         "at": [
@@ -2608,6 +2682,7 @@
       {
         "id": "vt.mouth.ah",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "alive",
         "at": [
@@ -2658,6 +2733,7 @@
       {
         "id": "vt.leaves",
         "class": "vt.part.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "looks",
         "at": [
@@ -2717,6 +2793,7 @@
       {
         "id": "vt.eyes.half",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "looks",
         "at": [
@@ -2767,6 +2844,7 @@
       {
         "id": "vt.brows",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "looks",
         "at": [
@@ -2812,6 +2890,7 @@
       {
         "id": "vt.mouth.mbp",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "speaks",
         "at": [
@@ -2857,6 +2936,7 @@
       {
         "id": "vt.mouth.ee",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "speaks",
         "at": [
@@ -2904,6 +2984,7 @@
       {
         "id": "vt.mouth.eh",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "speaks",
         "at": [
@@ -2951,6 +3032,7 @@
       {
         "id": "vt.mouth.oh",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "speaks",
         "at": [
@@ -3000,6 +3082,7 @@
       {
         "id": "vt.mouth.oo",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "speaks",
         "at": [
@@ -3047,6 +3130,7 @@
       {
         "id": "vt.mouth.fv",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "speaks",
         "at": [
@@ -3094,6 +3178,7 @@
       {
         "id": "vt.mouth.l",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "speaks",
         "at": [
@@ -3142,6 +3227,7 @@
       {
         "id": "vt.eyes.happy",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -3184,6 +3270,7 @@
       {
         "id": "vt.mouth.smile",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -3230,6 +3317,7 @@
       {
         "id": "vt.brows.up",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -3272,6 +3360,7 @@
       {
         "id": "vt.mouth.laugh",
         "class": "vt.part.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -3331,6 +3420,7 @@
       {
         "id": "vt.cheeks.blush",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -3373,6 +3463,7 @@
       {
         "id": "vt.eyes.smug",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -3415,6 +3506,7 @@
       {
         "id": "vt.brows.one",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -3457,6 +3549,7 @@
       {
         "id": "vt.mouth.smirk",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -3503,6 +3596,7 @@
       {
         "id": "vt.mouth.cat",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -3545,6 +3639,7 @@
       {
         "id": "vt.mouth.blep",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -3587,6 +3682,7 @@
       {
         "id": "vt.brows.sad",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -3629,6 +3725,7 @@
       {
         "id": "vt.mouth.frown",
         "class": "vt.part.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -3688,6 +3785,7 @@
       {
         "id": "vt.leaves.droop",
         "class": "vt.part.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -3748,6 +3846,7 @@
       {
         "id": "vt.tears.pool",
         "class": "vt.part.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -3807,6 +3906,7 @@
       {
         "id": "vt.tears.stream",
         "class": "vt.part.3",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -3872,6 +3972,7 @@
       {
         "id": "vt.brows.angry",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -3914,6 +4015,7 @@
       {
         "id": "vt.mouth.grit",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -3956,6 +4058,7 @@
       {
         "id": "vt.mark.vein",
         "class": "vt.part.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -4015,6 +4118,7 @@
       {
         "id": "vt.cheeks.puff",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -4058,6 +4162,7 @@
       {
         "id": "vt.eyes.shock",
         "class": "vt.part.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -4117,6 +4222,7 @@
       {
         "id": "vt.leaves.up",
         "class": "vt.part.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -4177,6 +4283,7 @@
       {
         "id": "vt.mark.exclaim",
         "class": "vt.part.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -4236,6 +4343,7 @@
       {
         "id": "vt.mark.sweat",
         "class": "vt.part.3",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -4301,6 +4409,7 @@
       {
         "id": "vt.tint.pale",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -4343,6 +4452,7 @@
       {
         "id": "vt.tint.gloom",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -4386,6 +4496,7 @@
       {
         "id": "vt.eyes.star",
         "class": "vt.part.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -4445,6 +4556,7 @@
       {
         "id": "vt.mark.sparkle",
         "class": "vt.part.4",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -4516,6 +4628,7 @@
       {
         "id": "vt.eyes.heart",
         "class": "vt.part.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -4575,6 +4688,7 @@
       {
         "id": "vt.mark.hearts",
         "class": "vt.part.4",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -4646,6 +4760,7 @@
       {
         "id": "vt.mark.question",
         "class": "vt.part.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -4705,6 +4820,7 @@
       {
         "id": "vt.eyes.dizzy",
         "class": "vt.part.4",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -4776,6 +4892,7 @@
       {
         "id": "vt.eyes.wince",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -4818,6 +4935,7 @@
       {
         "id": "vt.mouth.yawn",
         "class": "vt.part.3",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -4883,6 +5001,7 @@
       {
         "id": "vt.eyes.asleep",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -4925,6 +5044,7 @@
       {
         "id": "vt.mark.zzz",
         "class": "vt.part.4",
+        "product": "avatar",
         "section": "avatar",
         "level": "feels",
         "at": [
@@ -4996,6 +5116,7 @@
       {
         "id": "vt.mark.dots",
         "class": "vt.part.4",
+        "product": "avatar",
         "section": "avatar",
         "level": "thinks",
         "at": [
@@ -5067,6 +5188,7 @@
       {
         "id": "vt.leaves.spin",
         "class": "vt.part.4",
+        "product": "avatar",
         "section": "avatar",
         "level": "thinks",
         "at": [
@@ -5139,6 +5261,7 @@
       {
         "id": "vt.mark.ear",
         "class": "vt.part.3",
+        "product": "avatar",
         "section": "avatar",
         "level": "thinks",
         "at": [
@@ -5205,6 +5328,7 @@
       {
         "id": "vt.mark.notes",
         "class": "vt.part.4",
+        "product": "avatar",
         "section": "avatar",
         "level": "thinks",
         "at": [
@@ -5276,6 +5400,7 @@
       {
         "id": "vt.eyes.glitch",
         "class": "vt.part.3",
+        "product": "avatar",
         "section": "avatar",
         "level": "thinks",
         "at": [
@@ -5342,6 +5467,7 @@
       {
         "id": "vt.mark.reboot",
         "class": "vt.part.4",
+        "product": "avatar",
         "section": "avatar",
         "level": "thinks",
         "at": [
@@ -5414,6 +5540,7 @@
       {
         "id": "vt.mark.muted",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "thinks",
         "at": [
@@ -5456,6 +5583,7 @@
       {
         "id": "vt.arms",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "hands",
         "at": [
@@ -5501,6 +5629,7 @@
       {
         "id": "vt.arm.wave",
         "class": "vt.part.4",
+        "product": "avatar",
         "section": "avatar",
         "level": "hands",
         "at": [
@@ -5580,6 +5709,7 @@
       {
         "id": "vt.arm.chin",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "hands",
         "at": [
@@ -5622,6 +5752,7 @@
       {
         "id": "vt.arms.up",
         "class": "vt.part.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "hands",
         "at": [
@@ -5681,6 +5812,7 @@
       {
         "id": "vt.arm.point",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "hands",
         "at": [
@@ -5723,6 +5855,7 @@
       {
         "id": "vt.arms.cover",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "hands",
         "at": [
@@ -5765,6 +5898,7 @@
       {
         "id": "vt.arms.heart",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "hands",
         "at": [
@@ -5807,6 +5941,7 @@
       {
         "id": "vt.arms.hold",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "hands",
         "at": [
@@ -5850,6 +5985,7 @@
       {
         "id": "vt.body.breathe",
         "class": "vt.part.4",
+        "product": "avatar",
         "section": "avatar",
         "level": "moves",
         "at": [
@@ -5928,6 +6064,7 @@
       {
         "id": "vt.body.hop",
         "class": "vt.part.4",
+        "product": "avatar",
         "section": "avatar",
         "level": "moves",
         "at": [
@@ -6006,6 +6143,7 @@
       {
         "id": "vt.body.lean",
         "class": "vt.part.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "moves",
         "at": [
@@ -6070,6 +6208,7 @@
       {
         "id": "vt.body.lean.left",
         "class": "vt.part.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "moves",
         "at": [
@@ -6134,6 +6273,7 @@
       {
         "id": "vt.body.nod",
         "class": "vt.part.3",
+        "product": "avatar",
         "section": "avatar",
         "level": "moves",
         "at": [
@@ -6199,6 +6339,7 @@
       {
         "id": "vt.body.hit",
         "class": "vt.part.5",
+        "product": "avatar",
         "section": "avatar",
         "level": "moves",
         "at": [
@@ -6285,6 +6426,7 @@
       {
         "id": "vt.body.flash",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "moves",
         "at": [
@@ -6328,6 +6470,7 @@
       {
         "id": "vt.body.dance",
         "class": "vt.part.4",
+        "product": "avatar",
         "section": "avatar",
         "level": "moves",
         "at": [
@@ -6400,6 +6543,7 @@
       {
         "id": "vt.body.sleep",
         "class": "vt.part.4",
+        "product": "avatar",
         "section": "avatar",
         "level": "moves",
         "at": [
@@ -6479,6 +6623,7 @@
       {
         "id": "vt.body.in",
         "class": "vt.part.5",
+        "product": "avatar",
         "section": "avatar",
         "level": "moves",
         "at": [
@@ -6563,6 +6708,7 @@
       {
         "id": "vt.body.out",
         "class": "vt.part.4",
+        "product": "avatar",
         "section": "avatar",
         "level": "moves",
         "at": [
@@ -6635,6 +6781,7 @@
       {
         "id": "vt.prop.mic",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -6677,6 +6824,7 @@
       {
         "id": "vt.prop.mug",
         "class": "vt.part.3",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -6742,6 +6890,7 @@
       {
         "id": "vt.prop.pad",
         "class": "vt.part.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -6801,6 +6950,7 @@
       {
         "id": "vt.prop.tablet",
         "class": "vt.part.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -6860,6 +7010,7 @@
       {
         "id": "vt.prop.sign",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -6902,6 +7053,7 @@
       {
         "id": "vt.prop.desk",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -6944,6 +7096,7 @@
       {
         "id": "vt.wear.glasses",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -6986,6 +7139,7 @@
       {
         "id": "vt.wear.headset",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -7028,6 +7182,7 @@
       {
         "id": "vt.wear.shades",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -7070,6 +7225,7 @@
       {
         "id": "vt.wear.scarf",
         "class": "vt.part.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -7129,6 +7285,7 @@
       {
         "id": "vt.wear.crown",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -7171,6 +7328,7 @@
       {
         "id": "vt.wear.party",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -7213,6 +7371,7 @@
       {
         "id": "vt.wear.witch",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -7256,6 +7415,7 @@
       {
         "id": "vt.wear.santa",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -7298,6 +7458,7 @@
       {
         "id": "vt.wear.nightcap",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -7341,6 +7502,7 @@
       {
         "id": "vt.throw.can",
         "class": "vt.throw",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -7384,6 +7546,7 @@
       {
         "id": "vt.throw.frog",
         "class": "vt.throw",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -7426,6 +7589,7 @@
       {
         "id": "vt.throw.hammer",
         "class": "vt.throw",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -7468,6 +7632,7 @@
       {
         "id": "vt.throw.pizza",
         "class": "vt.throw",
+        "product": "avatar",
         "section": "avatar",
         "level": "wears",
         "at": [
@@ -7510,6 +7675,7 @@
       {
         "id": "vt.emote.hype",
         "class": "vt.emote",
+        "product": "avatar",
         "section": "avatar",
         "level": "emotes",
         "at": [
@@ -7552,6 +7718,7 @@
       {
         "id": "vt.emote.laugh",
         "class": "vt.emote",
+        "product": "avatar",
         "section": "avatar",
         "level": "emotes",
         "at": [
@@ -7594,6 +7761,7 @@
       {
         "id": "vt.emote.lurk",
         "class": "vt.emote",
+        "product": "avatar",
         "section": "avatar",
         "level": "emotes",
         "at": [
@@ -7636,6 +7804,7 @@
       {
         "id": "vt.emote.wave",
         "class": "vt.emote.4",
+        "product": "avatar",
         "section": "avatar",
         "level": "emotes",
         "at": [
@@ -7707,6 +7876,7 @@
       {
         "id": "vt.emote.love",
         "class": "vt.emote",
+        "product": "avatar",
         "section": "avatar",
         "level": "emotes",
         "at": [
@@ -7749,6 +7919,7 @@
       {
         "id": "vt.emote.cry",
         "class": "vt.emote",
+        "product": "avatar",
         "section": "avatar",
         "level": "emotes",
         "at": [
@@ -7791,6 +7962,7 @@
       {
         "id": "vt.emote.cozy",
         "class": "vt.emote",
+        "product": "avatar",
         "section": "avatar",
         "level": "emotes",
         "at": [
@@ -7834,6 +8006,7 @@
       {
         "id": "vt.emote.smug",
         "class": "vt.emote",
+        "product": "avatar",
         "section": "avatar",
         "level": "emotes",
         "at": [
@@ -7876,6 +8049,7 @@
       {
         "id": "vt.emote.bonk",
         "class": "vt.emote.3",
+        "product": "avatar",
         "section": "avatar",
         "level": "emotes",
         "at": [
@@ -7941,6 +8115,7 @@
       {
         "id": "vt.emote.gg",
         "class": "vt.emote",
+        "product": "avatar",
         "section": "avatar",
         "level": "emotes",
         "at": [
@@ -7983,6 +8158,7 @@
       {
         "id": "vt.emote.panic",
         "class": "vt.emote.2",
+        "product": "avatar",
         "section": "avatar",
         "level": "emotes",
         "at": [
@@ -8042,6 +8218,7 @@
       {
         "id": "vt.emote.sleep",
         "class": "vt.emote",
+        "product": "avatar",
         "section": "avatar",
         "level": "emotes",
         "at": [
@@ -8084,6 +8261,7 @@
       {
         "id": "vt.emote.think",
         "class": "vt.emote",
+        "product": "avatar",
         "section": "avatar",
         "level": "emotes",
         "at": [
@@ -8126,6 +8304,7 @@
       {
         "id": "vt.emote.coin",
         "class": "vt.emote",
+        "product": "avatar",
         "section": "avatar",
         "level": "emotes",
         "at": [
@@ -8168,6 +8347,7 @@
       {
         "id": "vt.badge.01",
         "class": "vt.badge",
+        "product": "avatar",
         "section": "avatar",
         "level": "badges",
         "at": [
@@ -8211,6 +8391,7 @@
       {
         "id": "vt.badge.02",
         "class": "vt.badge",
+        "product": "avatar",
         "section": "avatar",
         "level": "badges",
         "at": [
@@ -8253,6 +8434,7 @@
       {
         "id": "vt.badge.03",
         "class": "vt.badge",
+        "product": "avatar",
         "section": "avatar",
         "level": "badges",
         "at": [
@@ -8295,6 +8477,7 @@
       {
         "id": "vt.badge.06",
         "class": "vt.badge",
+        "product": "avatar",
         "section": "avatar",
         "level": "badges",
         "at": [
@@ -8337,6 +8520,7 @@
       {
         "id": "vt.badge.09",
         "class": "vt.badge",
+        "product": "avatar",
         "section": "avatar",
         "level": "badges",
         "at": [
@@ -8380,6 +8564,7 @@
       {
         "id": "vt.badge.12",
         "class": "vt.badge",
+        "product": "avatar",
         "section": "avatar",
         "level": "badges",
         "at": [
@@ -8422,6 +8607,7 @@
       {
         "id": "vt.badge.18",
         "class": "vt.badge",
+        "product": "avatar",
         "section": "avatar",
         "level": "badges",
         "at": [
@@ -8465,6 +8651,7 @@
       {
         "id": "vt.badge.24",
         "class": "vt.badge",
+        "product": "avatar",
         "section": "avatar",
         "level": "badges",
         "at": [
@@ -8507,6 +8694,7 @@
       {
         "id": "vt.badge.36",
         "class": "vt.badge",
+        "product": "avatar",
         "section": "avatar",
         "level": "badges",
         "at": [
@@ -8549,6 +8737,7 @@
       {
         "id": "vt.badge.bits.1",
         "class": "vt.badge",
+        "product": "avatar",
         "section": "avatar",
         "level": "badges",
         "at": [
@@ -8591,6 +8780,7 @@
       {
         "id": "vt.badge.bits.100",
         "class": "vt.badge",
+        "product": "avatar",
         "section": "avatar",
         "level": "badges",
         "at": [
@@ -8634,6 +8824,7 @@
       {
         "id": "vt.badge.bits.1000",
         "class": "vt.badge",
+        "product": "avatar",
         "section": "avatar",
         "level": "badges",
         "at": [
@@ -8676,6 +8867,7 @@
       {
         "id": "vt.badge.bits.5000",
         "class": "vt.badge",
+        "product": "avatar",
         "section": "avatar",
         "level": "badges",
         "at": [
@@ -8718,6 +8910,7 @@
       {
         "id": "vt.stream.picture",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "stream",
         "at": [
@@ -8760,6 +8953,7 @@
       {
         "id": "vt.stream.room",
         "class": "vt.scene",
+        "product": "avatar",
         "section": "avatar",
         "level": "stream",
         "at": [
@@ -8802,6 +8996,7 @@
       {
         "id": "vt.stream.soon",
         "class": "vt.scene",
+        "product": "avatar",
         "section": "avatar",
         "level": "stream",
         "at": [
@@ -8844,6 +9039,7 @@
       {
         "id": "vt.stream.back",
         "class": "vt.scene",
+        "product": "avatar",
         "section": "avatar",
         "level": "stream",
         "at": [
@@ -8886,6 +9082,7 @@
       {
         "id": "vt.stream.end",
         "class": "vt.scene",
+        "product": "avatar",
         "section": "avatar",
         "level": "stream",
         "at": [
@@ -8928,6 +9125,7 @@
       {
         "id": "vt.stream.offline",
         "class": "vt.scene",
+        "product": "avatar",
         "section": "avatar",
         "level": "stream",
         "at": [
@@ -8970,6 +9168,7 @@
       {
         "id": "vt.stream.frame",
         "class": "vt.overlay",
+        "product": "avatar",
         "section": "avatar",
         "level": "stream",
         "at": [
@@ -9013,6 +9212,7 @@
       {
         "id": "vt.stream.alert",
         "class": "vt.part",
+        "product": "avatar",
         "section": "avatar",
         "level": "stream",
         "at": [
@@ -9055,6 +9255,7 @@
       {
         "id": "vt.stream.banner",
         "class": "vt.banner",
+        "product": "avatar",
         "section": "avatar",
         "level": "stream",
         "at": [
@@ -9097,6 +9298,7 @@
       {
         "id": "vt.panel.about",
         "class": "vt.panel",
+        "product": "avatar",
         "section": "avatar",
         "level": "stream",
         "at": [
@@ -9139,6 +9341,7 @@
       {
         "id": "vt.panel.rules",
         "class": "vt.panel",
+        "product": "avatar",
         "section": "avatar",
         "level": "stream",
         "at": [
@@ -9181,6 +9384,7 @@
       {
         "id": "vt.panel.times",
         "class": "vt.panel",
+        "product": "avatar",
         "section": "avatar",
         "level": "stream",
         "at": [
@@ -9223,6 +9427,7 @@
       {
         "id": "vt.panel.links",
         "class": "vt.panel",
+        "product": "avatar",
         "section": "avatar",
         "level": "stream",
         "at": [
@@ -9266,6 +9471,7 @@
       {
         "id": "vt.panel.thanks",
         "class": "vt.panel",
+        "product": "avatar",
         "section": "avatar",
         "level": "stream",
         "at": [
@@ -9308,6 +9514,7 @@
       {
         "id": "vt.stream.wipe",
         "class": "vt.wipe",
+        "product": "avatar",
         "section": "avatar",
         "level": "stream",
         "at": [

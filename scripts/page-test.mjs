@@ -7,14 +7,19 @@ import { createServer } from 'node:http';
 import { dirname, join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
-import { slotStates } from '../lib/deskstate.mjs';
+import { deskStates, productNames, slotStates } from '../lib/deskstate.mjs';
 import { chromePath } from '../lib/headless.mjs';
 import { example } from '../desk/examples.js';
 import { esc, framesHtml } from '../desk/panes.js';
 import { fromDesk, fromGitHub } from '../desk/source.js';
 
 process.chdir(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
-const main = { slots: await slotStates(), avatar: { slots: await slotStates('avatar') } };
+const main = { products: productNames, slots: await deskStates(), avatar: { slots: await slotStates('avatar') } };
+// A drawing another product asked for, whatever is really asked for just now.
+const asked = 'tomato.test-hands';
+main.slots.push({ ...main.slots.find(s => s.phase === 'todo' && !s.strip && !s.letters), id: asked, class: null, product: 'tomato', ticket: true, tool: 'aseprite',
+  brief: 'Two hands, open and shut.', done: 'Both read at 1x.', asked: { by: 'hq', on: '2027-01-02', name: 'HQ' }, use: '', like: null, base: null, sketch: false, sketchNote: null,
+  blocks: 'later', w: 32, h: 64, frames: 2, strip: true, framed: { dir: `work/${asked}`, file: `work/${asked}/${asked}.aseprite`, fps: 2.9, ms: [400, 300], poses: ['open', 'shut'], turns: false } });
 const all = data => [...data.slots, ...data.avatar.slots];
 const heads = {
   main: { sha: 'a'.repeat(40), date: new Date(Date.now() - 5 * 3600000).toISOString() },
@@ -32,6 +37,8 @@ const local = structuredClone(wip);
 Object.assign(local, {
   codex: ['stand-in'], stock: false, aseprite: true, app: true,
   font: { have: '', missing: '', at: 1 }, sync: { state: 'off' },
+  desk: { hash: 'a', commit: 'abc1234', date: '2027-01-01T12:00:00Z', newer: { commit: 'def5678', date: '2027-01-02T12:00:00Z' }, update: true },
+  today: { slots: [{ id: asked, number: 2, skill: 'Hands', tip: 'A mitten first.', check: 'Told apart at 1x.' }, { id: 'vt.leaves', number: 3, skill: 'Leaves', tip: null, check: null }], problem: 'Today\'s list names nobody, which this desk does not have.' },
 });
 const twice = 'pet.tomato.work', moving = 'pet.tomato.held', late = 'pet.tomato.ready';
 for (const s of all(local)) {
@@ -66,7 +73,8 @@ function checkHtml(html, s, github) {
     if (!turns) assert.ok(body.includes(`>${times[i]} ms<`), where + ' time');
     const own = body.indexOf('class="frame checker"');
     assert.ok(own >= 0, where + ' drawing');
-    if (!github || !pet) {
+    // A ticket says in words what is needed.
+    if (!s.ticket && (!github || !pet)) {
       const sample = body.slice(0, own);
       assert.match(sample, /class="sample"/, where + ' example above drawing');
       assert.match(sample, pet ? /\.\/codex\/stand-in\.webp/ : /class="emoji"|class="cells"|<img |class="ex is-own"/, where);
@@ -223,6 +231,26 @@ function probe(github, slot, sha) {
         check(!$('#detail [data-act="done"]') && !$('.row[data-id="pet.tomato.work"] [data-act="done"]'), 'Mark done while two versions stand');
         key('d');
         $('.ask [data-keep="frames"]').click();
+      } else if (m.check === 'asked') {
+        const row = $('.row[data-id="tomato.test-hands"]'), group = row.closest('.group').querySelector('h2').innerText.replace(/\s+/g, ' ').toLowerCase();
+        check(group === (github ? 'the tomato 1' : 'first today 2'), 'its group: ' + group);
+        check(github === !document.querySelector('.list-note') && github === !text('#list').includes('Lesson'), 'the line about the list');
+        row.click();
+        const detail = text('#detail');
+        for (const words of ['Two hands, open and shut.', 'Both read at 1x.', 'Asked for by HQ on January 2', 'The tomato', '32x32, 2 frames']) check(detail.includes(words), 'the ticket says ' + words);
+        check(!detail.includes('null') && !text('#list').includes('null'), 'a class it has not');
+        check(detail.includes('A mitten first.') === !github, 'the tip');
+        check([...document.querySelectorAll('#detail .pose')].map(el => el.innerText).join() === 'open,shut', 'its frames');
+        layout(innerWidth);
+        if (github) check(text('#tally').includes('to draw today') && !visible($('#update')), 'the usual count');
+        else {
+          check(/^2\s*first today/i.test(text('#tally')), 'the count ' + text('#tally'));
+          check(text('#version').startsWith('version abc1234') && visible($('#update')), 'the version and the newer one');
+          $('#update').click();
+          $('.row[data-id="vt.leaves"]').click();
+          check(text('.d-head h2') === 'vt.leaves' && $('[data-place="avatar"]').getAttribute('aria-pressed') === 'true', 'one of the avatar\'s leads there');
+          $('[data-place="app"]').click();
+        }
       } else if (m.check === 'times') {
         $('.row[data-id="pet.tomato.ready"]').click();
         $('.times').scrollIntoView({ block: 'center' });
@@ -319,6 +347,12 @@ async function host(site, desk, heads, id) {
         send({ type: 'act', verb: 'start', id });
         await test('toast', { expect: 'one timeline' });
       }
+      await test('asked');
+      if (!github) {
+        await test('toast', { expect: 'The newer desk is starting' });
+        frame.width = 1360;
+        frame.getBoundingClientRect();
+      }
       await test('coin');
       if (!github) {
         await test('toast', { expect: 'Agree to load' });
@@ -403,6 +437,7 @@ async function serve() {
       return send('application/json', JSON.stringify({ opened: true, frames: 4, one: path.endsWith(id) || path.endsWith(moving) }));
     }
     if (!published && path.startsWith('/version/' + twice + '/') && /\/(file|frames)\.png$/.test(path)) return send('image/png', png);
+    if (!published && path === '/api/update' && req.method === 'POST' && req.headers['x-art-desk'] === '1') return send('application/json', '{"updating":true}');
     if (!published && path === '/api/times/' + late && req.method === 'POST' && req.headers['x-art-desk'] === '1') return send('application/json', '{"times":true}');
     if (!published && path === '/api/keep/' + twice + '/frames/1000.5-2000' && req.method === 'POST' && req.headers['x-art-desk'] === '1') return send('application/json', '{"kept":"frames"}');
     errors.push('unexpected request ' + path);
@@ -419,7 +454,7 @@ async function serve() {
       assert.ok(firstLocal > 0);
       assert.ok(!requests.slice(0, firstLocal).some(p => p.includes('codex/')), 'GitHub requested Codex');
       assert.ok(requests.includes('/codex/stand-in.webp'), 'desk did not load its example');
-      assert.deepEqual(requests.filter(p => p.startsWith('/api/')), ['/api/start/' + id, '/api/start/icon.coin.spin',
+      assert.deepEqual(requests.filter(p => p.startsWith('/api/')), ['/api/start/' + id, '/api/update', '/api/start/icon.coin.spin',
         ...Array(3).fill('/api/start/' + moving), '/api/times/' + late, ...Array(2).fill('/api/keep/' + twice + '/frames/1000.5-2000')]);
     },
     close() {

@@ -1,5 +1,5 @@
 // The same lists, stages and drawing panes for both sources.
-import { action, connect, embedded, keep, picked, setTimes, store, versionUrl } from './source.js';
+import { action, connect, embedded, keep, picked, setTimes, store, update as takeNewer, versionUrl } from './source.js';
 import { setup, mark, starting } from './setup.js';
 import { createStage } from './alive.js';
 import { example, lettersExample, turnExamples } from './examples.js';
@@ -26,21 +26,36 @@ const PHASE = {
   done: ['done', 'done'],
 };
 
+/** The drawings somebody on this computer put first, three at most, out of either tab (lib/today.mjs). */
+const firstToday = () => (data.today?.slots ?? []).flatMap((t) => {
+  const s = data.slots.find((x) => x.id === t.id) ?? data.avatar.slots.find((x) => x.id === t.id);
+  return s ? [s] : [];
+});
+const lessonOf = (s) => data.today?.slots.find((t) => t.id === s.id) ?? null;
+const productName = (s) => state.products?.[s.product] ?? data.products?.[s.product] ?? '';
+
 /** The slots in the order the page lists them, in their groups. */
-function groups(slots) {
+function groups(all) {
+  const first = firstToday();
+  const slots = all.filter((s) => !first.includes(s));
   const by = (f) => slots.filter(f);
   const now = by((s) => s.phase === 'blank' || s.phase === 'drawing' || s.phase === 'passing')
     .sort((a, b) => (b.id === state.working) - (a.id === state.working) || b.modified - a.modified);
   const rank = (a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9) || (a.order ?? 999) - (b.order ?? 999) || a.id.localeCompare(b.id);
-  const next = by((s) => s.phase === 'todo' && s.blocks === 'today').sort(rank);
+  const next = by((s) => s.phase === 'todo' && s.blocks === 'today' && !s.ticket).sort(rank);
+  // What the other products asked for, each under its own name, the oldest first.
+  const asked = Object.entries(data.products ?? {}).map(([id, title]) => ({ key: `for-${id}`, title, numbered: false,
+    rows: by((s) => s.ticket && s.phase === 'todo' && s.product === id).sort((a, b) => a.asked.on.localeCompare(b.asked.on) || a.id.localeCompare(b.id)) }));
   const pet = next.filter((s) => s.id.startsWith('pet.')), font = next.filter((s) => s.id.startsWith('font.'));
-  const later = by((s) => s.phase === 'todo' && s.blocks !== 'today').sort(rank);
+  const later = by((s) => s.phase === 'todo' && s.blocks !== 'today' && !s.ticket).sort(rank);
   const done = by((s) => s.phase === 'done').sort((a, b) => a.id.localeCompare(b.id));
   return [
+    { key: 'first', title: 'First today', rows: first, numbered: true },
     { key: 'now', title: 'Drawing now', rows: now, numbered: false },
     { key: 'pet', title: 'Your tomato, moving', rows: pet, numbered: true },
     { key: 'font', title: 'Your font', rows: font, numbered: true },
     { key: 'next', title: 'Icons and the rest', rows: next.filter((s) => !pet.includes(s) && !font.includes(s)), numbered: true },
+    ...asked,
     { key: 'later', title: 'Later', rows: later, numbered: false },
     { key: 'done', title: 'Done', rows: done, numbered: false, fold: true },
   ].filter((g) => g.rows.length);
@@ -94,14 +109,20 @@ function primary(s) {
 }
 
 // The avatar opens on a single canvas. App strips still show their full PNG size.
-const dimensions = s => `${s.w}x${avatar ? s.h / s.frames : s.h}`;
+const dimensions = s => `${s.w}x${s.section === 'avatar' || s.ticket ? s.h / s.frames : s.h}`;
+const kind = s => `${s.class ? `${esc(s.class)} ` : ''}${dimensions(s)}${s.frames > 1 ? `, ${s.frames} frames` : ''}`;
+// Mayorly's are most of them, so only another product's drawing says whose it is.
+const whose = s => avatar || s.product === 'mayorly' || !productName(s) ? '' : `<span class="chip">${esc(productName(s))}</span>`;
 
 function rowHtml(s, n) {
   const [label, cls] = PHASE[s.phase];
   const face = { 'font.upper': 'AB', 'font.lower': 'ab', 'font.digits': '25', 'font.marks': '&!' }[s.id];
+  // One of the avatar's can be first today: its row leads to the other tab.
+  const there = !avatar && s.section === 'avatar';
+  const lesson = !avatar && lessonOf(s);
   const ex = s.phase === 'todo' ? example(s, state, still) : null;
   const size = `<span class="none">${dimensions(s)}</span>`;
-  const thumb = avatar && (ex?.one || (!ex && s.w > 72)) ? size
+  const thumb = (avatar || there || s.ticket) && (ex?.one || (!ex && s.w > 72)) ? size
     : ex?.all ? `<div class="thumb-ex">${ex.all(66)}</div>`
     : face && state.font && s.art && s.phase !== 'blank' ? `<span class="yours-thumb">${face}</span>`
     : s.letters ? `<span class="none">${s.letters.total}<br>letters</span>`
@@ -112,15 +133,17 @@ function rowHtml(s, n) {
   const going = s.letters && s.phase === 'drawing';
   const bad = going ? `${s.letters.drawn} of ${s.letters.total} letters` : s.phase === 'drawing' && s.checks ? `${s.checks.blocking.length} to fix` : label;
   return `
-    <div class="row ${s.id === sel ? 'sel' : ''}" data-id="${esc(s.id)}" role="button" tabindex="-1">
+    <div class="row ${s.id === sel ? 'sel' : ''} ${s.ticket ? 'is-ticket' : ''} ${there ? 'is-there' : ''}" data-id="${esc(s.id)}" role="button" tabindex="-1">
       <div class="thumb">${thumb}</div>
       <div class="row-main">
         <div class="row-id">${n ? `<span class="n">${n}</span>` : ''}${esc(s.id)}</div>
-        <div class="row-use">${esc(s.use)}</div>
+        <div class="row-use">${esc(s.ticket ? s.brief : s.use)}</div>
+        ${lesson?.skill ? `<div class="row-lesson">${lesson.number ? `Lesson ${lesson.number}: ` : ''}${esc(lesson.skill)}</div>` : ''}
         <div class="row-meta">
           ${s.id === state.working ? '<span class="chip working">on your desk</span>' : ''}
           <span class="chip ${s.error || s.conflict ? 'bad' : going ? 'blank' : cls}">${s.error ? 'check file' : s.conflict ? 'two versions' : esc(bad)}</span>
-          <span class="chip">${esc(s.class)} ${dimensions(s)}${s.frames > 1 ? `, ${s.frames} frames` : ''}</span>
+          ${whose(s)}
+          <span class="chip">${kind(s)}</span>
           ${s.framed ? '<span class="chip">frame by frame</span>' : ''}
           ${s.wip ? '<span class="chip drawing">in progress</span>' : ''}
           ${s.inApp === false ? '<span class="chip">not in the app yet</span>' : s.inApp ? '<span class="chip done">in the app</span>' : ''}
@@ -133,7 +156,8 @@ function rowHtml(s, n) {
 function renderList() {
   if (avatar) return renderLevels($('list'), state.slots, state.working, rowHtml);
   const gs = groups(state.slots);
-  $('list').innerHTML = gs.map((g) => {
+  const note = data.today?.problem ? `<p class="list-note" role="status">${esc(data.today.problem)}</p>` : '';
+  $('list').innerHTML = note + gs.map((g) => {
     const rows = g.rows.map((s, i) => rowHtml(s, g.numbered ? i + 1 : 0)).join('');
     const head = `<h2>${g.title} <span>${g.rows.length}</span></h2>`;
     return g.fold
@@ -143,6 +167,17 @@ function renderList() {
   const fold = $('list').querySelector('details.group');
   fold?.addEventListener('toggle', () => { doneOpen = fold.open; store.set('desk.doneOpen', doneOpen ? '1' : '0'); });
 }
+
+/** What to try this time and how to see that it worked, for a drawing that is first today. */
+const lessonHtml = (t) => t && (t.skill || t.tip || t.check) ? `
+  <div class="d-section lesson"><h3>${t.number ? `Lesson ${t.number}` : 'First today'}</h3>
+    ${t.skill ? `<p>${esc(t.skill)}</p>` : ''}${t.tip ? `<p><b>Tip</b> ${esc(t.tip)}</p>` : ''}${t.check ? `<p><b>Check</b> ${esc(t.check)}</p>` : ''}</div>` : '';
+
+/** A drawing somebody asked for: what is needed, when it is good, and who asked. */
+const ticketHtml = (s) => `
+  <div class="d-section"><h3>What is needed</h3><p>${esc(s.brief)}</p></div>
+  <div class="d-section"><h3>Done when</h3><p>${esc(s.done)}</p></div>
+  <div class="d-section"><h3>For</h3><p>${esc(productName(s))}. Asked for by ${esc(s.asked.name)} on ${new Date(`${s.asked.on}T12:00`).toLocaleDateString([], { month: 'long', day: 'numeric' })}.</p></div>`;
 
 /** Said once, before a drawing made as numbered frames gets its one file (the desk holds the first press back). */
 let first = null;
@@ -219,7 +254,8 @@ function renderDetail() {
         <div class="chips">
           <span class="chip ${s.letters && s.phase === 'drawing' ? 'blank' : cls}">${esc(s.letters && s.phase === 'drawing' ? `${s.letters.drawn} of ${s.letters.total} letters` : label)}</span>
           ${s.conflict ? '<span class="chip bad">two versions</span>' : ''}
-          <span class="chip">${esc(s.class)} ${dimensions(s)}${s.frames > 1 ? `, ${s.frames} frames` : ''}</span>
+          ${whose(s)}
+          <span class="chip">${kind(s)}</span>
           <span class="chip">up to ${s.colors} colours</span>
           ${s.wip ? '<span class="chip drawing">in progress</span>' : ''}
           ${s.inApp === false ? '<span class="chip">not in the app yet</span>' : s.inApp ? '<span class="chip done">in the app</span>' : ''}
@@ -228,6 +264,8 @@ function renderDetail() {
       <div class="d-actions">${actions}</div>
     </div>
     ${s.conflict ? conflictHtml(s, box) : first === s.id ? firstHtml(s) : ''}
+    ${s.ticket ? ticketHtml(s) : ''}
+    ${avatar ? '' : lessonHtml(lessonOf(s))}
     ${avatar ? `<div class="d-section"><h3>The brief</h3><p>${esc(s.brief)}</p></div>` : ''}
     <div class="stage ${avatar && (s.w > 128 || (s.like?.pet && box < 192)) ? 'one' : sketch || beside || s.id.startsWith('font.') ? '' : 'one'}">
       <div class="pane">
@@ -245,9 +283,9 @@ function renderDetail() {
     ${framed}
     ${s.letters ? sheetHtml(s) : ''}
     ${state.font && s.id.startsWith('font.') ? wordsHtml() : ''}
-    <div class="d-section"><h3>Where it shows</h3><p>${esc(s.use)}</p></div>
+    ${s.ticket ? '' : `<div class="d-section"><h3>Where it shows</h3><p>${esc(s.use)}</p></div>`}
     ${s.base ? `<div class="d-section"><h3>Starts from</h3><p>${esc(s.base)}, your drawing, placed on every new canvas where it sits in this one, so you draw over it.</p></div>` : ''}
-    ${avatar ? '' : `<div class="d-section"><h3>The brief</h3><p>${esc(s.brief)}</p></div>`}
+    ${avatar || s.ticket ? '' : `<div class="d-section"><h3>The brief</h3><p>${esc(s.brief)}</p></div>`}
     ${s.sketchNote ? `<div class="d-section"><h3>About the sketch</h3><p>${esc(s.sketchNote)}</p></div>` : ''}
     ${bays}
     <div class="d-section"><h3>Checks</h3>${checksHtml(s)}</div>`;
@@ -261,10 +299,24 @@ function renderTop() {
   const today = n((s) => s.phase !== 'done' && s.blocks === 'today');
   const later = n((s) => s.phase !== 'done' && s.blocks !== 'today');
   const done = n((s) => s.phase === 'done');
-  $('tally').innerHTML = avatar ? tally(state.slots) : `<span class="today"><b>${today}</b>to draw today</span><span><b>${later}</b>later</span><span><b>${done}</b>done</span>`;
+  const first = firstToday().filter((s) => s.phase !== 'done').length;
+  // With a list for today the rest can wait, and the count says so.
+  const counts = data.today?.slots.length ? [[first, 'first today'], [today + later - firstToday().filter((s) => s.phase !== 'done' && s.section !== 'avatar').length, 'later']] : [[today, 'to draw today'], [later, 'later']];
+  $('tally').innerHTML = avatar ? tally(state.slots) : `${counts.map(([k, what], i) => `<span${i ? '' : ' class="today"'}><b>${k}</b>${what}</span>`).join('')}<span><b>${done}</b>done</span>`;
   $('app').hidden = avatar && !embedded;
   for (const tab of document.querySelectorAll('[data-place]')) tab.setAttribute('aria-pressed', (tab.dataset.place === 'avatar') === avatar);
   if ($('local').hidden) return;
+  const { desk } = state;
+  const day = (d) => new Date(d).toLocaleDateString([], { month: 'short', day: 'numeric' });
+  if (desk?.commit) {
+    $('version').textContent = `version ${desk.commit}, ${day(desk.date)}`;
+    $('version').title = 'The program this desk runs';
+  }
+  $('update').hidden = !desk?.newer;
+  if (desk?.newer) {
+    $('update').textContent = `Newer desk of ${day(desk.newer.date ?? Date.now())} here: take it`;
+    $('update').title = 'Starts the desk again with it, in a few seconds. Your drawings and Aseprite stay as they are.';
+  }
   $('aseprite').textContent = state.aseprite ? 'Aseprite found' : 'Aseprite not found';
   $('aseprite').classList.toggle('off', !state.aseprite);
   $('app').textContent = state.app ? 'Copying into the app' : 'Not copying into the app';
@@ -279,6 +331,16 @@ function renderTop() {
   $('sync').classList.toggle('off', !sy || sy.state === 'off' || sy.state === 'error');
   $('sync').disabled = !sy?.on;
 }
+
+$('update').addEventListener('click', async () => {
+  try {
+    const res = await takeNewer();
+    const body = await res.json();
+    toast(res.ok ? 'The newer desk is starting. This page comes back by itself.' : body.error, !res.ok);
+  } catch {
+    toast('The desk is not answering.', true);
+  }
+});
 
 $('sync').addEventListener('click', async () => {
   toast('Syncing with GitHub');
@@ -317,7 +379,7 @@ function render(initial = false) {
   else stage.update(state.slots);
   void loadFont();
   if (!state.slots.some((s) => s.id === sel)) {
-    const first = avatar ? firstSlot(state.slots) : groups(state.slots)[0]?.rows[0];
+    const first = avatar ? firstSlot(state.slots) : groups(state.slots).flatMap((g) => g.rows).find((s) => s.section !== 'avatar');
     sel = state.working ?? first?.id ?? null;
   }
   if (initial && avatar) studio.select(sel);
@@ -383,7 +445,8 @@ async function act(verb, id) {
     }
     first = null;
     if (!res.ok) return toast(body.error ?? 'That did not work.', true);
-    if (verb === 'start' && body.one === true) toast(`Opening ${id} in Aseprite with every frame on one timeline. Save with ${SAVE}.`);
+    if (body.replaced) toast('A newer picture came from another computer and is in the file now. If it was open in Aseprite, close its tab and open it again from here.');
+    else if (verb === 'start' && body.one === true) toast(`Opening ${id} in Aseprite with every frame on one timeline. Save with ${SAVE}.`);
     else if (body.layered) toast(`Opening ${id}. Draw on “draw here” and save with ${SAVE}.`);
     else if (verb === 'start' && body.frames) toast(`${id}: opening frame-1.png in Aseprite. Agree to load the ${body.frames} frames as an animation${body.split ? ' (the strip was newer, so the frames were made from it again)' : ''}`);
     else if (verb === 'start') toast(body.created ? `${id}: a fresh canvas, opening in Aseprite` : `${id}: opening in Aseprite`);
@@ -397,8 +460,12 @@ async function act(verb, id) {
 
 $('list').addEventListener('click', (e) => {
   const btn = e.target.closest('[data-act]');
-  if (btn) { e.stopPropagation(); pick(btn.dataset.id); return void act(btn.dataset.act, btn.dataset.id); }
+  if (btn) {
+    e.stopPropagation();
+    if (btn.closest('.is-there')) changePlace(true, btn.dataset.id);
+    pick(btn.dataset.id); return void act(btn.dataset.act, btn.dataset.id); }
   const row = e.target.closest('.row');
+  if (row?.matches('.is-there')) return changePlace(true, row.dataset.id);
   if (row) pick(row.dataset.id);
 });
 $('detail').addEventListener('input', (e) => {
@@ -441,7 +508,7 @@ document.addEventListener('keydown', (e) => {
   if (!state || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, textarea')) return;
   if (e.key === '1' || e.key === '2') return changePlace(e.key === '2');
   if (e.key === 'Enter' && e.target.closest?.('button, summary, a')) return;
-  const ids = [...document.querySelectorAll('.row')].filter((r) => avatar || r.offsetParent).map((r) => r.dataset.id);
+  const ids = [...document.querySelectorAll('.row:not(.is-there)')].filter((r) => avatar || r.offsetParent).map((r) => r.dataset.id);
   const i = ids.indexOf(sel);
   const s = state.slots.find((x) => x.id === sel);
   if (e.key === 'j' || e.key === 'ArrowDown') pick(ids[Math.min(ids.length - 1, i + 1)] ?? ids[0], true);
@@ -473,6 +540,8 @@ function select(place, id, verb) {
 
 function update(snapshot) {
   const initial = !data;
+  // The desk was started again with a newer program: this page is of the old one.
+  if (data?.desk?.hash && snapshot.desk?.hash && data.desk.hash !== snapshot.desk.hash) return location.reload();
   data = snapshot;
   if (initial) store.set('desk.place', avatar ? 'avatar' : 'app');
   render(initial);

@@ -8,7 +8,7 @@ name: site
 on:
   push:
     branches: [main]
-    paths: ['desk/**', 'lib/**', 'scripts/**', 'slots/**', 'classes.json', '.github/workflows/site.yml']
+    paths: ['desk/**', 'lib/**', 'scripts/**', 'slots/**', 'tickets/**', 'classes.json', '.github/workflows/site.yml']
   schedule:
     - cron: '17 13 * * *'
   workflow_dispatch:

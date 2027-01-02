@@ -11,14 +11,15 @@
   <header class="top">
     <div class="brand">
       <h1>Art desk</h1>
-      <span class="dim">mayorly-assets</span>
+      <span class="dim" id="version">mayorly-assets</span>
     </div>
     <nav class="places" aria-label="Sections">
-      <button data-place="app" aria-keyshortcuts="1">The app</button>
+      <button data-place="app" aria-keyshortcuts="1">Drawings</button>
       <button data-place="avatar" aria-keyshortcuts="2">VTuber avatar</button>
     </nav>
     <div class="tally" id="tally"></div>
     <div class="status" id="local" hidden>
+      <button class="pill newer" id="update" type="button" hidden></button>
       <span class="pill" id="aseprite"></span>
       <span class="pill" id="app"></span>
       <button class="pill" id="sync" type="button"></button>

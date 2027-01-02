@@ -1,20 +1,19 @@
 // Open one timed animation and keep its strip up to date without the desk.
 // npm run frames -- pet.tomato.work [--no-open]
-import { existsSync, readFileSync } from 'node:fs';
 import { prepareAvatar, saveAvatar, watchAvatar } from '../lib/avatar-work.mjs';
 import { isFramed } from '../lib/frames.mjs';
 import { prepareStrip, watchFrames } from '../lib/strip-work.mjs';
 import { openAseprite } from '../lib/open.mjs';
+import { findSlot } from '../lib/tickets.mjs';
 
 const id = process.argv[2];
 const noOpen = process.argv.includes('--no-open');
-if (!id || !/^[\w.-]+$/.test(id) || !existsSync(`slots/${id}.json`)) {
+const found = id ? findSlot(id) : null;
+if (!found) {
   console.error(`usage: npm run frames -- <slot id>   (no slot "${id ?? ''}")`);
   process.exit(1);
 }
-const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
-const slot = JSON.parse(readFileSync(`slots/${id}.json`, 'utf8'));
-const cls = classes[slot.class];
+const { slot, cls } = found;
 const strip = `art/${id}@1x.png`;
 const log = (m) => console.log(`${new Date().toTimeString().slice(0, 8)}  ${m}`);
 const avatar = slot.section === 'avatar';

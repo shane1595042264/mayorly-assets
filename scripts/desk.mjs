@@ -26,7 +26,7 @@
  * Node standard library only, like the rest of this repo. It listens on this computer alone.
  */
 import { createServer } from 'node:http';
-import { appendFileSync, existsSync, readFileSync, statSync, truncateSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync, truncateSync, watchFile, writeFileSync } from 'node:fs';
 import { execFile, spawn } from 'node:child_process';
 import { hostname } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -43,11 +43,14 @@ import { aseFile, observe, palette, put, strip, time as savedAt } from '../lib/w
 import { setTimes } from '../lib/ase.mjs';
 import { readSlots } from '../lib/queue.mjs';
 import { prepareAvatar, saveAvatar, watchDocuments } from '../lib/avatar-work.mjs';
-import { slotStates } from '../lib/deskstate.mjs';
+import { deskStates, productNames, slotStates } from '../lib/deskstate.mjs';
+import { changeSlot, findSlot } from '../lib/tickets.mjs';
 import { createSync } from '../lib/sync.mjs';
 import { findAseprite, openAseprite, openFile } from '../lib/open.mjs';
 import { renderSketch } from '../lib/sketch.mjs';
-import { programVersion } from '../lib/version.mjs';
+import { programHash, programVersion } from '../lib/version.mjs';
+import { appOf, startAfter } from '../lib/restart.mjs';
+import { readToday, todayFile } from '../lib/today.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(root);
@@ -81,8 +84,18 @@ const ORIGINS = new Set(['https://shanejli.com', 'https://www.shanejli.com', ...
 const HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
 const sync = args.includes('--no-sync') ? null : createSync({ root, log, onChange: () => refresh(60) });
 
-/** The program this desk runs, whatever a pull has brought to the disk since. */
+/** The program this desk runs, whatever a pull has brought to the disk since, and the app that started it. */
 const version = await programVersion();
+const artDesk = process.platform === 'darwin' ? appOf(process.pid) : null;
+let newest = version;
+async function deskVersion() {
+  // Half a pull may be on the disk: the next look has the whole of it.
+  try { if (programHash() !== newest.hash) newest = await programVersion(); } catch { /* as it was */ }
+  const newer = newest.hash === version.hash ? null : { commit: newest.commit, date: newest.date };
+  return { ...version, newer, update: !!artDesk };
+}
+/** The drawings to do first, which somebody keeps in a file on this computer (lib/today.mjs). */
+const TODAY = todayFile();
 
 /** The slot being drawn (the last one started or opened here), and the last save of each file. */
 let working = null, avatarWorking = null;
@@ -100,12 +113,11 @@ const same = (a, b) => existsSync(a) && existsSync(b) && readFileSync(a).equals(
 
 /** Every slot as the page shows it (lib/deskstate.mjs), with what only this computer knows. */
 async function snapshot() {
-  const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
   const local = (s) => {
     const file = `art/${s.id}@1x.png`;
     const has = existsSync(file);
     const doc = documents.get(s.id);
-    const extra = s.section ? doc?.extra ?? [] : s.framed && [...(doc?.extra ?? []), ...extraFrames(s.id, classes[s.class])];
+    const extra = s.section ? doc?.extra ?? [] : s.framed && [...(doc?.extra ?? []), ...extraFrames(s.id, { frames: s.frames })];
     return {
       ...s,
       // Any frame beyond the class's, sitting in work/ and left out of the strip.
@@ -117,14 +129,15 @@ async function snapshot() {
       conflict: doc?.conflict,
       mtime: has ? Math.round(statSync(file).mtimeMs) : 0,
       saved: saved.get(s.id) ?? null,
-      inApp: !s.section && withApp && (s.phase === 'passing' || s.phase === 'done') ? same(file, join(APP_ART, `${s.id}.png`)) : null,
+      inApp: !s.section && !s.ticket && withApp && (s.phase === 'passing' || s.phase === 'done') ? same(file, join(APP_ART, `${s.id}.png`)) : null,
     };
   };
-  const slots = (await slotStates()).map(local);
+  const slots = (await deskStates()).map(local);
   const avatar = { slots: (await slotStates('avatar')).map(local), working: avatarWorking };
   const font = await fontState();
   const syncState = sync ? { ...sync.status } : { on: false, state: 'off', message: 'started with --no-sync', at: null, wip: [] };
-  return { at: Date.now(), host: hostname(), desk: version, working, aseprite: !!findAseprite(), app: withApp, sync: syncState, font, codex: petNames(), stock: existsSync(STOCK), slots, avatar };
+  const today = readToday(TODAY, new Set([...slots, ...avatar.slots].map((s) => s.id)));
+  return { at: Date.now(), host: hostname(), desk: await deskVersion(), today, working, aseprite: !!findAseprite(), app: withApp, sync: syncState, font, codex: petNames(), stock: existsSync(STOCK), products: productNames, slots, avatar };
 }
 
 /** The founder's font as far as it is drawn: how many letters, what the app still waits for, and when it last changed. */
@@ -161,15 +174,18 @@ function watchDir(dir, onFile, files = [dir]) {
   });
 }
 
-const appSlots = readSlots(), avatarSlots = readSlots('avatar');
+mkdirSync('tickets', { recursive: true });
 watchDir('art', (name) => {
   const m = /^(.+)@1x\.png$/.exec(name);
   if (m) saved.set(m[1], Date.now());
   lastSeen = Date.now();
   // Sent to GitHub once the saving stops for half a minute.
   sync?.saveSoon(30_000);
-}, [...appSlots, ...avatarSlots].map(s => strip(s.id)));
+}, ['art', ...[...readSlots(), ...readSlots('tickets'), ...readSlots('avatar')].map(s => strip(s.id))]);
 watchDir('slots');
+watchDir('tickets');
+// Looked at by the clock: it may be replaced whole, or not be there yet.
+if (TODAY) watchFile(TODAY, { interval: 3000 }, () => refresh());
 watchDir('.', null, ['classes.json']);
 if (withApp) watchDir(APP_ART);
 
@@ -196,10 +212,8 @@ async function watchAllFrames() {
 // ---------------------------------------------------------------- actions
 
 function slotOf(id) {
-  if (!/^[\w.-]+$/.test(id) || !existsSync(`slots/${id}.json`)) return null;
-  const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
-  const slot = JSON.parse(readFileSync(`slots/${id}.json`, 'utf8'));
-  return { slot, classes, cls: classes[slot.class], file: `art/${id}@1x.png` };
+  const found = findSlot(id);
+  return found && { ...found, file: `art/${id}@1x.png` };
 }
 
 /**
@@ -221,14 +235,14 @@ async function start(id) {
         if (!told.has(id)) told.set(id, Date.now());
         if (Date.now() - told.get(id) < 1000) return { status: 409, body: { error: TELL, first: true } };
       }
-      const { file: target, created, extra, ms, conflict } = await (avatar ? prepareAvatar : prepareStrip)(slot, cls);
+      const { file: target, created, extra, ms, conflict, replaced } = await (avatar ? prepareAvatar : prepareStrip)(slot, cls);
       documents.set(id, { extra, ms, conflict });
       const opened = openAseprite([target]);
       if (avatar) avatarWorking = id;
       else working = id;
       refresh(0);
       return { status: 200, body: avatar ? { created, opened, layered: true }
-        : { created, opened, frames: cls.frames, file: target, split: false, one: true } };
+        : { created, opened, frames: cls.frames, file: target, split: false, one: true, ...(replaced ? { replaced } : {}) } };
     } catch (e) {
       documents.set(id, { error: e.message });
       refresh(0);
@@ -317,16 +331,18 @@ async function done(id) {
   const r = await checkSlot(new Uint8Array(readFileSync(file)), slot, cls, { master });
   if (!r.ok) return { status: 409, body: { error: `It does not pass yet: ${r.blocking.map((c) => c.label).join(', ')}.` } };
   if (slot.section && await isBaseOnly(readFileSync(file), slot, cls)) return { status: 409, body: { error: 'Only the starting drawing is here.' } };
-  slot.status = 'done';
-  slot.blocks = slot.section ? 'later' : 'app';
-  if (!slot.section) delete slot.order;
-  writeFileSync(`slots/${id}.json`, JSON.stringify(slot, null, 2) + '\n');
+  changeSlot(found, (raw) => {
+    raw.status = 'done';
+    if (slot.ticket) return;
+    raw.blocks = slot.section ? 'later' : 'app';
+    if (!slot.section) delete raw.order;
+  });
   sync?.touched(id, 'done');
   sync?.saveSoon(1500);
   if (working === id) working = null;
   if (avatarWorking === id) avatarWorking = null;
   let issue = null;
-  const list = slot.section ? null : await gh('issue', 'list', '--state', 'open', '--limit', '200', '--json', 'number,title');
+  const list = slot.section || slot.ticket ? null : await gh('issue', 'list', '--state', 'open', '--limit', '200', '--json', 'number,title');
   const hit = list ? JSON.parse(list).find((i) => i.title === id) : null;
   if (hit && (await gh('issue', 'close', String(hit.number), '-c', `Drawn and passing. ${r.palette?.length ?? '?'} colours.`)) !== null) issue = hit.number;
   log(`done ${id}${issue ? `, closed #${issue}` : ''}`);
@@ -339,9 +355,10 @@ function reopen(id) {
   const found = slotOf(id);
   if (!found) return { status: 404, body: { error: `no slot "${id}"` } };
   const { slot } = found;
-  slot.status = 'open';
-  slot.blocks = slot.section ? 'later' : 'today';
-  writeFileSync(`slots/${id}.json`, JSON.stringify(slot, null, 2) + '\n');
+  changeSlot(found, (raw) => {
+    raw.status = 'open';
+    if (!slot.ticket) raw.blocks = slot.section ? 'later' : 'today';
+  });
   sync?.touched(id, 'reopened');
   sync?.saveSoon(1500);
   log(`reopened ${id}`);
@@ -398,6 +415,8 @@ const server = createServer(async (req, res) => {
     const path = pathOf(req);
     if (path === null) return send(res, 400, { error: 'that address cannot be read' });
     if (req.method === 'GET' && path === '/events') {
+      // For this desk's own page alone: it also says what is first today.
+      if (req.headers.origin && req.headers.origin !== URL_) return send(res, 403, { error: 'only for the desk itself' });
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
       clients.add(res);
       lastSeen = Date.now();
@@ -405,7 +424,19 @@ const server = createServer(async (req, res) => {
       res.write(`data: ${JSON.stringify(last ?? (last = await snapshot()))}\n\n`);
       return;
     }
-    if (req.method === 'GET' && path === '/api/state') return send(res, 200, last ?? (last = await snapshot()));
+    if (req.method === 'GET' && path === '/api/state') {
+      last ??= await snapshot();
+      // Today's list is for this desk's own page: the website may ask how the desk stands, not for that.
+      const { today, ...rest } = last;
+      return send(res, 200, req.headers.origin && req.headers.origin !== URL_ ? rest : last);
+    }
+    if (req.method === 'POST' && path === '/api/update') {
+      if (!(await deskVersion()).newer) return send(res, 409, { error: 'This is the newest desk already.' });
+      if (!artDesk) return send(res, 409, { error: process.platform === 'win32' ? 'Close this page, wait ten minutes, and open the Art desk shortcut again.' : 'Stop the desk in its terminal (Ctrl+C) and run npm run desk again.' });
+      send(res, 200, { updating: true });
+      startAfter(artDesk);
+      return void stop('the newer desk was asked for');
+    }
     if (req.method === 'POST' && path === '/api/sync') {
       if (!sync) return send(res, 409, { error: 'This desk was started with --no-sync.' });
       await sync.now();
