@@ -366,9 +366,12 @@ await t('a non-png is rejected', new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9]), SP
     check('sync: Mark done commits the slot and its art to main', syncB.status.state === 'ok' && mainFiles.includes('art/icon.a@1x.png') && git(B, 'log', '-1', '--format=%s', 'origin/main') === 'Art desk: icon.a done');
     check('sync: nothing is left in progress after', JSON.parse(git(B, 'show', `origin/${WIP_BRANCH}:desk.json`)).wip.length === 0);
 
-    // A still has its untracked copy: pulling moves it aside rather than failing or overwriting.
+    // A still has an untracked copy, drawn on since: pulling moves it aside rather than failing or overwriting.
+    const drawnOn = await draw(6, 6, [pal[4], pal[5], pal[6]]);
+    fs.writeFileSync(join(A, 'art', 'icon.a@1x.png'), drawnOn);
     await at(A, () => syncA.now());
-    check('sync: a pull over an untracked copy keeps that copy aside', syncA.status.state === 'ok' && git(A, 'rev-parse', 'HEAD') === git(A, 'rev-parse', 'origin/main') && fs.existsSync(join(A, '.desk', 'kept')));
+    const kept = fs.existsSync(join(A, '.desk', 'kept')) ? fs.readdirSync(join(A, '.desk', 'kept')).map((d) => join(A, '.desk', 'kept', d, 'art', 'icon.a@1x.png')) : [];
+    check('sync: a pull over an untracked copy keeps that copy aside', syncA.status.state === 'ok' && git(A, 'rev-parse', 'HEAD') === git(A, 'rev-parse', 'origin/main') && kept.some((f) => fs.existsSync(f) && fs.readFileSync(f).equals(drawnOn)) && fs.readFileSync(join(A, 'art', 'icon.a@1x.png')).equals(passing));
 
     const avatarFile = 'art/vt.test@1x.png';
     const dots = await encodeIndexedPNG(64, 64, pal, (x, y) => x === 29 && y === 47 ? 1 : 0);
