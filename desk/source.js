@@ -42,8 +42,11 @@ export function action(verb, id) {
 
 const post = path => fetch(`./api/${path}`, { method: 'POST', headers: { 'X-Art-Desk': '1' } });
 
-// Two drawings of one slot are only ever on the computer they were made on.
+// The versions of a drawing are only ever on the computer they were made on.
 export const keep = (id, which, key) => post(`keep/${encodeURIComponent(id)}/${which}/${key}`);
+export const bringBack = (id, name) => post(`back/${encodeURIComponent(id)}/${name}`);
+/** Said and read: the old tabs are saved and closed, so the one file is made. */
+export const openFirst = id => post(`first/${encodeURIComponent(id)}`);
 export const update = () => post('update');
 export const setTimes = id => post(`times/${encodeURIComponent(id)}`);
 export const versionUrl = (id, which, key) => `./version/${encodeURIComponent(id)}/${which}.png?v=${key}`;
@@ -132,13 +135,15 @@ function snapshots(update, mark) {
 function stream(update, live) {
   live('connecting');
   const events = new EventSource('./events');
-  let gone;
-  events.onopen = () => { clearTimeout(gone); gone = null; live('live'); };
+  let gone, again = false;
+  events.onopen = () => { clearTimeout(gone); gone = null; again = false; live('live'); };
   events.onmessage = e => update(fromDesk(JSON.parse(e.data)));
+  // It said that it starts again: sending what is unsent, closing the app and opening it take a while.
+  events.addEventListener('restarting', () => { again = true; live('starting again'); });
   events.onerror = () => {
     if (gone) return;
-    live('reconnecting');
-    gone = setTimeout(() => { live('stopped'); send('gone'); }, 5000);
+    live(again ? 'starting again' : 'reconnecting');
+    gone = setTimeout(() => { live('stopped'); send('gone'); }, again ? 90_000 : 5000);
   };
 }
 

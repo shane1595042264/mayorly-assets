@@ -9,7 +9,7 @@ import { checkSlot } from '../lib/check.mjs';
 import { slotStates } from '../lib/deskstate.mjs';
 import { encodePixels, frameFile, framesDir, isFramed, samePixels } from '../lib/frames.mjs';
 import { readSlots } from '../lib/queue.mjs';
-import { pickVersion, prepareStrip, saveStrip, versions as twoStrips, watchStrips } from '../lib/strip-work.mjs';
+import { bringBack, pickVersion, prepareStrip, saveStrip, version, watchStrips } from '../lib/strip-work.mjs';
 import { aseFile, palette, readStrip, strip, time } from '../lib/work.mjs';
 
 const { classes } = JSON.parse(readFileSync('classes.json'));
@@ -91,7 +91,9 @@ const id = slot.id, file = aseFile(id), png = strip(id), folder = framesDir(id);
 const read = () => readFileSync(file);
 const pixels = () => readStrip(readFileSync(png), cls);
 const put = async (px, n) => { writeFileSync(png, await encodePixels(w, h * frames, px, pal)); date(png, n); };
-const edit = (px, width = w) => writeAse({ id, w: width, h, ms: Array(px.length / (4 * width * h)).fill(333), px, palette: pal });
+const edit = (px, width = w, mark) => writeAse({ id, w: width, h, ms: Array(px.length / (4 * width * h)).fill(333), px, palette: pal, mark });
+/** Saved in the tab that has `path` open now: Aseprite keeps the desk's mark. */
+const savedIn = (path, px) => writeFileSync(path, edit(px, w, readAse(readFileSync(path)).mark));
 const versions = () => readdirSync(folder).sort().map(f => [f, statSync(join(folder, f)).mtimeMs, readFileSync(join(folder, f))]);
 
 async function ownership() {
@@ -114,13 +116,14 @@ async function ownership() {
     assert.deepEqual(read(), hand);
   } finally { Date.now = now; }
 
-  const own = edit(dots(cls, 20));
-  writeFileSync(file, own);
+  // Only the desk's own note changes by a save, never the file or the frames.
+  const drawn = () => versions().filter(([f]) => f !== 'source.json');
+  savedIn(file, dots(cls, 20));
+  const own = read();
   date(file, 12);
-  await put(dots(cls, 10), 11);
-  const before = versions();
+  const before = drawn();
   assert.ok((await saveStrip(slot, cls)).joined);
-  assert.deepEqual(versions(), before);
+  assert.deepEqual(drawn(), before, 'his own next save needs no copy');
   assert.deepEqual(await pixels(), dots(cls, 20));
   const at = time(png);
   await prepareStrip(slot, cls);
@@ -131,9 +134,10 @@ async function ownership() {
   assert.deepEqual(read(), own);
   await prepareStrip(slot, cls);
   assert.deepEqual(readAse(read()).px, dots(cls, 8));
-  const backups = readdirSync(folder).filter(f => /^replaced-\d+\.aseprite$/.test(f));
+  const backups = readdirSync(folder).filter(f => /^replaced-.*\.aseprite$/.test(f));
   assert.equal(backups.length, 1);
   assert.deepEqual(readFileSync(join(folder, backups[0])), own);
+  assert.notEqual(readAse(read()).mark, readAse(own).mark, 'another drawing, another mark');
   const recent = read();
   await put(dots(cls, 12), 700);
   await prepareStrip(slot, cls);
@@ -153,6 +157,12 @@ async function ownership() {
   console.log('ok    timing refresh, artist edits, idle saves, recent documents, incoming pictures, backups and concurrent saves');
 }
 
+/** The desk as on its first day with this file and its picture: it knows the old frames and nothing else. */
+function forget() {
+  const note = join(folder, 'source.json');
+  writeFileSync(note, JSON.stringify({ frames: JSON.parse(readFileSync(note)).frames }));
+}
+
 async function saves() {
   const soft = dots(cls);
   soft.set([1, 2, 3, 123]);
@@ -161,6 +171,7 @@ async function saves() {
   for (const px of [soft, many]) {
     const bytes = edit(px);
     assert.equal(bytes.readUInt16LE(12), 32);
+    forget();
     writeFileSync(file, bytes);
     date(file, 30);
     date(png, 29);
@@ -187,6 +198,7 @@ async function saves() {
   })]);
   grey.writeUInt32LE(grey.length);
   grey.writeUInt16LE(16, 12);
+  forget();
   writeFileSync(file, grey);
   date(png, 30);
   await saveStrip(slot, cls);
@@ -203,6 +215,7 @@ async function saves() {
   const [, , hidden] = chunks(layers, 0x2004);
   hidden.writeUInt16LE(0, 6);
   for (const cel of chunks(layers, 0x2005)) if (cel.readUInt16LE(6) === 1) cel.writeInt16LE(0, 15);
+  forget();
   writeFileSync(file, layers);
   date(png, 31);
   await saveStrip(slot, cls);
@@ -212,6 +225,7 @@ async function saves() {
 
   for (const n of [5, 3]) {
     const px = dots({ ...cls, frames: n }, 10);
+    forget();
     writeFileSync(file, edit(px));
     date(png, 32);
     const result = await saveStrip(slot, cls);
@@ -237,10 +251,11 @@ async function saves() {
 
 async function watching() {
   const first = frameFile(id, 0);
-  writeFileSync(file, edit(dots(cls, 10)));
-  date(file, 41);
-  date(png, 40);
-  const before = versions();
+  forget();
+  writeFileSync(file, edit(dots(cls, 9)));
+  await saveStrip(slot, cls);
+  savedIn(file, dots(cls, 10));
+  const drawn = () => versions().filter(([f]) => f !== 'source.json'), before = drawn();
   let error, result;
   const stop = await watchStrips({
     // Every drawing in the folder is looked at again after a second: only this one's counts.
@@ -248,7 +263,7 @@ async function watching() {
     onError: (_, e) => { error = e; },
   });
   try {
-    assert.deepEqual(versions(), before);
+    assert.deepEqual(drawn(), before);
     assert.deepEqual(await pixels(), dots(cls, 10));
     const until = async expected => {
       for (let n = 0; n < 300 && !error; n++) {
@@ -295,75 +310,92 @@ async function twoVersions() {
       const doc = aseFile(s.id), art = strip(s.id), dir = framesDir(s.id);
       const old = f => frameFile(s.id, f);
       const shown = async () => readStrip(readFileSync(art), cls);
-      const numbered = async (px, at) => {
-        for (let f = 0; f < frames; f++) {
-          writeFileSync(old(f), await encodePixels(w, h, px.subarray(f * w * h * 4, (f + 1) * w * h * 4), pal));
-          date(old(f), at);
-        }
+      const inFile = () => readAse(readFileSync(doc)).px;
+      const numbered = async px => {
+        for (let f = 0; f < frames; f++) writeFileSync(old(f), await encodePixels(w, h, px.subarray(f * w * h * 4, (f + 1) * w * h * 4), pal));
       };
-      const draw = (px, at) => { writeFileSync(doc, edit(px)); date(doc, at); };
+      const files = () => readdirSync(dir).filter(f => f !== 'source.json').sort();
+      const copies = () => files().filter(f => f.startsWith('replaced-'));
       mkdirSync(dir, { recursive: true });
-      await numbered(dots(cls, 1), 1);
+      await numbered(dots(cls, 1));
       assert.ok((await saveStrip(s, cls)).joined);
       await prepareStrip(s, cls);
-      assert.deepEqual(readAse(readFileSync(doc)).px, dots(cls, 1));
+      assert.deepEqual(inFile(), dots(cls, 1));
 
       // Drawn on in the file: the frames it was made of are behind now, and that is no question.
-      draw(dots(cls, 5), 10);
-      date(art, 9);
+      savedIn(doc, dots(cls, 5));
       assert.ok((await saveStrip(s, cls)).joined);
       // Aseprite asks as the old tab is closed, and it is saved as it was.
-      await numbered(dots(cls, 1), 20);
+      await numbered(dots(cls, 1));
       assert.equal((await saveStrip(s, cls)).conflict, undefined);
       assert.deepEqual(await shown(), dots(cls, 5));
 
-      // Now both have something of their own, moments apart.
+      // Now both have something of their own. Whatever the clocks say of it.
       const mine = dots(cls, 7), theirs = dots(cls, 1);
       theirs.set(dots({ ...cls, frames: 1 }, 12), 2 * w * h * 4);
-      if (n) { await numbered(theirs, 30); await saveStrip(s, cls); draw(mine, 31); } else { draw(mine, 30); date(art, 29); await saveStrip(s, cls); await numbered(theirs, 31); }
-      const before = { art: readFileSync(art), doc: readFileSync(doc) };
-      const files = readdirSync(dir).sort();
+      if (n) { await numbered(theirs); await saveStrip(s, cls); savedIn(doc, mine); } else { savedIn(doc, mine); await saveStrip(s, cls); await numbered(theirs); }
+      for (const [i, f] of [doc, art, old(0), old(2)].entries()) date(f, 30 + (i * 7 + n) % 4);
+      const before = { art: readFileSync(art), doc: readFileSync(doc) }, was = files();
       for (const run of [saveStrip, prepareStrip, saveStrip]) {
         const { conflict } = await run(s, cls);
-        assert.deepEqual(conflict.frames, [3], `${order}: the one frame of the old tab that is new`);
+        assert.deepEqual(conflict.frames, [1, 2, 3, 4], `${order}: every frame that is not the same in both`);
+        assert.deepEqual(conflict.versions.map(v => v.which), ['file', 'frames']);
+        assert.equal(conflict.why, 'frames');
         assert.deepEqual(readFileSync(art), before.art, 'nothing is picked by itself');
         assert.deepEqual(readFileSync(doc), before.doc);
-        assert.deepEqual(readdirSync(dir).sort(), files);
+        assert.deepEqual(files(), was);
       }
       const { conflict } = await saveStrip(s, cls);
-      const both = await twoStrips(s, cls);
-      assert.deepEqual([both.file, both.frames], [mine, theirs]);
-      await assert.rejects(pickVersion(s, cls, keep, '1-2'), /saved again/);
+      assert.deepEqual([await version(s, cls, 'file'), await version(s, cls, 'frames')], [mine, theirs]);
+      await assert.rejects(pickVersion(s, cls, keep, '12ab'), /saved again/);
+      await assert.rejects(pickVersion(s, cls, 'picture', conflict.key), /not one of the versions/);
       assert.deepEqual(readFileSync(art), before.art);
 
-      await pickVersion(s, cls, keep, conflict.key);
-      const want = keep === 'file' ? mine : theirs;
+      const gone = readAse(readFileSync(doc)).mark;
+      const { away } = await pickVersion(s, cls, keep, conflict.key);
+      const want = keep === 'file' ? mine : theirs, other = keep === 'file' ? theirs : mine;
       assert.deepEqual(await shown(), want);
-      assert.deepEqual(readAse(readFileSync(doc)).px, want);
-      // The other one is still there.
-      const kept = readdirSync(dir).filter(f => f.startsWith('replaced-'));
-      assert.equal(kept.length, keep === 'file' ? 0 : 1);
-      if (kept.length) assert.deepEqual(readAse(readFileSync(join(dir, kept[0]))).px, mine);
+      assert.deepEqual(inFile(), want);
+      // The other one is in a copy of its own, and the pick says which.
+      assert.deepEqual(away.map(a => a.which), [keep === 'file' ? 'frames' : 'file']);
+      assert.deepEqual(copies(), [away[0].name]);
+      assert.deepEqual(await version(s, cls, away[0].name), other);
       for (let f = 0; f < frames; f++) assert.deepEqual(await readStrip(readFileSync(old(f)), { w, h, frames: 1 }), theirs.slice(f * w * h * 4, (f + 1) * w * h * 4));
       assert.equal((await saveStrip(s, cls)).conflict, undefined);
       assert.deepEqual(await shown(), want);
 
+      // Fetched back: the one that was picked gives way in the same manner, and back once more.
+      const swapped = await bringBack(s, cls, away[0].name);
+      assert.deepEqual([await shown(), inFile()], [other, other]);
+      assert.equal((await saveStrip(s, cls)).conflict, undefined);
+      assert.deepEqual(swapped.away.map(a => a.which), ['file']);
+      const again1 = await bringBack(s, cls, swapped.away[0].name);
+      assert.deepEqual([await shown(), inFile()], [want, want]);
+      assert.equal((await saveStrip(s, cls)).conflict, undefined);
+      assert.ok(again1.away.every(a => copies().includes(a.name)));
+      for (const bad of ['replaced-never.png', '../x.png', 'frame-1.png', 'source.json']) await assert.rejects(bringBack(s, cls, bad), /not there/);
+
       if (keep === 'frames') {
         // Aseprite still has the file that gave way, and saves it with one more stroke.
-        const again = mine.slice();
+        const again = mine.slice(), now = readAse(readFileSync(doc)).mark;
+        assert.notEqual(now, gone);
         again.set([1, 2, 3, 255], 4 * 40);
-        draw(again, 800);
-        assert.ok((await saveStrip(s, cls)).conflict, 'the file that gave way does not come back by itself');
+        writeFileSync(doc, edit(again, w, gone));
+        const asked = (await saveStrip(s, cls)).conflict;
+        assert.deepEqual([asked.why, ...asked.versions.map(v => v.which)], ['tab', 'file', 'picture'], 'the file that gave way does not come back by itself');
         assert.deepEqual(await shown(), want);
         // The new file with one more stroke is no question.
         const on = theirs.slice();
         on.set([1, 2, 3, 255], 4 * 40);
-        draw(on, 801);
-        date(art, 800);
+        writeFileSync(doc, edit(on, w, now));
         assert.equal((await saveStrip(s, cls)).conflict, undefined);
         assert.deepEqual(await shown(), on);
+        // Everything the other one had, drawn again by hand: no old tab was saved, so nothing is asked.
+        writeFileSync(doc, edit(mine, w, now));
+        assert.equal((await saveStrip(s, cls)).conflict, undefined);
+        assert.deepEqual(await shown(), mine);
         // Picked the other way after all: nothing is asked about it again.
-        draw(again, 802);
+        writeFileSync(doc, edit(again, w, gone));
         const { conflict } = await saveStrip(s, cls);
         await pickVersion(s, cls, 'file', conflict.key);
         assert.equal((await saveStrip(s, cls)).conflict, undefined);
@@ -371,17 +403,16 @@ async function twoVersions() {
       }
 
       // Drawn on after that, and the old tab once more.
-      draw(dots(cls, 15), 900);
-      date(art, 899);
+      savedIn(doc, dots(cls, 15));
       assert.ok((await saveStrip(s, cls)).joined);
       assert.deepEqual(await shown(), dots(cls, 15));
-      await numbered(dots(cls, 18), 901);
+      await numbered(dots(cls, 18));
       assert.ok((await saveStrip(s, cls)).conflict);
       await assert.rejects(pickVersion(s, cls, keep, conflict.key), /saved again/);
       assert.deepEqual(await shown(), dots(cls, 15));
     }
   }
-  console.log('ok    the file and the old frames, saved in either order: nothing is settled, both are kept, the pick counts');
+  console.log('ok    the file and the old frames, saved in either order: every frame that differs is named, each version is kept, the pick counts');
 }
 
 async function migration() {
@@ -439,9 +470,10 @@ async function deskTest(home) {
   execFileSync(process.execPath, ['--input-type=module'], { ...options, timeout: 20000, input: `
     import assert from 'node:assert/strict';
     import { Server } from 'node:http';
-    import { copyFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
+    import { copyFileSync, mkdirSync, readFileSync, readdirSync, utimesSync, writeFileSync } from 'node:fs';
     import { setTimeout as wait } from 'node:timers/promises';
-    import { readAse } from './lib/ase.mjs';
+    import { readAse, writeAse } from './lib/ase.mjs';
+    import { palette } from './lib/work.mjs';
     process.argv.push('desk', '--no-sync', '--no-app', '--no-open');
     let handle, ready;
     Server.prototype.listen = function (port, host, start) {
@@ -515,22 +547,33 @@ async function deskTest(home) {
       assert.fail('no desk update: ' + JSON.stringify(await now()));
     }
     await see(s => s.phase === 'passing');
-    for (const press of [1, 2]) {
+    // Every press says it, however often and however late. Only the page's own answer makes the file.
+    for (const ms of [0, 0, 1100]) {
+      await wait(ms);
       const said = await ask('start', 409);
-      assert.ok(said.first && /close that tab/.test(said.error), 'a double click has not read it');
+      assert.ok(said.first && /any old frame tab is open/.test(said.error));
     }
+    headers.origin = 'https://shanejli.com';
+    await ask('first', 403);
+    assert.ok((await ask('start', 409)).first);
+    headers.origin = 'http://127.0.0.1:0';
     assert.ok(!readdirSync(old).includes('old.frames.aseprite'), 'nothing is made before it was read');
-    await wait(1050);
-    assert.ok((await ask('start')).created);
+    // Two presses in one moment are one after the other.
+    const pressed = await Promise.all([ask('first'), ask('first')]);
+    assert.deepEqual(pressed.map(p => p.created), [true, false]);
     assert.ok(!(await now()).conflict);
     await request('/version/old.frames/file.png', 'GET', 404);
 
-    // Both saved: nothing goes on until one is picked, whatever is pressed.
-    copyFileSync('passing.aseprite', doc);
+    // Two of its files hold something of their own: nothing goes on until one is picked, whatever is pressed.
+    const fresh = readAse(readFileSync(doc)), size = fresh.w * fresh.h * 4;
+    const px = Uint8Array.from(fresh.px);
+    px.set(readAse(readFileSync('passing.aseprite')).px.subarray(size, size * 2), size);
+    writeFileSync(doc, writeAse({ id: 'old.frames', w: fresh.w, h: fresh.h, ms: fresh.ms, palette: palette(), px, mark: fresh.mark }));
     frame(2, 5);
-    const two = await see(s => s.conflict?.frames.join() === '2');
+    const two = await see(s => s.conflict);
+    assert.deepEqual([two.conflict.frames, two.conflict.versions.map(v => v.which)], [[2], ['file', 'frames']]);
     const was = readFileSync(strip), made = readFileSync(doc);
-    assert.match((await ask('done', 409)).error, /two versions/);
+    assert.match((await ask('done', 409)).error, /more than one version/);
     assert.equal((await ask('start')).created, false);
     assert.deepEqual([readFileSync(strip), readFileSync(doc)], [was, made]);
     assert.equal((await now()).phase, 'passing');
@@ -538,19 +581,66 @@ async function deskTest(home) {
     for (const which of ['file', 'frames']) both.push(await request('/version/old.frames/' + which + '.png'));
     assert.notDeepEqual(both[0], both[1]);
     const pick = (which, key, status) => request('/api/keep/old.frames/' + which + '/' + key, 'POST', status);
-    await pick('file', '1-2', 409);
+    await pick('file', '12ab', 409);
     await pick('neither', two.conflict.key, 404);
+    await pick('picture', two.conflict.key, 409);
     headers['x-art-desk'] = '0';
     await pick('file', two.conflict.key, 403);
     headers['x-art-desk'] = '1';
-    await pick('frames', two.conflict.key);
+    const { away } = await pick('frames', two.conflict.key);
     assert.deepEqual(readFileSync(strip), both[1]);
-    await see(s => !s.conflict && s.phase === 'passing');
+    const after = await see(s => !s.conflict && s.phase === 'passing');
+    // The other one is named, shown, and comes back; for another page none of that is there.
+    assert.deepEqual([away.length, away[0].which, after.kept.map(k => k.name)], [1, 'file', [away[0].name]]);
+    assert.deepEqual(await request('/version/old.frames/' + away[0].name + '.png'), both[0]);
+    for (const name of ['replaced-x.png', '..%2Fx.png', 'source.json']) await request('/api/back/old.frames/' + name, 'POST', name.includes('%') ? 404 : 409);
+    headers.origin = 'https://shanejli.com';
+    await request('/version/old.frames/' + away[0].name + '.png', 'GET', 403);
+    await request('/api/back/old.frames/' + away[0].name, 'POST', 403);
+    headers.origin = 'http://127.0.0.1:0';
+    await request('/api/back/old.frames/' + away[0].name, 'POST');
+    assert.deepEqual(readFileSync(strip), both[0]);
+    await see(s => !s.conflict && s.phase === 'passing' && s.kept.length === 2);
+
+    // An old frame file that is no frame of it is named, and holds nothing up.
+    copyFileSync(strip, old + 'frame-3.png');
+    const passed = new Date(Date.now() - 60000);
+    utimesSync(old + 'frame-3.png', passed, passed);
+    const odd2 = await see(s => s.left);
+    assert.deepEqual(odd2.left, [{ name: 'frame-3.png', why: 'is 16x64, not 16x16' }]);
+    assert.ok(!odd2.error && !odd2.conflict);
+    assert.equal((await ask('start')).created, false);
     assert.ok((await ask('done')).done);
     process.exit(0);
   ` });
+
+  // The same in a terminal: said first, made only with --closed, and never marked done with two versions.
+  const id = 'pet.tomato.idle', work = join(root, framesDir(id)), doc = join(root, aseFile(id));
+  const terminal = (...args) => { try { return [0, execFileSync(process.execPath, args, { ...options, stdio: ['ignore', 'pipe', 'pipe'] })]; } catch (e) { return [e.status, `${e.stdout}${e.stderr}`]; } };
+  cpSync(join(home, 'scripts/frames.mjs'), join(root, 'scripts/frames.mjs'));
+  rmSync(work, { recursive: true });
+  mkdirSync(work);
+  writeFileSync(join(work, 'frame-2.png'), await encodePixels(24, 24, dots({ w: 24, h: 24, frames: 1 }, 7), pal));
+  for (const words of [['scripts/scaffold.mjs', id, '--no-open'], ['scripts/frames.mjs', id, '--no-open']]) for (let n = 0; n < 2; n++) {
+    const [code, said] = terminal(...words);
+    assert.equal(code, 2, said);
+    assert.match(said, /any old frame tab is open[\s\S]*Nothing was made yet[\s\S]*--closed/);
+    assert.deepEqual(readdirSync(work), ['frame-2.png']);
+  }
+  assert.equal(terminal('scripts/scaffold.mjs', id, '--no-open', '--closed')[0], 0);
+  const made = readAse(readFileSync(doc)), mine = made.px.slice();
+  mine.set(rgba(pal[9]), 24 * 5 * 4);
+  writeFileSync(doc, writeAse({ id, w: made.w, h: made.h, ms: made.ms, palette: pal, px: mine, mark: made.mark }));
+  writeFileSync(join(work, 'frame-2.png'), await encodePixels(24, 24, dots({ w: 24, h: 24, frames: 1 }, 11), pal));
+  const art = readFileSync(join(root, strip(id)));
+  const [code, said] = terminal('scripts/done.mjs', id);
+  assert.equal(code, 1);
+  assert.match(said, /more than one version of this drawing\. Open the desk and pick/);
+  assert.equal(terminal('scripts/scaffold.mjs', id, '--no-open')[0], 1);
+  assert.deepEqual([readFileSync(join(root, strip(id))), JSON.parse(readFileSync(join(root, `slots/${id}.json`))).status], [art, slots.find(s => s.id === id).status]);
+  console.log('ok    a terminal says the move too, and neither opens nor marks done what has two versions');
   console.log('ok    scaffold base, HTML frame policy, Start, passing, extras, errors and Mark done before the watcher');
-  console.log('ok    unreadable addresses answered, the move to one file said once, two versions shown and Mark done waiting');
+  console.log('ok    unreadable addresses answered, the move to one file said at every press, versions shown, picked and brought back, an odd old frame left out');
 }
 
 const home = process.cwd();

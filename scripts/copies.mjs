@@ -101,7 +101,7 @@ export function copies(name, undrawn = []) {
   async function desk(computer, { args = [], env = {} } = {}) {
     const port = await freePort(), url = `http://127.0.0.1:${port}`, log = computer.file('.desk/desk.log');
     const stub = join(scratch, 'aseprite');
-    if (!existsSync(stub)) writeFileSync(stub, '#!/bin/sh\nexit 0\n', { mode: 0o755 });
+    if (!existsSync(stub)) writeFileSync(stub, `#!/bin/sh\necho "$@" >> '${stub}.log'\n`, { mode: 0o755 });
     const child = spawn(process.execPath, ['scripts/desk.mjs', '--no-open', '--no-app', '--log', '.desk/desk.log', ...args],
       { cwd: computer.root, stdio: 'ignore', env: { ...process.env, ART_DESK_TODAY: '', DESK_ORIGINS: '', DESK_PORT: String(port), ASEPRITE: stub, ...env } });
     const d = {
@@ -135,6 +135,8 @@ export function copies(name, undrawn = []) {
 
   return {
     scratch, hub, clone, desk,
+    /** What Aseprite was asked for so far. */
+    aseprite: () => existsSync(join(scratch, 'aseprite.log')) ? readFileSync(join(scratch, 'aseprite.log'), 'utf8') : '',
     /** What GitHub holds: a file at a branch, or null. */
     github: (ref, path) => { try { return execFileSync('git', ['--git-dir', hub, 'show', `${ref}:${path}`], { maxBuffer: 1e9, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } },
     onGitHub: (...a) => sh(scratch, 'git', ['--git-dir', hub, ...a]).trim(),

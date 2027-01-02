@@ -1,6 +1,6 @@
 // Exercise Start working and save in an empty copy. No drawing or work file comes from the desk.
 import assert from 'node:assert/strict';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -39,10 +39,11 @@ function blocks(...frames) {
 async function put(id, px) {
   writeFileSync(strip(id), await encodePixels(64, px.length / (64 * 4), px, palette));
 }
-function edit(id, px, w = 64) {
+// A save in the tab that has this file open: Aseprite keeps the desk's mark.
+function edit(id, px, w = 64, mark = existsSync(aseFile(id)) ? readAse(bytes(id)).mark : undefined) {
   const ms = Array(px.length / (w * 64 * 4)).fill(170);
   const blank = new Uint8Array(px.length);
-  const data = writeAse({ id, w, h: 64, ms, palette, px, under: blank, over: blank });
+  const data = writeAse({ id, w, h: 64, ms, palette, px, under: blank, over: blank, mark });
   data.write('my pixels', data.indexOf('draw here'));
   writeFileSync(aseFile(id), data);
 }
@@ -174,10 +175,11 @@ try {
   assert.deepEqual(await png(mouth), own);
   assert.equal(readAse(bytes(mouth)).frames, 2);
   const good = readFileSync(strip(mouth));
+  const { mark } = readAse(bytes(mouth));
   writeFileSync(aseFile(mouth), bytes(mouth).subarray(0, 120));
   await assert.rejects(save(mouth), /incomplete/);
   assert.deepEqual(readFileSync(strip(mouth)), good);
-  edit(mouth, new Uint8Array(63 * 64 * 4), 63);
+  edit(mouth, new Uint8Array(63 * 64 * 4), 63, mark);
   const wrong = bytes(mouth);
   await assert.rejects(save(mouth), /63x64/);
   await assert.rejects(open(mouth), /63x64/);

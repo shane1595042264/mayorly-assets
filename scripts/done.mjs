@@ -23,7 +23,7 @@ export async function openIssues() {
 export async function finish(id) {
   const file = `art/${id}@1x.png`;
   if (existsSync(`tickets/${id}.json`)) {
-    console.log('Use Mark done on the desk (npm run desk). Tickets have no issues.');
+    console.log('Use Mark done on the desk. Tickets have no issues.');
     return false;
   }
   if (!existsSync(`slots/${id}.json`)) throw new Error(`no slot "${id}"`);
@@ -33,7 +33,7 @@ export async function finish(id) {
     console.log('Use Mark done on the VTuber avatar tab. These slots have no issues.');
     return false;
   }
-  if (isFramed(classes[slot.class]) && (await saveStrip(slot, classes[slot.class])).conflict) throw new Error('There are two versions of this drawing. Open the desk (npm run desk) and pick the one to keep first.');
+  if (isFramed(classes[slot.class]) && (await saveStrip(slot, classes[slot.class])).conflict) throw new Error('There is more than one version of this drawing. Open the desk and pick the one to keep first.');
   if (!existsSync(file)) throw new Error(`${file} does not exist yet`);
   const master = existsSync('palette/resurrect-64.hex') ? loadPalette(readFileSync('palette/resurrect-64.hex', 'utf8')) : null;
   const r = await checkSlot(new Uint8Array(readFileSync(file)), slot, classes[slot.class], { master });

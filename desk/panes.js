@@ -89,3 +89,60 @@ export function sheetHtml(s) {
     <p class="letters">${[...s.letters.chars].map((c) => `<span class="${left.has(c) ? '' : 'on'}">${esc(c)}</span>`).join('')}</p>
     <p>Each cell has its letter's name in small over it. Draw in the 8x12 under that, in any dark colour: the page it is ruled on is paper and never counts as ink. Letters stand on the bottom of the white band. A small letter is as tall as the white; a capital takes the pale band over it too; tails hang in the pale band under it. A letter is as wide as you draw it, with one pixel after it.</p></div>`;
 }
+
+// ---------------------------------------------------------------- more than one version
+
+/** The day with the time: one of last night is not one of this morning. */
+export const when = ms => new Date(ms).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const list = xs => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`;
+
+const VERSION = { file: 'The file', frames: 'The old frames', picture: 'The picture here' };
+const WHY = {
+  frames: 'The old frames hold something the file does not have.',
+  tab: 'The file was saved from a tab that has an earlier version open, or another file was put in its place.',
+  both: 'The file and the picture have both changed since they were last the same. A picture can come from another computer.',
+};
+
+/** Every version of a drawing that has more than one, playing, with every frame that is not the same in all of them. */
+export function questionHtml(s, box, url) {
+  const { why, frames, versions, key } = s.conflict;
+  const side = ({ which, at }) => {
+    const src = url(s.id, which, key);
+    const stills = s.frames > 1 ? `<div class="ask-frames">${frames.map(n => `<figure data-frame="${n}">${pic(src, s, 72, { frame: n - 1 }).html}<figcaption>${n}</figcaption></figure>`).join('')}</div>` : '';
+    return `
+    <div class="pane" data-version="${which}"><div class="pane-label"><span>${VERSION[which]}</span><span class="round">saved ${esc(when(at))}</span></div>
+      <div class="pane-box">${pic(src, s, box, { play: true }).html}</div>
+      ${stills}
+      <button class="btn go" data-keep="${which}">Keep this one</button></div>`;
+  };
+  const differ = s.frames > 1 ? ` ${frames.length === 1 ? `Frame ${frames[0]} is` : `Frames ${list(frames)} are`} not the same. A pick is for the whole drawing, all ${s.frames} frames of it.` : '';
+  return `
+  <div class="ask" role="group" aria-label="${versions.length} versions of this drawing">
+    <h3>There are ${versions.length === 2 ? 'two' : 'three'} versions of this drawing</h3>
+    <p>${WHY[why] ?? ''}${differ} Until you pick, nothing is written and Mark done waits.</p>
+    <div class="stage versions">${versions.map(side).join('')}</div>
+    <p>What you do not pick is kept with its day in <code>work/${esc(s.id)}/</code>, and a button under Kept copies here brings it back. After the pick, close the tabs of this drawing in Aseprite and press Open in Aseprite.</p>
+  </div>`;
+}
+
+/** The versions that gave way, the newest first, each with a way back. */
+export function keptHtml(s, open, url) {
+  if (!s.kept?.length) return '';
+  return `<details class="d-section kept" ${open ? 'open' : ''}><summary><h3>Kept copies, ${s.kept.length}</h3></summary>
+    <p>Earlier versions of this drawing. They are in <code>work/${esc(s.id)}/</code>. Bring one back and what is here now is kept in the same way.</p>
+    <ul>${s.kept.map(({ name, at }) => `<li>${pic(url(s.id, name, Math.round(at)), s, 64, { play: true }).html}
+      <span><b>saved ${esc(when(at))}</b><code>${esc(name)}</code></span>
+      <button class="btn ghost" data-back="${esc(name)}">Bring it back</button></li>`).join('')}</ul></details>`;
+}
+
+/** Said at every press, before a drawing made in numbered frames gets its one file. */
+export const firstHtml = s => `
+  <div class="ask" role="alertdialog" aria-label="Before the new file opens">
+    <h3>This drawing moves into one file now</h3>
+    <p>Is any old frame tab open in Aseprite, <code>frame-1</code> or another? Save it there first, then close it. Draw in the new file from now on. Your old frames stay where they are.</p>
+    <div class="ask-do"><button class="btn ghost" data-first="">Not yet</button>
+    <button class="btn go" data-first="${esc(s.id)}">Saved and closed, make the new file</button></div>
+  </div>`;
+
+/** Old frame files that are no frames of this drawing. */
+export const leftHtml = s => s.left?.length ? `<p class="note">${s.left.map(l => `<code>${esc(l.name)}</code> ${esc(l.why)}`).join(', ')}, so ${s.left.length === 1 ? 'it is' : 'they are'} left out. Nothing else waits for ${s.left.length === 1 ? 'it' : 'them'}.</p>` : '';

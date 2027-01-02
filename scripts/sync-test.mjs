@@ -26,7 +26,7 @@ async function round(name, play) {
   const all = copies(name, ['pet.tomato.idle', 'icon.stamp', 'icon.letter']), mine = all.clone('mine'), other = all.clone('other');
   const file = (id, ...more) => {
     const [product, ...rest] = id.split('.');
-    return other.node(['scripts/ticket.mjs', '--product', product, '--name', rest.join('.'), '--by', 'hq', '--size', '16x16', '--need', 'A small thing.', '--done', 'It reads at 1x.', ...more], { ART_DESK_TICKET_SELF: '1' });
+    return other.node(['scripts/ticket.mjs', '--product', product, '--name', rest.join('.'), '--by', 'hq', '--size', '16x16', '--need', 'A small thing.', '--done', 'It reads at 1x.', ...more]);
   };
   const frames = ['--frame', 'open @ 400', '--frame', 'shut @ 300'];
   try {
@@ -203,7 +203,8 @@ const quiet = () => round('quiet', async t => {
   await until(async () => (await t.desk.slot('pet.tomato.idle')).saved, 'the save');
   await t.desk.sync();
   await inStep(t, { wip: ['pet.tomato.idle'] }, 'the reader changed');
-  console.log('ok    the desk sends without asking a test');
+  assert.equal(all.aseprite(), '', 'nor does it start Aseprite');
+  console.log('ok    the desk sends without asking a test or Aseprite');
 
   // Pressed, and pressed back while that is being committed: the last press is what counts.
   const slow = mine.file('.desk/hooks');
@@ -220,7 +221,41 @@ const quiet = () => round('quiet', async t => {
   console.log('ok    a press while the last one is being committed counts too');
 });
 
-const rounds = { tickets: () => tickets(false), alone: () => tickets(true), app, trouble, quiet }, only = process.argv[2];
+/** One drawing on two computers, each with its desk. What is only in art/ is kept before the other one's takes its place. */
+const two = () => round('two', async t => {
+  const { all, mine, other } = t, id = 'pet.tomato.idle', single = 'icon.stamp';
+  t.desk = await all.desk(mine);
+  const there = await all.desk(other);
+  /** Saved on one, and there on the other after both have synced. */
+  async function carry(from, to, a, b, which, n) {
+    const bytes = await own(which, n);
+    a.save(art(which), bytes);
+    await until(async () => (await from.slot(which)).saved && all.github('desk-wip', art(which))?.equals(Buffer.from(bytes)) || (await from.sync(), false), 'the save on GitHub');
+    await until(async () => (await to.sync(), b.read(art(which)).equals(Buffer.from(bytes))), 'the save on the other computer');
+    return Buffer.from(bytes);
+  }
+  const copies = (c, which) => which === id ? c.list(`work/${id}`).filter(f => f.startsWith('replaced-')).map(f => c.read(`work/${id}/${f}`))
+    : c.list('.desk/kept').map(d => `.desk/kept/${d}/${art(which)}`).filter(f => existsSync(c.file(f))).map(f => c.read(f));
+  for (const which of [id, single]) {
+    const first = await carry(t.desk, there, mine, other, which, 1);
+    assert.equal(copies(other, which).length, 0, 'nothing was drawn there yet');
+    await carry(there, t.desk, other, mine, which, 2);
+    assert.deepEqual(copies(mine, which), [first], `${which}: drawn here, and now in a copy of its own`);
+    for (const n of [3, 4]) await carry(there, t.desk, other, mine, which, n);
+    assert.equal(copies(mine, which).length, 1, 'the other computer\'s own next saves need none');
+    const back = await carry(t.desk, there, mine, other, which, 5);
+    assert.equal(copies(other, which).length, 1, 'and the same the other way');
+    assert.ok(back.equals(mine.read(art(which))));
+  }
+  // On the page, with its day and a way back.
+  const [{ name }] = (await t.desk.slot(id)).kept;
+  await t.desk.press(`back/${id}/${name}`);
+  assert.ok(mine.read(art(id)).equals(Buffer.from(await own(id, 1))));
+  await there.stop();
+  console.log('ok    one drawing on two computers: what gives way is kept once, and comes back from the page');
+});
+
+const rounds = { two, tickets: () => tickets(false), alone: () => tickets(true), app, trouble, quiet }, only = process.argv[2];
 const ended = await Promise.allSettled(Object.entries(rounds).filter(([n]) => !only || n === only).map(([n, f]) => f().catch(e => { e.message = `${n}: ${e.message}`; throw e; })));
 const bad = ended.filter(e => e.status === 'rejected');
 for (const { reason } of bad) console.error(reason.stack);

@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { productNames, slotStates } from '../lib/deskstate.mjs';
 import { chromePath } from '../lib/headless.mjs';
 import { example } from '../desk/examples.js';
-import { esc, framesHtml } from '../desk/panes.js';
+import { esc, firstHtml, framesHtml, keptHtml, leftHtml, questionHtml, when } from '../desk/panes.js';
 import { fromDesk, fromGitHub } from '../desk/source.js';
 
 process.chdir(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
@@ -37,15 +37,17 @@ for (const s of all(wip).filter(s => wip.wip.includes(s.id))) {
 const local = structuredClone(wip);
 Object.assign(local, {
   codex: ['stand-in'], stock: false, aseprite: true, app: true,
-  font: { have: '', missing: '', at: 1 }, sync: { state: 'off' },
+  font: { have: '', missing: '', at: 1 }, sync: { on: true, state: 'ok', message: 'in step', at: 1, wip: [] },
   desk: { hash: 'a', commit: 'abc1234', date: '2027-01-01T12:00:00Z', newer: { commit: 'def5678', date: '2027-01-02T12:00:00Z' }, update: true },
   today: { slots: [{ id: asked, number: 2, skill: 'Hands', tip: 'A mitten first.', check: 'Told apart at 1x.' }, { id: 'vt.leaves', number: 3, skill: 'Leaves', tip: null, check: null }], problem: 'Today\'s list names nobody, which this desk does not have.' },
 });
 const twice = 'pet.tomato.work', moving = 'pet.tomato.held', late = 'pet.tomato.ready';
 for (const s of all(local)) {
   s.mtime = s.drawn ? Date.now() : 0;
-  // Both the file and the old frames were saved.
-  if (s.id === twice) Object.assign(s, { phase: 'passing', checks: { ok: true, blocking: [], warnings: [] }, mtime: 1, conflict: { frames: [2], file: 1000.5, numbered: 2000, key: '1000.5-2000' } });
+  // All three of its files hold something of their own, and two versions gave way before.
+  if (s.id === twice) Object.assign(s, { phase: 'passing', checks: { ok: true, blocking: [], warnings: [] }, mtime: 1, conflict: { why: 'frames', frames: [1, 2], key: 'ab12cd34ab12cd34',
+    versions: [{ which: 'file', at: Date.parse('2027-01-02T03:10') + 0.5 }, { which: 'frames', at: Date.parse('2027-01-01T22:12') }, { which: 'picture', at: Date.parse('2027-01-02T01:00') }] },
+    kept: [{ name: 'replaced-2027-01-02-030000.aseprite', at: Date.parse('2027-01-02T02:59') }, { name: 'replaced-1798879049189.png', at: Date.parse('2026-12-31T12:00') }], left: [{ name: 'frame-9.png', why: 'is 32x32, not 24x24' }] });
   if (s.id === late) s.framed.fileMs = [333, 333];
   if (s.id === id) s.framed.file = `work/${id}/${id}.aseprite`;
   if (s.id === 'icon.coin.spin') delete s.framed.file; // b04b70c
@@ -105,6 +107,40 @@ function htmlTests() {
   console.log(`ok    HTML for ${framed.length} framed slots in both sources, with and without a drawing`);
 }
 htmlTests();
+
+/** The question, the kept copies and the first press, in words: nothing left out and nothing that did not happen. */
+function questions() {
+  const s = { ...fromDesk(local).slots.find(x => x.id === twice), id: twice }, url = (id, which, key) => `/v/${id}/${which}.png?v=${key}`;
+  const ask = (more, versions = s.conflict.versions) => questionHtml({ ...s, ...more, conflict: { ...s.conflict, ...more?.conflict, versions } }, 200, url);
+  const six = ask({ frames: 6, h: 24 * 6, framed: { ...s.framed, ms: Array(6).fill(100) }, conflict: { frames: [1, 2, 3, 4, 6] } });
+  assert.match(six, /three versions/);
+  assert.match(six, /Frames 1, 2, 3, 4 and 6 are not the same/);
+  for (const which of ['file', 'frames', 'picture']) for (const n of [1, 2, 3, 4, 6]) {
+    const pane = six.split(`data-version="${which}"`)[1].split('data-keep')[0];
+    assert.ok(pane.includes(`data-frame="${n}"`) && pane.includes(`/v/${twice}/${which}.png`), `${which}, frame ${n} is shown`);
+  }
+  assert.match(six, /all 6 frames of it/);
+  assert.ok(six.includes(`work/${twice}/`) && six.includes('Kept copies'), 'where the others are and how they come back');
+  // The same time on two days is not the same.
+  assert.notEqual(when(Date.parse('2027-01-01T22:12')), when(Date.parse('2027-01-02T22:12')));
+  for (const { at } of s.conflict.versions) assert.ok(six.includes(esc(when(at))), 'the day and the time');
+  const two = [s.conflict.versions[0], s.conflict.versions[2]];
+  assert.match(ask({ conflict: { frames: [2], why: 'tab' } }, two), /two versions[\s\S]*earlier version open[\s\S]*Frame 2 is not the same/);
+  assert.match(ask({ conflict: { why: 'both' } }, two), /both changed/);
+  for (const why of ['tab', 'both']) assert.doesNotMatch(ask({ conflict: { why } }, two), /old frames/i, 'nothing of frames nobody saved');
+  const one = questionHtml({ ...s, frames: 1, h: 24, strip: false, framed: null, conflict: { ...s.conflict, frames: [1], versions: two } }, 200, url);
+  assert.doesNotMatch(one, /Frame|data-frame/, 'one picture has no frames');
+  const kept = keptHtml(s, true, url);
+  assert.equal(kept.split('data-back=').length, 3);
+  for (const { name, at } of s.kept) assert.ok(kept.includes(`data-back="${name}"`) && kept.includes(esc(when(at))) && kept.includes(`/${name}.png`));
+  assert.equal(keptHtml({ ...s, kept: [] }, true, url), '');
+  const first = firstHtml(s);
+  assert.ok(first.includes('any old frame tab') && first.indexOf('data-first=""') < first.indexOf(`data-first="${twice}"`), 'any tab, and Not yet comes first');
+  assert.match(leftHtml(s), /frame-9\.png<\/code> is 32x32, not 24x24/);
+  assert.equal(leftHtml({}), '');
+  console.log('ok    the question names and shows every version and every frame that differs, with day and time, and where the others are kept');
+}
+questions();
 
 // These two functions run in Chrome. The host can't inspect the opaque frame,
 // so a script inserted into the test response reports the actual painted DOM.
@@ -216,25 +252,37 @@ function probe(github, slot, sha) {
         key('Enter');
         for (let i = 0; i < 100 && !$('.ask'); i++) await new Promise(r => setTimeout(r, 10));
         shown($('.ask h3'), 'the move to one file');
-        check(text('.ask').includes('Save it there first') && text('.ask').includes('close that tab'), 'what to do with the old tab');
-        check(document.activeElement === $('.ask [data-open="pet.tomato.held"]'), 'its button has the keyboard');
-        $('.ask [data-open=""]').click();
-        check(!$('.ask'), 'Not yet');
-        key('Enter');
-        for (let i = 0; i < 100 && !$('.ask'); i++) await new Promise(r => setTimeout(r, 10));
-        document.activeElement.click();
+        check(text('.ask').includes('any old frame tab') && text('.ask').includes('Save it there first'), 'what to do with the old tabs');
+        // Enter pressed once too often is Not yet, and so is the next one: each is asked anew.
+        for (let n = 0; n < 2; n++) {
+          check(document.activeElement === $('.ask [data-first=""]'), 'the keyboard is on Not yet');
+          document.activeElement.click();
+          check(!$('.ask'), 'Not yet');
+          key('Enter');
+          for (let i = 0; i < 100 && !$('.ask'); i++) await new Promise(r => setTimeout(r, 10));
+        }
+        $('.ask [data-first="pet.tomato.held"]').click();
       } else if (m.check === 'two') {
         $('.row[data-id="pet.tomato.work"]').click();
         layout(innerWidth);
-        for (const el of document.querySelectorAll('.ask h3, .ask .pane-box .px, .ask [data-frame="2"] .px, .ask [data-keep]')) { el.scrollIntoView({ block: 'center' }); shown(el, 'two versions'); }
+        for (const el of document.querySelectorAll('.ask h3, .ask .pane-box .px, .ask [data-frame] .px, .ask [data-keep]')) { el.scrollIntoView({ block: 'center' }); shown(el, 'three versions'); }
         const drawn = [...document.querySelectorAll('.ask .pane-box .px')].map(el => getComputedStyle(el).backgroundImage);
-        check(drawn.length === 2 && drawn[0].includes('/file.png') && drawn[1].includes('/frames.png'), 'both versions');
+        check(drawn.length === 3 && ['file', 'frames', 'picture'].every((w, i) => drawn[i].includes('/' + w + '.png')), 'every version');
+        check(document.querySelectorAll('.ask [data-frame]').length === 6, 'each frame that differs, of each version');
+        check(text('#detail').includes('frame-9.png is 32x32'), 'the file that is left out');
         check(!$('#detail [data-act="done"]') && !$('.row[data-id="pet.tomato.work"] [data-act="done"]'), 'Mark done while two versions stand');
         key('d');
+        check(!$('.kept').open, 'the copies are folded');
         $('.ask [data-keep="frames"]').click();
+        for (let i = 0; i < 100 && !$('.kept').open; i++) await new Promise(r => setTimeout(r, 10));
+        for (const el of document.querySelectorAll('.kept li .px, .kept li b, .kept [data-back]')) { el.scrollIntoView({ block: 'center' }); shown(el, 'a kept copy after the pick'); }
+        layout(innerWidth);
+        $('.kept summary').click();
       } else if (m.check === 'asked') {
         const row = $('.row[data-id="tomato.test-hands"]'), group = row.closest('.group').querySelector('h2').innerText.replace(/\s+/g, ' ').toLowerCase();
-        check(group === (github ? 'the tomato 1' : 'first today 2'), 'its group: ' + group);
+        check(group === (github ? 'asked for: the tomato 1' : 'first today 2'), 'its group: ' + group);
+        const order = [...document.querySelectorAll('.group h2')].map(h => h.innerText.toLowerCase());
+        check(!github || order.findIndex(h => h.startsWith('asked for')) < order.findIndex(h => h.startsWith('your tomato')), 'what was asked for comes first: ' + order);
         check(github === !document.querySelector('.list-note') && github === !text('#list').includes('Lesson'), 'the line about the list');
         row.click();
         const detail = text('#detail');
@@ -243,7 +291,7 @@ function probe(github, slot, sha) {
         check(detail.includes('A mitten first.') === !github, 'the tip');
         check([...document.querySelectorAll('#detail .pose')].map(el => el.innerText).join() === 'open,shut', 'its frames');
         layout(innerWidth);
-        if (github) check(text('#tally').includes('to draw today') && !visible($('#update')), 'the usual count');
+        if (github) check(text('#tally').includes('to draw today') && /1\s*asked for/i.test(text('#tally')) && !visible($('#update')), 'the usual count ' + text('#tally'));
         else {
           check(/^2\s*first today/i.test(text('#tally')), 'the count ' + text('#tally'));
           check(text('#version').startsWith('version abc1234') && visible($('#update')), 'the version and the newer one');
@@ -252,6 +300,78 @@ function probe(github, slot, sha) {
           check(text('.d-head h2') === 'vt.leaves' && $('[data-place="avatar"]').getAttribute('aria-pressed') === 'true', 'one of the avatar\'s leads there');
           $('[data-place="app"]').click();
         }
+      } else if (m.check === 'places') {
+        // Nobody has picked anything here yet: what the page chose by itself is not told to the site.
+        for (let i = 0; i < 300 && !$('.row'); i++) await new Promise(r => setTimeout(r, 10));
+        for (const place of ['avatar', 'app', 'avatar', 'app']) $('[data-place="' + place + '"]').click();
+        check(text('.d-head h2'), 'something is shown');
+      } else if (m.check === 'say') {
+        $('#say').value = 'Hello you';
+        $('#say').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+        for (const how of ['Enter', 'Play']) {
+          for (let i = 0; i < 200 && !text('#said').startsWith('H'); i++) await new Promise(r => setTimeout(r, 10));
+          check(text('#said').startsWith('H'), how + ' says it');
+          $('#said').textContent = '';
+          $('[data-say]').click();
+        }
+      } else if (m.check === 'again') {
+        // The desk goes away: after its word that it starts again the page waits for it far longer, and says so.
+        const real = window.setTimeout, waits = [];
+        window.setTimeout = (f, ms, ...rest) => { waits.push(ms); return real(f, ms, ...rest); };
+        for (const [path, says, ms] of [['/drop', 'reconnecting', 5000], ['/drop?again', 'starting again', 90000]]) {
+          waits.length = 0;
+          await fetch(path);
+          for (let i = 0; i < 300 && !(waits.includes(ms) && text('#live').includes(says)); i++) await new Promise(r => real(r, 10));
+          check(waits.includes(ms) && text('#live').includes(says), path + ' says ' + text('#live') + ' and waits ' + waits);
+          for (let i = 0; i < 300 && text('#live') !== 'live'; i++) await new Promise(r => real(r, 10));
+          check(text('#live') === 'live', 'back again: ' + text('#live'));
+        }
+        window.setTimeout = real;
+      } else if (m.check === 'controls') {
+        // Every control there is, pressed once: each one has to do something.
+        const real = window.fetch, names = [];
+        let calls = 0, seen = 0;
+        window.fetch = async () => { calls++; return new Response('{"opened":true,"one":true}', { headers: { 'content-type': 'application/json' } }); };
+        const moving = '#rig, .alive-stage, #standalone';
+        const watch = new MutationObserver(all => { for (const x of all) if (!(x.target.closest ? x.target : x.target.parentElement)?.closest(moving)) seen++; });
+        watch.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'aria-checked', 'hidden', 'open', 'data-ground'] });
+        const controls = scope => [...document.querySelectorAll(scope + ' :is(button, input, textarea, select, summary, a, [role="button"])')].filter(el => visible(el) && !el.disabled);
+        const nameOf = el => (el.id || Object.entries(el.dataset).map(([k, v]) => k + '=' + v).join() || el.tagName + ' ' + el.innerText.slice(0, 30)).slice(0, 60);
+        async function press(scope) {
+          for (let n = 0, done = new Set(); ; n++) {
+            const el = controls(scope).find(x => !done.has(nameOf(x)));
+            if (!el || n > 400) return;
+            const name = nameOf(el);
+            done.add(name);
+            names.push(name);
+            if (el.tagName === 'A') { check(el.getAttribute('href'), 'a link to nowhere: ' + name); continue; }
+            calls = seen = 0;
+            const before = document.activeElement;
+            if (el.tagName === 'INPUT' && el.type !== 'checkbox') {
+              el.value = 'Words';
+              el.dispatchEvent(new Event('input', { bubbles: true }));
+              el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+            } else if (el.getAttribute('aria-pressed') === 'true' && !el.dataset.wear) continue; // chosen already
+            else el.click();
+            for (let i = 0; i < 40 && !calls && !seen && document.activeElement === before; i++) await new Promise(r => setTimeout(r, 10));
+            check(calls || seen || document.activeElement !== before, 'does nothing: ' + name + ' in ' + scope);
+          }
+        }
+        const go = id => document.querySelector('.row[data-id="' + id + '"]').click();
+        $('[data-place="app"]').click();
+        await press('.list');
+        $('[data-place="app"]').click();
+        for (const id of ['pet.tomato.work', 'pet.tomato.ready', m.finished, 'icon.tomato', 'tomato.test-hands', 'font.upper', 'pet.tomato.idle']) { go(id); await press('#detail'); }
+        await press('#alive');
+        await press('header.top');
+        $('[data-place="avatar"]').click();
+        await press('#studio');
+        await press('.list');
+        go('vt.leaves');
+        await press('#detail');
+        watch.disconnect();
+        window.fetch = real;
+        for (const some of ['keep=picture', 'back=replaced-1798879049189.png', 'times', 'say', 'update', 'sync', 'act=reopen']) check(names.some(n => n.startsWith(some) || n.includes(some)), 'not pressed: ' + some + ' among ' + names.length);
       } else if (m.check === 'times') {
         $('.row[data-id="pet.tomato.ready"]').click();
         $('.times').scrollIntoView({ block: 'center' });
@@ -273,7 +393,7 @@ function probe(github, slot, sha) {
   });
 }
 
-async function host(site, desk, heads, id) {
+async function host(site, desk, heads, id, finished) {
   const result = document.querySelector('output');
   let frame, mode;
   const inbox = [];
@@ -286,8 +406,8 @@ async function host(site, desk, heads, id) {
     if (e.data.probe && e.data.probe !== 'ok') result.textContent = 'FAIL ' + mode + ' ' + e.data.probe;
     inbox.push(e.data);
   });
-  async function receive(expected) {
-    for (let i = 0; i < 300; i++) {
+  async function receive(expected, tries = 300) {
+    for (let i = 0; i < tries; i++) {
       if (result.textContent.startsWith('FAIL')) throw Error(result.textContent);
       const index = inbox.findIndex(m => Object.keys(expected).every(k => m[k] === expected[k]));
       if (index !== -1) {
@@ -300,9 +420,9 @@ async function host(site, desk, heads, id) {
     throw Error(mode + ' waiting for ' + JSON.stringify(expected) + ' got ' + JSON.stringify(inbox));
   }
   const message = (type, fields) => receive({ artDesk: 1, type, ...fields });
-  async function test(name, fields) {
+  async function test(name, fields, tries) {
     send({ check: name, ...fields });
-    await receive({ probe: 'ok' });
+    await receive({ probe: 'ok' }, tries);
   }
   async function widths(name) {
     for (const width of [1360, 900, 390]) {
@@ -318,10 +438,17 @@ async function host(site, desk, heads, id) {
       frame = document.createElement('iframe');
       frame.width = 1360;
       frame.height = 1500;
-      if (github) frame.sandbox = 'allow-scripts allow-popups';
+      // As the website has them.
+      frame.sandbox = github ? 'allow-scripts allow-popups' : 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox';
+      // A press here is made by the test and no hand: without one Chrome lets no frame move the keyboard.
+      if (!github) frame.allow = 'focus-without-user-activation *';
       frame.src = github ? site + '/art-desk/page/' + heads.main.sha + '/index.html' : desk + '/';
       document.body.append(frame);
       await message('ready', { mode });
+      if (!github) {
+        await test('places');
+        check(!inbox.length, 'told the site ' + JSON.stringify(inbox));
+      }
       send({ type: 'pick', place: 'app', id });
       send({ type: 'heads', heads });
       await message('picked', { place: 'app', id });
@@ -366,6 +493,13 @@ async function host(site, desk, heads, id) {
       send({ type: 'pick', place: 'avatar', id: 'vt.leaves' });
       await message('picked', { place: 'avatar', id: 'vt.leaves' });
       await widths('avatar');
+      if (!github) {
+        await test('say');
+        frame.width = 1360;
+        frame.getBoundingClientRect();
+        await test('again', {}, 1000);
+        await test('controls', { finished }, 4000);
+      }
       frame.remove();
     }
     if (!result.textContent) result.textContent = 'PASS';
@@ -374,8 +508,7 @@ async function host(site, desk, heads, id) {
 }
 
 async function serve() {
-  const requests = [], errors = [];
-  let presses = 0;
+  const requests = [], errors = [], pages = [];
   const website = createServer(handle), computer = createServer(handle);
   async function listen(server) {
     server.listen(0, '127.0.0.1');
@@ -404,7 +537,7 @@ async function serve() {
     if (published && path === '/') {
       return send('text/html', `<!doctype html><meta charset="utf-8"><output></output>
         ${typeof WebSocket === 'undefined' ? '<img id="hold" src="/hold">' : ''}<script>
-        (${host})('${site}', '${desk}', ${JSON.stringify(heads)}, '${id}');
+        (${host})('${site}', '${desk}', ${JSON.stringify(heads)}, '${id}', '${main.slots.find(s => s.phase === 'done' && !wip.wip.includes(s.id)).id}');
         </script>`);
     }
     const name = published ? path.startsWith(prefix) && path.slice(prefix.length) : path.slice(1) || 'index.html';
@@ -429,18 +562,24 @@ async function serve() {
     }
     if (!published && path === '/events') {
       res.writeHead(200, { 'content-type': 'text/event-stream' });
-      return res.write('data: ' + JSON.stringify(local) + '\n\n');
+      pages.push(res);
+      return res.write('retry: 200\ndata: ' + JSON.stringify(local) + '\n\n');
+    }
+    if (!published && path === '/drop') {
+      for (const page of pages.splice(0)) page.end(req.url.endsWith('again') ? 'event: restarting\ndata: 1\n\n' : '');
+      return send('text/plain', 'ok');
     }
     if (!published && /^\/(art|sketch)\/[\w.-]+\.png$/.test(path)) return send('image/png', png);
     if (!published && path === '/codex/stand-in.webp' && req.headers['sec-fetch-site'] === 'same-origin') return send('image/png', standIn);
     if (!published && path.startsWith('/api/start/') && req.method === 'POST' && req.headers['x-art-desk'] === '1') {
-      if (path.endsWith(moving) && presses++ < 2) return send('application/json', JSON.stringify({ error: 'old tab', first: true }));
-      return send('application/json', JSON.stringify({ opened: true, frames: 4, one: path.endsWith(id) || path.endsWith(moving) }));
+      if (path.endsWith(moving)) return send('application/json', JSON.stringify({ error: 'old tab', first: true }));
+      return send('application/json', JSON.stringify({ opened: true, frames: 4, one: path.endsWith(id) }));
     }
-    if (!published && path.startsWith('/version/' + twice + '/') && /\/(file|frames)\.png$/.test(path)) return send('image/png', png);
+    if (!published && path === '/api/first/' + moving && req.method === 'POST' && req.headers['x-art-desk'] === '1') return send('application/json', '{"opened":true,"frames":2,"one":true}');
+    if (!published && path.startsWith('/version/' + twice + '/') && /\/(file|frames|picture|replaced-[\w.-]+)\.png$/.test(path)) return send('image/png', png);
     if (!published && path === '/api/update' && req.method === 'POST' && req.headers['x-art-desk'] === '1') return send('application/json', '{"updating":true}');
     if (!published && path === '/api/times/' + late && req.method === 'POST' && req.headers['x-art-desk'] === '1') return send('application/json', '{"times":true}');
-    if (!published && path === '/api/keep/' + twice + '/frames/1000.5-2000' && req.method === 'POST' && req.headers['x-art-desk'] === '1') return send('application/json', '{"kept":"frames"}');
+    if (!published && path === '/api/keep/' + twice + '/frames/ab12cd34ab12cd34' && req.method === 'POST' && req.headers['x-art-desk'] === '1') return send('application/json', '{"kept":"frames","away":[{"which":"file","name":"replaced-2027-01-02-030000.aseprite"}]}');
     errors.push('unexpected request ' + path);
     res.writeHead(404).end();
   }
@@ -456,7 +595,7 @@ async function serve() {
       assert.ok(!requests.slice(0, firstLocal).some(p => p.includes('codex/')), 'GitHub requested Codex');
       assert.ok(requests.includes('/codex/stand-in.webp'), 'desk did not load its example');
       assert.deepEqual(requests.filter(p => p.startsWith('/api/')), ['/api/start/' + id, '/api/update', '/api/start/icon.coin.spin',
-        ...Array(3).fill('/api/start/' + moving), '/api/times/' + late, ...Array(2).fill('/api/keep/' + twice + '/frames/1000.5-2000')]);
+        ...Array(3).fill('/api/start/' + moving), '/api/first/' + moving, '/api/times/' + late, ...Array(2).fill('/api/keep/' + twice + '/frames/ab12cd34ab12cd34')]);
     },
     close() {
       for (const server of [website, computer]) { server.close(); server.closeAllConnections(); }
@@ -520,7 +659,7 @@ async function browser(chrome) {
   child.stdout.on('data', bytes => { out += bytes; });
   child.stderr.on('data', bytes => { err += bytes; });
   const closed = once(child, 'close');
-  const timer = setTimeout(() => child.kill('SIGKILL'), 15000);
+  const timer = setTimeout(() => child.kill('SIGKILL'), 60000);
   try {
     const result = await Promise.race([
       ...(cdp ? [devtools(profile, server.site, child)] : []),
@@ -529,6 +668,7 @@ async function browser(chrome) {
     assert.equal(result, 'PASS');
     server.verify();
     console.log('ok    Chrome, sandboxed GitHub and cross-origin desk at 1360, 900 and 390 px');
+    console.log('ok    every control of the page does something in the website\'s frame, and what the page chose by itself is not told');
   } finally {
     child.kill();
     await closed;

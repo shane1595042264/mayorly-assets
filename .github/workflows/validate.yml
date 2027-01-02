@@ -30,6 +30,7 @@ jobs:
       # GitHub runners do not have Aseprite.
       - run: node scripts/ase-test.mjs
       - run: node scripts/work-test.mjs
+      - run: node scripts/settle-test.mjs
       - run: node scripts/strip-test.mjs
       - run: node scripts/page-test.mjs
       - run: node scripts/tickets-test.mjs

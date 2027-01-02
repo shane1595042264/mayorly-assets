@@ -155,7 +155,9 @@ For a moving pet or a spinning coin, **Start working** opens just `work/<id>/<id
 
 Save normally. The desk stacks the visible layers of each frame into `art/<id>@1x.png`, top to bottom. That PNG is checked, committed and copied into the app. **Mark done** appears once it passes. Without the desk, run `tf watch` for every animation or `npm run frames -- <id>` to open and watch just one.
 
-The layered document stays on this computer. Old numbered PNGs stay where they are. The first time you open such a drawing the desk says it once: save the old `frame-1` tab if you drew there since your last save, close it, then draw in the new file. If an old tab is saved later with something the file does not have, the desk changes nothing: it shows both versions, and **Mark done** waits until you pick one. Neither is thrown away. The app plays the slot's times: where the file has others, the desk says so and can put the slot's in, which changes nothing else. If another computer sent a newer picture, close the document and reopen it from the desk at least two minutes after your last save. The previous file stays beside it as `replaced-<time>.aseprite`.
+The layered document stays on this computer. Old numbered PNGs stay where they are. Before such a drawing gets its one file the desk says so at every press: save any old frame tab you drew in, close it, then draw in the new file. Only the button under that makes the file; in a terminal it is `--closed` behind `tf scaffold` or `npm run frames`. The app plays the slot's times: where the file has others, the desk says so and can put the slot's in, which changes nothing else. If another computer sent a newer picture, close the document and reopen it from the desk at least two minutes after your last save.
+
+**Nothing you drew is written over.** A drawing can be in up to three files here: the Aseprite file, the picture in `art/` and old numbered frames. The desk goes by what is in them, never by when they were saved. Where two of them each have something of their own (an old tab was saved, another computer drew on, a stroke went straight into the strip), it changes nothing: it shows every version with its day, time and every frame that differs, and **Mark done** waits until you pick one. A pick is for the whole drawing. Whatever gives way is kept as `work/<id>/replaced-<day>-<time>.aseprite` or `.png`, and **Kept copies** on the desk brings it back. Only the next save of the very file the picture was made from makes no copy. An old frame of another size, or a damaged one, is named and left out.
 
 Desk keys are **j** and **k** (or the arrows) to move, **Enter** to open and **d** to mark done.
 
@@ -208,7 +210,7 @@ node scripts/ticket.mjs --product tomato --name hands --by hq --size 32x32 \
   --need "The two hands of the tomato, open and shut." --done "Both read at 1x beside the face."
 ```
 
-`--help` lists the products and who can ask; both are short lists in `lib/tickets.mjs` that hold only what is public. A ticket is public for good, so it says what to draw and nothing else. The app copies what has a slot in `slots/`, so a drawing with a ticket never reaches it.
+`--help` lists the products and who can ask; both are short lists in `lib/tickets.mjs` that hold only what is public. A ticket is public for good, so it says what to draw and nothing else. The word net catches slips: prices, dates, paths, addresses, quotations and plans; it is not a guard. Whoever asks answers for the words, and a person at HQ reads each ticket before it is filed. The app copies what has a slot in `slots/`, so a drawing with a ticket never reaches it.
 
 **First today.** A computer can keep a list of the drawings to do first, three at most, in a file of its own. `node scripts/today.mjs <path>` says where it is. The desk shows them on top with their tip and check, and the file is read for the desk's own page only: nothing of it is committed, sent or told to the website.
 

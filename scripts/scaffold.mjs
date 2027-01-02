@@ -5,7 +5,10 @@
  * whether anything you were working on is finished, marks it done if you say
  * yes, and only then scaffolds the next slot. Say no and it does nothing.
  *
- * Run: tf scaffold [slot-id] [--no-open]
+ * Run: tf scaffold [slot-id] [--no-open] [--closed]
+ *
+ * A drawing begun in numbered frames moves into one file. That is said first, each time, and nothing is
+ * made until it is run with --closed: the old tabs are saved and closed.
  */
 import { readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
@@ -16,7 +19,7 @@ import { canvasOf } from '../lib/validate.mjs';
 import { loadQueue } from '../lib/queue.mjs';
 import { openAseprite } from '../lib/open.mjs';
 import { isFramed } from '../lib/frames.mjs';
-import { prepareStrip } from '../lib/strip-work.mjs';
+import { MOVE, moves, prepareStrip } from '../lib/strip-work.mjs';
 import { printSlot } from '../lib/print.mjs';
 import { compose, renderSketch } from '../lib/sketch.mjs';
 import { finish, openIssues } from './done.mjs';
@@ -74,7 +77,15 @@ const file = `art/${id}@1x.png`;
 
 if (slot.section === 'avatar' || isFramed(cls)) {
   const prepare = slot.section === 'avatar' ? prepareAvatar : prepareStrip;
-  const { file: target } = await prepare(slot, cls);
+  if (moves(slot, cls) && !process.argv.includes('--closed')) {
+    console.log(`${MOVE}\n\nNothing was made yet. Once they are closed: tf scaffold ${id} --closed`);
+    process.exit(2);
+  }
+  const { file: target, conflict } = await prepare(slot, cls);
+  if (conflict) {
+    console.log('There is more than one version of this drawing, so nothing was changed. Open the desk and pick the one to keep first.');
+    process.exit(1);
+  }
   printSlot(slot, classes);
   console.log(`  ${target} opens on the drawing layer. Leave tf watch or the desk running to update ${file}.`);
   if (!process.argv.includes('--no-open')) openAseprite([target]);

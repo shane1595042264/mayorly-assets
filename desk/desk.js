@@ -1,9 +1,9 @@
 // The same lists, stages and drawing panes for both sources.
-import { action, connect, embedded, keep, picked, setTimes, store, update as takeNewer, versionUrl } from './source.js';
+import { action, bringBack, connect, embedded, keep, openFirst, picked, setTimes, store, update as takeNewer, versionUrl } from './source.js';
 import { setup, mark, starting } from './setup.js';
 import { createStage } from './alive.js';
 import { example, lettersExample, turnExamples } from './examples.js';
-import { esc, still, pic, framesHtml, exampleHtml, savedLine, checksHtml, sheetHtml, timesHtml } from './panes.js';
+import { esc, still, pic, framesHtml, exampleHtml, savedLine, checksHtml, sheetHtml, timesHtml, questionHtml, keptHtml, firstHtml, leftHtml } from './panes.js';
 import { createStudio } from './studio.js';
 import { firstSlot, layerHelp, renderLevels, tally } from './levels.js';
 
@@ -17,6 +17,8 @@ let doneOpen = store.get('desk.doneOpen') === '1';
 const seenSave = new Map();
 let words = store.get('desk.words') ?? 'Switched to Dishes, 25:00';
 const SAVE = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Cmd+S' : 'Ctrl+S';
+const AGAIN = /Win/.test(navigator.platform) ? 'Open it again from the Art desk shortcut.' : 'Open it again with the Art Desk app, or Start the desk on shanejli.com.';
+const SILENT = `The desk is not answering. ${AGAIN}`;
 
 const PHASE = {
   todo: ['to draw', 'todo'],
@@ -44,7 +46,7 @@ function groups(all) {
   const rank = (a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9) || (a.order ?? 999) - (b.order ?? 999) || a.id.localeCompare(b.id);
   const next = by((s) => s.phase === 'todo' && s.blocks === 'today' && !s.ticket).sort(rank);
   // What the other products asked for, each under its own name, the oldest first.
-  const asked = Object.entries(data.products ?? {}).map(([id, title]) => ({ key: `for-${id}`, title, numbered: false,
+  const asked = Object.entries(data.products ?? {}).map(([id, title]) => ({ key: `for-${id}`, title: `Asked for: ${title}`, numbered: false,
     rows: by((s) => s.ticket && s.phase === 'todo' && s.product === id).sort((a, b) => a.asked.on.localeCompare(b.asked.on) || a.id.localeCompare(b.id)) }));
   const pet = next.filter((s) => s.id.startsWith('pet.')), font = next.filter((s) => s.id.startsWith('font.'));
   const later = by((s) => s.phase === 'todo' && s.blocks !== 'today' && !s.ticket).sort(rank);
@@ -52,10 +54,10 @@ function groups(all) {
   return [
     { key: 'first', title: 'First today', rows: first, numbered: true },
     { key: 'now', title: 'Drawing now', rows: now, numbered: false },
+    ...asked,
     { key: 'pet', title: 'Your tomato, moving', rows: pet, numbered: true },
     { key: 'font', title: 'Your font', rows: font, numbered: true },
     { key: 'next', title: 'Icons and the rest', rows: next.filter((s) => !pet.includes(s) && !font.includes(s)), numbered: true },
-    ...asked,
     { key: 'later', title: 'Later', rows: later, numbered: false },
     { key: 'done', title: 'Done', rows: done, numbered: false, fold: true },
   ].filter((g) => g.rows.length);
@@ -141,7 +143,7 @@ function rowHtml(s, n) {
         ${lesson?.skill ? `<div class="row-lesson">${lesson.number ? `Lesson ${lesson.number}: ` : ''}${esc(lesson.skill)}</div>` : ''}
         <div class="row-meta">
           ${s.id === state.working ? '<span class="chip working">on your desk</span>' : ''}
-          <span class="chip ${s.error || s.conflict ? 'bad' : going ? 'blank' : cls}">${s.error ? 'check file' : s.conflict ? 'two versions' : esc(bad)}</span>
+          <span class="chip ${s.error || s.conflict ? 'bad' : going ? 'blank' : cls}">${s.error ? 'check file' : s.conflict ? `${s.conflict.versions.length === 2 ? 'two' : 'three'} versions` : esc(bad)}</span>
           ${whose(s)}
           <span class="chip">${kind(s)}</span>
           ${s.framed ? '<span class="chip">frame by frame</span>' : ''}
@@ -159,7 +161,7 @@ function renderList() {
   const note = data.today?.problem ? `<p class="list-note" role="status">${esc(data.today.problem)}</p>` : '';
   $('list').innerHTML = note + gs.map((g) => {
     const rows = g.rows.map((s, i) => rowHtml(s, g.numbered ? i + 1 : 0)).join('');
-    const head = `<h2>${g.title} <span>${g.rows.length}</span></h2>`;
+    const head = `<h2>${esc(g.title)} <span>${g.rows.length}</span></h2>`;
     return g.fold
       ? `<details class="group" data-key="${g.key}" ${doneOpen ? 'open' : ''}><summary>${head}</summary><div class="rows">${rows}</div></details>`
       : `<section class="group" data-key="${g.key}">${head}<div class="rows">${rows}</div></section>`;
@@ -177,37 +179,10 @@ const lessonHtml = (t) => t && (t.skill || t.tip || t.check) ? `
 const ticketHtml = (s) => `
   <div class="d-section"><h3>What is needed</h3><p>${esc(s.brief)}</p></div>
   <div class="d-section"><h3>Done when</h3><p>${esc(s.done)}</p></div>
-  <div class="d-section"><h3>For</h3><p>${esc(productName(s))}. Asked for by ${esc(s.asked.name)} on ${new Date(`${s.asked.on}T12:00`).toLocaleDateString([], { month: 'long', day: 'numeric' })}.</p></div>`;
+  <div class="d-section"><h3>For</h3><p>${esc(productName(s))}${productName(s) === s.asked.name ? ', asked for' : `. Asked for by ${esc(s.asked.name)}`} on ${new Date(`${s.asked.on}T12:00`).toLocaleDateString([], { month: 'long', day: 'numeric' })}.</p></div>`;
 
-/** Said once, before a drawing made as numbered frames gets its one file (the desk holds the first press back). */
-let first = null;
-const firstHtml = (s) => `
-  <div class="ask" role="alertdialog" aria-label="Before the new file opens">
-    <h3>This drawing moves into one file now</h3>
-    <p>Did you draw in the old <code>frame-1</code> tab since you last saved it? Save it there first. Then close that tab, and draw in the new file from now on. Your old frames stay where they are.</p>
-    <div class="ask-do"><button class="btn go" data-open="${esc(s.id)}">Saved and closed, open the new file</button>
-    <button class="btn ghost" data-open="">Not yet</button></div>
-  </div>`;
-
-const clock = (ms) => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-
-/** The file and the old frames hold different drawings: both, playing, and one to pick. */
-function conflictHtml(s, box) {
-  const { frames, key } = s.conflict;
-  const still = (src) => frames.slice(0, 4).map((n) => `<figure data-frame="${n}">${pic(src, s, 72, { frame: n - 1 }).html}<figcaption>${n}</figcaption></figure>`).join('');
-  const side = (which, title, at) => `
-    <div class="pane"><div class="pane-label"><span>${title}, saved ${clock(at)}</span></div>
-      <div class="pane-box">${pic(versionUrl(s.id, which, key), s, box, { play: true }).html}</div>
-      <div class="ask-frames">${still(versionUrl(s.id, which, key))}</div>
-      <button class="btn go" data-keep="${which}">Keep this one</button></div>`;
-  return `
-  <div class="ask" role="group" aria-label="Two versions of this drawing">
-    <h3>There are two versions of this drawing</h3>
-    <p>The new file and the old frame tab were both saved, and ${frames.length === 1 ? `frame ${frames[0]} is` : `frames ${frames.slice(0, -1).join(', ')} and ${frames.at(-1)} are`} different. Pick the one to keep. Neither is thrown away, and Mark done waits until you have picked.</p>
-    <div class="stage versions">${side('file', 'The new file', s.conflict.file)}${side('frames', 'The old frames', s.conflict.numbered)}</div>
-    <p>After that, close both tabs in Aseprite and press Open in Aseprite. The file opens with the version you kept.</p>
-  </div>`;
-}
+/** The drawing whose move into one file was asked about, and the one whose kept copies are open. */
+let first = null, keptOpen = null;
 
 function renderDetail() {
   const s = state.slots.find((x) => x.id === sel);
@@ -226,12 +201,13 @@ function renderDetail() {
   const extra = s.framed?.extra?.length
     ? `<p class="note bad">${s.framed.extra.map(esc).join(', ')} ${s.framed.extra.length === 1 ? 'is' : 'are'} beyond this slot's ${s.frames} frames and left out of the strip. Delete the extra frame in Aseprite's timeline, then save.</p>`
     : '';
+  const left = leftHtml(s);
   const framed = avatar ? layerHelp(s, SAVE, esc, timesHtml(s)) : s.framed?.file
     ? `<div class="d-section"><h3>One file in Aseprite</h3>
         <p>${s.phase === 'todo' ? 'Start working' : 'Open in Aseprite'} opens <code>${esc(s.framed.file)}</code>.
         Every frame is on the timeline with its time set and a tag naming the pose.
         <kbd>F3</kbd> turns on onion skin and <kbd>Enter</kbd> plays the loop.
-        Save with <kbd>${SAVE}</kbd>. The desk puts the frames into <code>art/${esc(s.id)}@1x.png</code> and checks it.</p>${timesHtml(s)}${extra}</div>`
+        Save with <kbd>${SAVE}</kbd>. The desk puts the frames into <code>art/${esc(s.id)}@1x.png</code> and checks it.</p>${timesHtml(s)}${extra}${left}</div>`
     : s.framed
     ? `<div class="d-section"><h3>Drawn one frame at a time</h3>
         <p>${s.phase === 'todo' ? 'Start working' : 'Open in Aseprite'} opens <code>${esc(s.framed.dir)}/frame-1.png</code>, one ${s.w}x${fh} frame with its middle at the canvas's middle. Aseprite asks to load the ${s.frames} numbered frames as an animation: <b>Agree</b>, and they sit on one timeline. <kbd>F3</kbd> shows the other frames faintly while you draw, <kbd>Enter</kbd> plays the loop. Save with <kbd>${SAVE}</kbd> and Agree to write the ${s.frames} files: the desk stacks them into <code>art/${esc(s.id)}@1x.png</code> at once, top to bottom, and checks it here.</p>${extra}</div>`
@@ -246,14 +222,14 @@ function renderDetail() {
     : '';
   // News from the desk draws this anew: a question keeps the keyboard.
   const held = document.activeElement?.closest?.('.ask button');
-  const again = held && (held.dataset.keep ? `[data-keep="${held.dataset.keep}"]` : `[data-open="${held.dataset.open}"]`);
+  const again = held && (held.dataset.keep ? `[data-keep="${held.dataset.keep}"]` : `[data-first="${held.dataset.first}"]`);
   $('detail').innerHTML = `
     <div class="d-head">
       <div>
         <h2>${esc(s.id)}</h2>
         <div class="chips">
           <span class="chip ${s.letters && s.phase === 'drawing' ? 'blank' : cls}">${esc(s.letters && s.phase === 'drawing' ? `${s.letters.drawn} of ${s.letters.total} letters` : label)}</span>
-          ${s.conflict ? '<span class="chip bad">two versions</span>' : ''}
+          ${s.conflict ? `<span class="chip bad">${s.conflict.versions.length === 2 ? 'two' : 'three'} versions</span>` : ''}
           ${whose(s)}
           <span class="chip">${kind(s)}</span>
           <span class="chip">up to ${s.colors} colours</span>
@@ -263,7 +239,7 @@ function renderDetail() {
       </div>
       <div class="d-actions">${actions}</div>
     </div>
-    ${s.conflict ? conflictHtml(s, box) : first === s.id ? firstHtml(s) : ''}
+    ${s.conflict ? questionHtml(s, box, versionUrl) : first === s.id ? firstHtml(s) : ''}
     ${s.ticket ? ticketHtml(s) : ''}
     ${avatar ? '' : lessonHtml(lessonOf(s))}
     ${avatar ? `<div class="d-section"><h3>The brief</h3><p>${esc(s.brief)}</p></div>` : ''}
@@ -281,6 +257,7 @@ function renderDetail() {
     </div>
     ${avatar ? studio.detail(s) + (framesPane ? `<div class="stage one ${s.like?.pet ? 'pets' : ''}">${framesPane}</div>` : '') : ''}
     ${framed}
+    ${keptHtml(s, keptOpen === s.id, versionUrl)}
     ${s.letters ? sheetHtml(s) : ''}
     ${state.font && s.id.startsWith('font.') ? wordsHtml() : ''}
     ${s.ticket ? '' : `<div class="d-section"><h3>Where it shows</h3><p>${esc(s.use)}</p></div>`}
@@ -290,6 +267,8 @@ function renderDetail() {
     ${bays}
     <div class="d-section"><h3>Checks</h3>${checksHtml(s)}</div>`;
   if (again) $('detail').querySelector(`.ask ${again}`)?.focus({ preventScroll: true });
+  const kept = $('detail').querySelector('.kept');
+  kept?.addEventListener('toggle', () => { keptOpen = kept.open ? s.id : null; });
   $('bays')?.addEventListener('change', (e) => { showBays = e.target.checked; store.set('desk.bays', showBays ? '1' : '0'); renderDetail(); });
   if (avatar) studio.draw();
 }
@@ -297,11 +276,13 @@ function renderDetail() {
 function renderTop() {
   const n = (f) => state.slots.filter(f).length;
   const today = n((s) => s.phase !== 'done' && s.blocks === 'today');
-  const later = n((s) => s.phase !== 'done' && s.blocks !== 'today');
+  const later = n((s) => s.phase !== 'done' && s.blocks !== 'today' && !s.ticket);
+  const asked = n((s) => s.phase !== 'done' && s.ticket && !firstToday().includes(s));
   const done = n((s) => s.phase === 'done');
   const first = firstToday().filter((s) => s.phase !== 'done').length;
   // With a list for today the rest can wait, and the count says so.
-  const counts = data.today?.slots.length ? [[first, 'first today'], [today + later - firstToday().filter((s) => s.phase !== 'done' && s.section !== 'avatar').length, 'later']] : [[today, 'to draw today'], [later, 'later']];
+  const counts = data.today?.slots.length ? [[first, 'first today'], [today + later - firstToday().filter((s) => s.phase !== 'done' && s.section !== 'avatar' && !s.ticket).length, 'later']] : [[today, 'to draw today'], [later, 'later']];
+  if (asked) counts.splice(1, 0, [asked, 'asked for']);
   $('tally').innerHTML = avatar ? tally(state.slots) : `${counts.map(([k, what], i) => `<span${i ? '' : ' class="today"'}><b>${k}</b>${what}</span>`).join('')}<span><b>${done}</b>done</span>`;
   $('app').hidden = avatar && !embedded;
   for (const tab of document.querySelectorAll('[data-place]')) tab.setAttribute('aria-pressed', (tab.dataset.place === 'avatar') === avatar);
@@ -338,7 +319,7 @@ $('update').addEventListener('click', async () => {
     const body = await res.json();
     toast(res.ok ? 'The newer desk is starting. This page comes back by itself.' : body.error, !res.ok);
   } catch {
-    toast('The desk is not answering.', true);
+    toast(SILENT, true);
   }
 });
 
@@ -349,7 +330,7 @@ $('sync').addEventListener('click', async () => {
     const body = await res.json();
     toast(res.ok && body.state !== 'error' ? 'In step with GitHub' : body.message ?? body.error ?? 'That did not work.', !(res.ok && body.state !== 'error'));
   } catch {
-    toast('The desk is not answering.', true);
+    toast(SILENT, true);
   }
 });
 
@@ -365,7 +346,9 @@ function changePlace(next, id) {
   render(true);
   $('detail').scrollTop = 0;
   window.scrollTo(0, 0);
-  if (!id && sel) picked(place, sel);
+  // What the artist picked here before. What the page chose by itself may be the first of today's list,
+  // and that is nobody else's business.
+  if (!id && sel && store.get(selection()) === sel) picked(place, sel);
 }
 document.querySelectorAll('[data-place]').forEach(tab => tab.addEventListener('click', () => changePlace(tab.dataset.place === 'avatar')));
 window.addEventListener('hashchange', () => changePlace(location.hash === '#avatar'));
@@ -427,9 +410,9 @@ function toast(text, bad = false) {
 }
 
 async function act(verb, id) {
-  const say = { start: `Opening ${id} in Aseprite`, done: `Marking ${id} done`, reopen: `Putting ${id} back on the list` }[verb];
+  const say = { start: `Opening ${id} in Aseprite`, first: `Making the file of ${id}`, done: `Marking ${id} done`, reopen: `Putting ${id} back on the list` }[verb];
   try {
-    const request = action(verb, id);
+    const request = verb === 'first' ? openFirst(id) : action(verb, id);
     if (!request) return;
     toast(say);
     const res = await request;
@@ -441,9 +424,11 @@ async function act(verb, id) {
       $('toast').classList.remove('on');
       const ask = $('detail').querySelector('.ask');
       ask?.scrollIntoView({ block: 'nearest' });
-      return ask?.querySelector('button').focus({ preventScroll: true });
+      // On Not yet: an Enter too many makes nothing.
+      return ask?.querySelector('[data-first=""]').focus({ preventScroll: true });
     }
     first = null;
+    if (verb === 'first') verb = 'start';
     if (!res.ok) return toast(body.error ?? 'That did not work.', true);
     if (body.replaced) toast('A newer picture came from another computer and is in the file now. If it was open in Aseprite, close its tab and open it again from here.');
     else if (verb === 'start' && body.one === true) toast(`Opening ${id} in Aseprite with every frame on one timeline. Save with ${SAVE}.`);
@@ -454,7 +439,7 @@ async function act(verb, id) {
     if (verb === 'done') toast(`${id} is done${body.issue ? `, issue #${body.issue} closed` : ''}`);
     if (verb === 'reopen') toast(`${id} is back on the list`);
   } catch {
-    toast('The desk is not answering. Is npm run desk still running?', true);
+    toast(SILENT, true);
   }
 }
 
@@ -475,30 +460,34 @@ $('detail').addEventListener('input', (e) => {
   $('lines').innerHTML = linesHtml();
 });
 /** Something the desk does to the file of a drawing, and what the artist does next. */
-async function change(request, next) {
+async function change(id, request, next) {
   try {
     const res = await request;
     const body = await res.json();
+    // Where the other one went is on the page, not only in a line that goes away.
+    if (res.ok && body.away?.length) { keptOpen = id; renderDetail(); }
     toast(res.ok ? next : body.error, !res.ok);
   } catch {
-    toast('The desk is not answering. Is npm run desk still running?', true);
+    toast(SILENT, true);
   }
 }
 
 $('detail').addEventListener('click', (e) => {
   const link = e.target.closest('[data-jump]');
   if (link) return pick(link.dataset.jump, true);
-  const open = e.target.closest('[data-open]');
-  if (open) {
+  const move = e.target.closest('[data-first]');
+  if (move) {
     first = null;
     renderDetail();
-    return open.dataset.open ? void act('start', open.dataset.open) : undefined;
+    return move.dataset.first ? void act('first', move.dataset.first) : undefined;
   }
   const which = e.target.closest('[data-keep]')?.dataset.keep;
   const s = state.slots.find((x) => x.id === sel);
   // As they were shown: saved again meanwhile, the desk shows both anew.
-  if (which && s?.conflict) return void change(keep(s.id, which, s.conflict.key), 'Kept. Close both tabs in Aseprite, then press Open in Aseprite.');
-  if (e.target.closest('[data-times]') && s) return void change(setTimes(s.id), 'The times are in the file. Open in Aseprite opens it.');
+  if (which && s?.conflict) return void change(s.id, keep(s.id, which, s.conflict.key), 'Kept. Close its tabs in Aseprite, then press Open in Aseprite. The other one is under Kept copies.');
+  const copy = e.target.closest('[data-back]')?.dataset.back;
+  if (copy && s) return void change(s.id, bringBack(s.id, copy), 'It is back. Close its tab in Aseprite, then press Open in Aseprite.');
+  if (e.target.closest('[data-times]') && s) return void change(s.id, setTimes(s.id), 'The times are in the file. Open in Aseprite opens it.');
   const btn = e.target.closest('[data-act]');
   if (btn) act(btn.dataset.act, btn.dataset.id);
 });
@@ -554,7 +543,7 @@ function live(status) {
   $('local').hidden = false;
   $('live').classList.toggle('on', status === 'live');
   $('live').lastElementChild.textContent = status;
-  if (status === 'stopped') toast('The desk has stopped. Open it again from the Art desk shortcut, or npm run desk.', true);
+  if (status === 'stopped') toast(`The desk has stopped. ${AGAIN}`, true);
 }
 
 if (embedded) {

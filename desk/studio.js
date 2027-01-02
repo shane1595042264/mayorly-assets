@@ -46,10 +46,10 @@ export function createStudio(root, { pick, still, store }) {
         <div id="standalone" hidden></div><span class="caption" id="stand-in">Your small tomato until the body is drawn.</span>
       </div>
       <div id="waiting"></div>
-      <form class="say">
+      <div class="say">
         <input id="say" maxlength="400" placeholder="Say something" aria-label="Say something" autocomplete="off">
-        <button class="btn">Play <kbd>Enter</kbd></button>
-      </form>
+        <button class="btn" type="button" data-say>Play <kbd>Enter</kbd></button>
+      </div>
       <div class="samples">${sentences.map((line, i) => button(`data-line="${i}"`, line)).join('')}</div>
       <output id="said" for="say"></output>
     </div>
@@ -119,7 +119,8 @@ export function createStudio(root, { pick, still, store }) {
     if (stack) stack.innerHTML = around(selected);
   }
 
-  root.addEventListener('submit', e => { e.preventDefault(); say(input.value); });
+  // No form: the page may stand in another one's frame, where a form need not be allowed.
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); say(input.value); } });
   root.addEventListener('click', e => {
     const btn = e.target.closest('button');
     if (!btn || !slots) return;
@@ -127,6 +128,7 @@ export function createStudio(root, { pick, still, store }) {
     if (d.jump) return pick(d.jump, true);
     if (d.kind) { chosen = btn; choose(d.kind, d.key); }
     if (d.line != null) say(sentences[d.line]);
+    if (d.say != null) say(input.value);
     if (d.ground) { ground = d.ground; store.set('desk.ground', ground); setGround(); }
     if (d.wear) toggle(d.wear, btn.getAttribute('aria-pressed') === 'true');
     draw();

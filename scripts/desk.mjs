@@ -6,8 +6,9 @@
  * also copied into it (the app's `npm run art -- --watch`), so the app shows it straight away.
  *
  * A strip opens as one timed Aseprite document. The visible layers of every frame
- * go to art/ on save. An older numbered PNG tab is still heard: where it holds something the document
- * has not, the desk shows both and waits until one is picked.
+ * go to art/ on save. An older numbered PNG tab is still heard. Where two files of a drawing each hold
+ * something the other has not, the desk shows every version and waits until one is picked; whatever gives
+ * way is kept beside it with its day, and comes back from the page (lib/settle.mjs).
  *
  * It keeps this clone and GitHub in step while it runs (lib/sync.mjs): pulls at start and every two
  * minutes, commits and pushes what is finished (Mark done, Reopen, a done slot's art) to main, and
@@ -37,11 +38,11 @@ import { checkSlot } from '../lib/check.mjs';
 import { isBaseOnly, newCanvas } from '../lib/base.mjs';
 import { petNames, petSheet } from '../lib/codexpets.mjs';
 import { FONT_SLOTS, NEEDED, buildFont, loadFont } from '../lib/font.mjs';
-import { encodePixels, extraFrames, frameFile, isFramed } from '../lib/frames.mjs';
-import { pickVersion, prepareStrip, saveStrip, versions, watchStrips } from '../lib/strip-work.mjs';
-import { aseFile, observe, palette, putTimes, strip, timesOf } from '../lib/work.mjs';
+import { encodePixels, extraFrames, isFramed } from '../lib/frames.mjs';
+import { MOVE, bringBack, moves, pickVersion, prepareStrip, saveStrip, version as stripVersion, watchStrips } from '../lib/strip-work.mjs';
+import { aseFile, inTurn, keptCopies, observe, palette, putTimes, strip, timesOf } from '../lib/work.mjs';
 import { readSlots } from '../lib/queue.mjs';
-import { prepareAvatar, saveAvatar, watchDocuments } from '../lib/avatar-work.mjs';
+import { avatarVersion, bringBackAvatar, pickAvatar, prepareAvatar, saveAvatar, watchDocuments } from '../lib/avatar-work.mjs';
 import { deskStates, productNames, slotStates } from '../lib/deskstate.mjs';
 import { changeSlot, findSlot } from '../lib/tickets.mjs';
 import { createSync } from '../lib/sync.mjs';
@@ -67,7 +68,8 @@ const logFile = args.includes('--log') ? args[args.indexOf('--log') + 1] : null;
 if (logFile) {
   // Started with no terminal: what it says goes to a file, a fresh one when the last grew past a megabyte.
   if (existsSync(logFile) && statSync(logFile).size > 1e6) truncateSync(logFile, 0);
-  const write = (...a) => appendFileSync(logFile, format(...a).replace(/\x1b\[\d+m/g, '') + '\n');
+  // A log that cannot be written, its folder gone for one, ends no desk.
+  const write = (...a) => { try { mkdirSync(dirname(logFile), { recursive: true }); appendFileSync(logFile, format(...a).replace(/\x1b\[\d+m/g, '') + '\n'); } catch { /* nobody to tell */ } };
   console.log = write;
   console.error = write;
 }
@@ -78,7 +80,9 @@ const log = (...a) => console.log(`\x1b[2m${time()}\x1b[0m`, ...a);
  * Pages elsewhere that may use this desk: the website's element, and what DESK_ORIGINS names (the site's
  * dev server while it is worked on, DESK_ORIGINS=http://localhost:3000). Nothing on this computer by itself.
  */
-const MORE = (process.env.DESK_ORIGINS ?? '').split(',').map((o) => o.trim()).filter((o) => /^https?:\/\/[\w.-]+(:\d+)?$/.test(o));
+const given = (process.env.DESK_ORIGINS ?? '').split(',').map((o) => o.trim()).filter(Boolean);
+const MORE = given.filter((o) => /^https?:\/\/[\w.-]+(:\d+)?$/.test(o));
+for (const o of given) if (!MORE.includes(o)) log(`DESK_ORIGINS: "${o}" is left out. Write it like http://localhost:3000, in small letters and without a path or a slash at the end.`);
 const ORIGINS = new Set(['https://shanejli.com', 'https://www.shanejli.com', ...MORE]);
 const HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
 const sync = args.includes('--no-sync') ? null : createSync({ root, log, onChange: () => refresh(60) });
@@ -121,8 +125,11 @@ async function snapshot() {
       framed: s.framed ? { ...s.framed, extra, fileMs: !s.framed.turns && doc?.ms?.length === s.frames && doc.ms.join() !== timesOf({ ms: s.framed.ms }, { frames: s.frames, fps: s.framed.fps }).join() ? doc.ms : undefined } : null,
       ...(s.section ? { extra } : {}),
       error: doc?.error,
-      // Two drawings of one slot (lib/strip-work.mjs): nothing goes on until one is picked.
+      // More than one version of it (lib/settle.mjs): nothing goes on until one is picked.
       conflict: doc?.conflict,
+      // Old frame files that are no frames of it, and the versions that gave way.
+      left: doc?.left,
+      kept: s.framed || s.section ? keptCopies(s.id).slice(0, 20) : [],
       mtime: has ? Math.round(statSync(file).mtimeMs) : 0,
       saved: saved.get(s.id) ?? null,
       inApp: !s.section && !s.ticket && withApp && (s.phase === 'passing' || s.phase === 'done') ? same(file, join(APP_ART, `${s.id}.png`)) : null,
@@ -189,10 +196,9 @@ if (withApp) watchDir(APP_ART);
 async function watchAllFrames() {
   const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
   const callbacks = {
-    onSave(id, { extra, ms, joined, conflict }) {
+    onSave(id, { joined, ...result }) {
       if (joined) log(`${id} saved to art/${id}@1x.png`);
-      if (conflict && documents.get(id)?.conflict?.key !== conflict.key) log(`${id}: the file and the old frames differ (frame ${conflict.frames.join(', ')}): waiting for a pick`);
-      documents.set(id, { extra, ms, conflict });
+      noted(id, result);
       refresh();
     },
     onError(id, error) {
@@ -205,6 +211,15 @@ async function watchAllFrames() {
   await watchStrips(callbacks);
 }
 
+/** What the page shows of a drawing's files, and a line in the log for each thing that is new. */
+function noted(id, { extra, ms, conflict, left, kept }) {
+  const was = documents.get(id);
+  for (const name of kept ?? []) log(`${id}: what gave way is kept as work/${id}/${name}`);
+  if (conflict && was?.conflict?.key !== conflict.key) log(`${id}: ${conflict.versions.map((v) => v.which).join(' and ')} differ (frame ${conflict.frames.join(', ')}): waiting for a pick`);
+  for (const { name, why } of left ?? []) if (!was?.left?.some((l) => l.name === name && l.why === why)) log(`${id}: ${name} ${why}, so it is left out`);
+  documents.set(id, { extra, ms, conflict, left });
+}
+
 // ---------------------------------------------------------------- actions
 
 function slotOf(id) {
@@ -213,26 +228,20 @@ function slotOf(id) {
 }
 
 /**
- * Said once to somebody who drew a slot as numbered frames, before its one file is made: their old tab
- * is probably still open, with strokes in it that were never saved. The next press makes the file.
+ * Open a drawing. One that was drawn in numbered frames gets its one file first, and an old tab is
+ * probably still open, with strokes in it that were never saved. Every press is answered with that, and
+ * only the one that says it was read (`sure`, the page's own button under the sentence) makes the file.
  */
-const told = new Map();
-const TELL = 'This drawing moves into one file now. If you drew in the old frame-1 tab since you last saved it, save it there first, then close that tab. Then press again and draw in the new file.';
-
-async function start(id) {
+async function start(id, sure = false) {
   const found = slotOf(id);
   if (!found) return { status: 404, body: { error: `no slot "${id}"` } };
   const { slot, classes, cls, file } = found;
   if (slot.section === 'avatar' || isFramed(cls)) {
     try {
       const avatar = slot.section === 'avatar';
-      if (!avatar && !existsSync(aseFile(id)) && Array.from({ length: cls.frames }, (_, f) => frameFile(id, f)).some(existsSync)) {
-        // A double click is one press: it has not read anything yet.
-        if (!told.has(id)) told.set(id, Date.now());
-        if (Date.now() - told.get(id) < 1000) return { status: 409, body: { error: TELL, first: true } };
-      }
-      const { file: target, created, extra, ms, conflict, replaced } = await (avatar ? prepareAvatar : prepareStrip)(slot, cls);
-      documents.set(id, { extra, ms, conflict });
+      if (!sure && moves(slot, cls)) return { status: 409, body: { error: MOVE, first: true } };
+      const { file: target, created, replaced, ...result } = await (avatar ? prepareAvatar : prepareStrip)(slot, cls);
+      noted(id, result);
       const opened = openAseprite([target]);
       if (avatar) avatarWorking = id;
       else working = id;
@@ -270,29 +279,37 @@ async function start(id) {
   return { status: 200, body: { created, opened, frames: 0, split: false } };
 }
 
-/** Which of two drawings stays: the document ('file') or the old numbered frames ('frames'). */
-async function keep(id, which, key) {
+/** A drawing that has files of its own in work/, or null. */
+function inWork(id) {
   const found = slotOf(id);
-  if (!found || found.slot.section || !isFramed(found.cls)) return { status: 404, body: { error: `no animation "${id}"` } };
+  return found && (found.slot.section || isFramed(found.cls)) ? found : null;
+}
+
+/** One version of a drawing for all of it: one of a question (`pickVersion`), or a copy that gave way (`bringBack`). */
+async function settled(id, what, work) {
+  const found = inWork(id);
+  if (!found) return { status: 404, body: { error: `no animation "${id}"` } };
   try {
-    await pickVersion(found.slot, found.cls, which, key);
-    documents.set(id, await saveStrip(found.slot, found.cls));
-    log(`${id}: kept ${which === 'file' ? aseFile(id) : 'the old frames'}`);
+    const { away } = await work(found);
+    noted(id, await (found.slot.section ? saveAvatar : saveStrip)(found.slot, found.cls));
+    log(`${id}: ${what}${away.map((a) => `; the other one is work/${id}/${a.name}`).join('')}`);
     refresh(0);
-    return { status: 200, body: { kept: which } };
+    return { status: 200, body: { kept: what, away } };
   } catch (e) {
     refresh(0);
     return { status: 409, body: { error: e.message } };
   }
 }
+const keep = (id, which, key) => settled(id, `kept the ${which}`, ({ slot, cls }) => (slot.section ? pickAvatar : pickVersion)(slot, cls, which, key));
+const back = (id, name) => settled(id, `${name} is back`, ({ slot, cls }) => (slot.section ? bringBackAvatar : bringBack)(slot, cls, name));
 
 /** The right times put into a drawing's file, and nothing else (`putTimes`). */
-function times(id) {
+async function times(id) {
   const found = slotOf(id);
   const file = aseFile(id);
   if (!found || !isFramed(found.cls) || !existsSync(file)) return { status: 404, body: { error: `no animation file for "${id}"` } };
   try {
-    const { kept, ms } = putTimes(found.slot, found.cls);
+    const { kept, ms } = await inTurn(id, () => putTimes(found.slot, found.cls));
     documents.set(id, { ...documents.get(id), ms });
     log(`${id}: the frame times are in ${file}; the file as it was is ${kept}`);
     refresh(0);
@@ -308,7 +325,7 @@ async function done(id) {
   if (!found) return { status: 404, body: { error: `no slot "${id}"` } };
   const { slot, cls, file } = found;
   if (slot.section ? existsSync(aseFile(id)) : isFramed(cls)) {
-    try { documents.set(id, await (slot.section ? saveAvatar : saveStrip)(slot, cls)); }
+    try { noted(id, await (slot.section ? saveAvatar : saveStrip)(slot, cls)); }
     catch (e) {
       documents.set(id, { error: e.message });
       refresh(0);
@@ -317,7 +334,7 @@ async function done(id) {
   }
   if (documents.get(id)?.conflict) {
     refresh(0);
-    return { status: 409, body: { error: 'There are two versions of this drawing. Pick the one to keep first.' } };
+    return { status: 409, body: { error: 'There is more than one version of this drawing. Pick the one to keep first.' } };
   }
   if (!existsSync(file)) return { status: 409, body: { error: 'Nothing drawn yet.' } };
   const master = loadPalette(readFileSync('palette/resurrect-64.hex', 'utf8'));
@@ -377,7 +394,12 @@ function send(res, status, body, type = 'application/json; charset=utf-8', cache
  * buttons are for (SITE) and nothing else, and what is the artist's alone to press (OWN) comes from this
  * desk's page or from nowhere.
  */
-const SITE = /^\/api\/(start|done|reopen)\//, OWN = /^\/api\/(update|times|keep)(\/|$)/;
+const SITE = /^\/api\/(start|done|reopen)\//, OWN = /^\/api\/(update|times|keep|back|first)(\/|$)/;
+/** Whether this desk's own page asks, or a program on this computer: not another page, and not one that hides which it is. */
+function ownPage(req) {
+  const site = req.headers['sec-fetch-site'];
+  return (!req.headers.origin || req.headers.origin === URL_) && (!site || site === 'same-origin' || site === 'none');
+}
 function guard(req, res, path) {
   if (!HOSTS.has(req.headers.host ?? '')) return send(res, 421, { error: 'not this desk' }), false;
   const origin = req.headers.origin, own = origin === URL_;
@@ -413,7 +435,7 @@ const server = createServer(async (req, res) => {
     if (path === null) return send(res, 400, { error: 'that address cannot be read' });
     if (req.method === 'GET' && path === '/events') {
       // For this desk's own page alone: it also says what is first today.
-      if (req.headers.origin && req.headers.origin !== URL_) return send(res, 403, { error: 'only for the desk itself' });
+      if (!ownPage(req)) return send(res, 403, { error: 'only for the desk itself' });
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
       clients.add(res);
       lastSeen = Date.now();
@@ -425,12 +447,14 @@ const server = createServer(async (req, res) => {
       last ??= await snapshot();
       // Today's list is for this desk's own page: the website may ask how the desk stands, not for that.
       const { today, ...rest } = last;
-      return send(res, 200, req.headers.origin && req.headers.origin !== URL_ ? rest : last);
+      return send(res, 200, ownPage(req) ? last : rest);
     }
     if (req.method === 'POST' && path === '/api/update') {
       if (!(await deskVersion()).newer) return send(res, 409, { error: 'This is the newest desk already.' });
       if (!artDesk) return send(res, 409, { error: process.platform === 'win32' ? 'Close this page, wait ten minutes, and open the Art desk shortcut again.' : 'Stop the desk in its terminal (Ctrl+C) and run npm run desk again.' });
       send(res, 200, { updating: true });
+      // Every open page waits for the new one instead of saying that the desk has stopped.
+      for (const page of clients) page.write('event: restarting\ndata: 1\n\n');
       startAfter(artDesk);
       return void stop('the newer desk was asked for');
     }
@@ -444,18 +468,22 @@ const server = createServer(async (req, res) => {
       const out = await { start, done, reopen, times }[verb](id);
       return send(res, out.status, out.body);
     }
-    let m = /^\/api\/keep\/([\w.-]+)\/(file|frames)\/([\d.-]+)$/.exec(path);
+    let m = /^\/api\/(first|keep|back)\/([\w.-]+)(?:\/([\w.-]+))?(?:\/(\w+))?$/.exec(path);
     if (req.method === 'POST' && m) {
-      const out = await keep(m[1], m[2], m[3]);
+      const [, verb, id, which, key] = m;
+      const out = verb === 'first' && !which ? await start(id, true)
+        : verb === 'keep' && key && ['file', 'frames', 'picture'].includes(which) ? await keep(id, which, key)
+        : verb === 'back' && which && !key ? await back(id, which) : { status: 404, body: { error: 'not found' } };
       return send(res, out.status, out.body);
     }
-    // The two drawings of a slot that has two, to choose between.
-    m = /^\/version\/([\w.-]+)\/(file|frames)\.png$/.exec(path);
+    // The versions of a drawing that has more than one to choose between, and those that gave way.
+    m = /^\/version\/([\w.-]+)\/(?:(file|frames|picture)|(replaced-[\w.-]+))\.png$/.exec(path);
     if (req.method === 'GET' && m) {
-      const found = documents.get(m[1])?.conflict && slotOf(m[1]);
-      if (!found) return send(res, 404, { error: 'one version only' });
-      const { cls, slot } = found;
-      return send(res, 200, Buffer.from(await encodePixels(cls.w, cls.h * cls.frames, (await versions(slot, cls))[m[2]], palette())), TYPES['.png']);
+      if (!ownPage(req)) return send(res, 403, { error: 'only for the desk itself' });
+      const [, id, which, copy] = m, found = (copy ? keptCopies(id).some((k) => k.name === copy) : documents.get(id)?.conflict) && inWork(id);
+      if (!found) return send(res, 404, { error: 'no such version' });
+      const { cls, slot } = found, px = await (slot.section ? avatarVersion : stripVersion)(slot, cls, which ?? copy).catch(() => null);
+      return px ? send(res, 200, Buffer.from(await encodePixels(cls.w, cls.h * cls.frames, px, palette())), TYPES['.png']) : send(res, 404, { error: 'no such version' });
     }
     m = /^\/art\/([\w.-]+)\.png$/.exec(path);
     if (req.method === 'GET' && m) {
@@ -474,7 +502,7 @@ const server = createServer(async (req, res) => {
     m = /^\/codex\/([a-z-]+)\.webp$/.exec(path);
     if (req.method === 'GET' && m) {
       // OpenAI's drawings: for this desk's own page, never another's, the website's included.
-      if (req.headers['sec-fetch-site'] ? req.headers['sec-fetch-site'] !== 'same-origin' : req.headers.origin && req.headers.origin !== URL_) return send(res, 403, { error: 'only for the desk itself' });
+      if (!ownPage(req)) return send(res, 403, { error: 'only for the desk itself' });
       const sheet = petSheet(m[1]);
       return sheet ? send(res, 200, sheet, 'image/webp', 'private, max-age=3600') : send(res, 404, { error: 'no such pet here' });
     }

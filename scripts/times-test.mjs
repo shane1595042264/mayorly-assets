@@ -118,7 +118,7 @@ try {
 
   // Who may press. The website keeps what its own buttons are for.
   const site = 'https://shanejli.com', at = mine.read(file(two)), ask = (path, from, method) => desk.press(path, { from, method, status: null, headers: method ? { 'access-control-request-method': 'POST' } : {} });
-  for (const path of ['update', `times/${two.id}`, `keep/${two.id}/file/1-2`]) {
+  for (const path of ['update', `times/${two.id}`, `keep/${two.id}/file/12ab`, `back/${two.id}/replaced-never.png`, `first/${two.id}`]) {
     for (const from of [site, 'https://www.shanejli.com', 'null', 'https://example.com', null]) assert.equal(await ask(path, from), 403, `${path} from ${from}`);
     assert.equal(await ask(path, site, 'OPTIONS'), 403);
     assert.ok([200, 409].includes(await ask(path, desk.url)), `${path} from the desk's own page`);
@@ -132,6 +132,9 @@ try {
   }
   const seen = await desk.state({ origin: site });
   assert.ok(seen.slots.length && !('today' in seen));
+  // A page elsewhere that hides which one it is gets neither the list nor the live state.
+  for (const hides of ['cross-site', 'same-site']) assert.ok(!('today' in await desk.state({ 'sec-fetch-site': hides })), hides);
+  for (const own of [{}, { 'sec-fetch-site': 'same-origin' }, { 'sec-fetch-site': 'none' }]) assert.ok('today' in await desk.state(own));
   console.log('ok    the times, a pick and a newer desk are pressed on the desk\'s own page alone');
 } finally { await all.close(); }
 
@@ -145,11 +148,16 @@ try {
   assert.throws(() => giveWay('a.b', f, Buffer.from('what was read'), 'new'), /saved just now/);
   assert.deepEqual([readFileSync(f, 'utf8'), names()], ['a newer save', ['a.b.aseprite']]);
   const tab = openSync(f, 'r+');
-  const copy = giveWay('a.b', f, Buffer.from('a newer save'), 'new');
+  const copy = `work/a.b/${giveWay('a.b', f, Buffer.from('a newer save'), 'new')}`;
   writeSync(tab, 'still writes', 0);
   closeSync(tab);
   assert.deepEqual([readFileSync(f, 'utf8'), readFileSync(copy, 'utf8')], ['new', 'still writes']);
-  assert.notEqual(giveWay('a.b', f, Buffer.from('new'), 'newer'), copy, 'two in one second');
+  assert.notEqual(`work/a.b/${giveWay('a.b', f, Buffer.from('new'), 'newer')}`, copy, 'two in one second');
+  assert.equal(names().length, 3);
+  // Without `keep` the file before it goes, unless something was saved into it in that moment; the same bytes are kept once.
+  assert.equal(giveWay('a.b', f, Buffer.from('newer'), 'newest', { keep: false }), null);
+  writeFileSync(f, 'new');
+  assert.ok(names().includes(giveWay('a.b', f, Buffer.from('new'), 'newest')));
   assert.equal(names().length, 3);
   console.log('ok    a save in the moment of the press is kept');
 } finally { process.chdir(was); rmSync(dir, { recursive: true, force: true }); }

@@ -96,7 +96,7 @@ observe('art', watched, name => {
 
 const callbacks = {
   onSave(id, { extra, conflict }) {
-    if (conflict) console.log(`${id}  the file and the old frames differ: nothing was written. Pick one on the desk (npm run desk)`);
+    if (conflict) console.log(`${id}  there is more than one version of it, so nothing was written. Open the desk and pick the one to keep`);
     if (extra.length) console.log(`${id}  ${extra.join(', ')} left out of the strip`);
   },
   onError: (id, e) => console.log(`${time()} ${R('x')} ${B(id)}  ${e.message}`),
