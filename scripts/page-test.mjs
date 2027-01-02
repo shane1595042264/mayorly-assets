@@ -2,8 +2,9 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
@@ -504,8 +505,8 @@ async function devtools(profile, url, child) {
 
 async function browser(chrome) {
   const server = await serve();
-  mkdirSync('.desk', { recursive: true });
-  const scratch = mkdtempSync(resolve('.desk', 'page-test-'));
+  // A short path: Chrome keeps a socket in its profile, whose name may not be long.
+  const scratch = mkdtempSync(join(tmpdir(), 'desk-page-'));
   const profile = join(scratch, 'profile');
   const cdp = typeof WebSocket !== 'undefined';
   const child = spawn(chrome, [
@@ -533,7 +534,7 @@ async function browser(chrome) {
     await closed;
     clearTimeout(timer);
     server.close();
-    rmSync(scratch, { recursive: true, force: true, maxRetries: 3 });
+    rmSync(scratch, { recursive: true, force: true, maxRetries: 20, retryDelay: 150 });
   }
 }
 
