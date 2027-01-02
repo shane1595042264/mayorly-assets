@@ -153,6 +153,14 @@ function clean(temp) {
   if (!existsSync(join(temp, 'previous'))) rmSync(temp, { recursive: true, force: true });
 }
 
+/**
+ * macOS notes every app that ran once, with the link it opens, and keeps the note when the app is gone.
+ * One that is no longer to be opened is taken out, or the website's Start may reach it.
+ */
+export function forget(app) {
+  spawnSync('/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister', ['-u', app], { stdio: 'ignore' });
+}
+
 function install(app, folder) {
   mkdirSync(folder, { recursive: true });
   const temp = mkdtempSync(join(folder, '.art-desk-'));
@@ -206,6 +214,9 @@ async function main() {
     if (!['EACCES', 'EPERM', 'EROFS'].includes(e.code)) throw e;
     dest = install(app, join(homedir(), 'Applications'));
   }
+  // Only the installed one opens the link.
+  forget(app);
+  rmSync(app, { recursive: true, force: true });
   console.log(`Installed ${dest}. Open Art Desk from Spotlight or the Dock.`);
 }
 

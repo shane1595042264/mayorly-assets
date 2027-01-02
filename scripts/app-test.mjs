@@ -8,7 +8,7 @@ import { join, resolve } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { promisify } from 'node:util';
 import { parsePNG } from '../lib/validate.mjs';
-import { iconPNG, iconSource, infoPlist, searchPaths, signingIdentity } from './app.mjs';
+import { forget, iconPNG, iconSource, infoPlist, searchPaths, signingIdentity } from './app.mjs';
 
 const read = (file) => readFileSync(file, 'utf8');
 
@@ -269,6 +269,7 @@ async function macTest() {
       await close(other);
     }
   } finally {
+    forget(join(built, 'Art Desk.app'));
     rmSync(temp, { recursive: true, force: true });
   }
 }

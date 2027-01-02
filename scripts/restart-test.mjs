@@ -2,14 +2,14 @@
 // address nobody can read, then started again in a quiet moment and in moments that are not.
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { get } from 'node:http';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
-import { drawings, restart, running, untouched, whyNot } from '../lib/restart.mjs';
+import { drawings, editors, restart, running, untouched, whyNot } from '../lib/restart.mjs';
 import { programHash } from '../lib/version.mjs';
 
 const home = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -66,10 +66,16 @@ try {
   assert.equal((await fetch(`${url}/api/sync`, { method: 'POST', headers: from })).status, 403);
   assert.equal((await fetch(`${url}/api/state`, { headers: from })).headers.get('access-control-allow-origin'), null);
   assert.ok(!(await head()).join().includes('localhost:3000'));
+  // The folder of its log is gone: the next line makes it anew, and no request ends the desk.
+  renameSync(join(root, '.desk'), join(scratch, 'desk-folder'));
+  const done = (await state()).slots.find(s => s.phase === 'done');
+  for (const verb of ['reopen', 'done']) assert.equal((await fetch(`${url}/api/${verb}/${done.id}`, { method: 'POST', headers: { 'x-art-desk': '1' } })).status, 200);
+  assert.ok((await state()).slots.length && first.exitCode === null);
   first.kill();
   await new Promise(ok => first.once('exit', ok));
   const open = start(`${dev}, "><script>`);
   await until(async () => (await state()).sync.state === 'ok', 'the desk for the dev server');
+  assert.match(readFileSync(join(root, '.desk/desk.log'), 'utf8'), /""><script>" is left out\. Write it like/);
   const [csp, html] = await head();
   assert.equal(csp, `frame-ancestors 'self' https://shanejli.com https://www.shanejli.com ${dev}`);
   assert.ok(html.includes(`<meta name="art-desk-sites" content="${dev}">`) && !html.includes('"><script>"'));
@@ -107,10 +113,46 @@ try {
     assert.equal(r.now.hash, programHash(root));
     assert.notEqual(r.now.hash, was.hash);
     assert.deepEqual(drawings(root), before);
-    assert.deepEqual(r.aseprite, running('aseprite'));
+    assert.ok(r.aseprite.every(a => running('aseprite').includes(a)));
     await until(async () => (await state()).sync.state === 'ok', 'GitHub after the restart');
     assert.deepEqual(drawings(root), before);
     console.log('ok    the desk stops by itself, sends what is unsent, comes back with the newer program, and no drawing moved');
+
+    // An Aseprite with a window that ends meanwhile is said; one a test runs without a window is nobody's.
+    const named = (...words) => {
+      const child = spawn('/bin/bash', ['-c', 'exec -a "$0/aseprite" /bin/sh -c "sleep 300; :" aseprite "$@"', scratch, ...words], { stdio: 'ignore', detached: true });
+      children.push(child);
+      return child;
+    };
+    const end = child => { try { process.kill(-child.pid, 'SIGKILL'); } catch { /* gone */ } };
+    const window = named('a.aseprite'), batch = named('-b', 'a.aseprite', '--save-as', 'b.png');
+    const has = (list, child) => list.some(a => a.startsWith(`${child.pid} `));
+    await until(async () => has(running('aseprite'), window) && has(running('aseprite'), batch), 'the two stand-ins');
+    assert.deepEqual([has(editors(), window), has(editors(), batch)], [true, false]);
+    await go({ start: async () => { end(batch); start(); } });
+    await until(async () => (await state()).sync.state === 'ok', 'the desk beside a batch run');
+    await assert.rejects(go({ start: async () => { end(window); start(); } }), new RegExp(`runs again, but Aseprite \\(${window.pid} since .*\\) does not run any more`));
+    await until(async () => (await state()).sync.state === 'ok', 'the desk after that');
+    console.log('ok    an Aseprite that is gone afterwards is said, a run without a window is not');
+
+    // After the stop the message says how the desk stands.
+    const truth = async (start, why) => { const e = await go({ start }).then(() => assert.fail('no error'), e => e); assert.match(e.message, why); assert.doesNotMatch(e.message, /Nothing was touched/); };
+    await truth(async () => { throw new Error('open: no.'); }, /has stopped and could not be started again: open: no\. Press Start the desk/);
+    start();
+    await until(async () => (await state()).sync.state === 'ok', 'the desk again');
+    let squatter;
+    await truth(async () => { squatter = createServer(s => s.destroy()).listen(port, '127.0.0.1'); await sleep(300); }, /has stopped and could not be started again: Port \d+ belongs to something else/);
+    await new Promise(ok => squatter.close(ok));
+    const slow = start();
+    await until(async () => (await state()).sync.state === 'ok', 'the desk once more');
+    process.kill(slow.pid, 'SIGSTOP');
+    const waits = go({ patience: 1500, start: async () => assert.fail('nothing to start') });
+    await assert.rejects(waits, /was told to stop and has not ended in 1\.5 s.*ends by itself once it can/);
+    process.kill(slow.pid, 'SIGCONT');
+    await new Promise(ok => slow.exitCode !== null ? ok() : slow.once('exit', ok));
+    start();
+    await until(async () => (await state()).sync.state === 'ok', 'the last one');
+    console.log('ok    what is said after the stop is true: stopped and not started, or still stopping');
 
     // Something that changes a drawing meanwhile is said, not passed over.
     await assert.rejects(go({ start: async () => { writeFileSync(join(root, 'art/icon.tomato@1x.png'), readFileSync(join(root, 'art/tile.floor.wood@1x.png'))); start(); } }), /changed meanwhile: art\/icon\.tomato@1x\.png/);
