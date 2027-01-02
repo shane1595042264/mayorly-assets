@@ -120,19 +120,25 @@ function standIn(dir) {
   return file;
 }
 
+/** Start on the site, and the desk that answers, looked at in the site's page. */
+async function withRunning(page, github) {
+  if (github) await page.ask(github, () => document.querySelector('#start').click());
+  const live = await page.frame(href => href.startsWith(`${DESK}/`), 'The desk on this computer');
+  const data = await (await fetch(`${HERE}/api/state`)).json();
+  console.log(`ok    Start puts the desk in the page: ${check(await page.ask(live, readFrames, ids(data)), data, !!data.codex.length)}`);
+}
+
 async function withDesk(page, github) {
   mkdirSync('.desk', { recursive: true });
   const dir = mkdtempSync(resolve('.desk', 'site-'));
   const desk = spawn(process.execPath, ['scripts/desk.mjs', '--no-open', '--no-sync', '--no-app'], { stdio: 'ignore', env: { ...process.env, CODEX_PETS: standIn(dir), DESK_PORT: new URL(HERE).port } });
   try {
     for (let i = 0; i < 100; i++) {
-      if (await fetch(`${HERE}/api/state`).then(r => r.ok, () => false)) break;
+      const up = await fetch(`${HERE}/api/state`).then(r => r.json(), () => null);
+      if (up) { assert.deepEqual(up.codex, ['dewey'], 'the stand-in pet'); break; }
       await sleep(100);
     }
-    await page.ask(github, () => document.querySelector('#start').click());
-    const live = await page.frame(href => href.startsWith(`${DESK}/`), 'The desk on this computer');
-    const data = await (await fetch(`${HERE}/api/state`)).json();
-    console.log(`ok    Start puts the desk in the page: ${check(await page.ask(live, readFrames, ids(data)), data, true)}`);
+    await withRunning(page, github);
   } finally {
     desk.kill();
     rmSync(dir, { recursive: true, force: true });
@@ -145,16 +151,11 @@ const data = await sameFiles(sha);
 const page = await openPage(`${SITE}/art-desk`, { flags: ['--disable-features=LocalNetworkAccessChecks', ...(process.env.CHROME_FLAGS?.split('|') ?? [])] });
 try {
   const running = await fetch(`${HERE}/api/state`).then(r => r.ok, () => false);
-  const github = running ? null : await page.frame(href => href.includes(`/art-desk/page/${sha}/index.html`), 'The page from GitHub');
-  if (github) {
-    console.log(`ok    from GitHub: ${check(await page.ask(github, readFrames, ids(data)), data, false)}`);
-    await withDesk(page, github);
-  } else {
-    // Somebody's own desk is up: only looked at, by a page of its own.
-    const live = await page.frame(href => href.startsWith(`${DESK}/`), 'The desk on this computer');
-    const here = await (await fetch(`${HERE}/api/state`)).json();
-    console.log(`ok    the desk on this computer: ${check(await page.ask(live, readFrames, ids(here)), here, !!here.codex?.length)}`);
-  }
+  const first = await page.frame(href => href.includes(`/art-desk/page/${sha}/index.html`) || href.startsWith(`${DESK}/`), 'The desk\'s page');
+  const live = await page.ask(first, () => !location.pathname.startsWith('/art-desk/'));
+  if (!live) console.log(`ok    from GitHub: ${check(await page.ask(first, readFrames, ids(data)), data, false)}`);
+  // Somebody's own desk is up already: it is only looked at.
+  await (running ? withRunning(page, live ? null : first) : withDesk(page, first));
 } finally {
   await page.close();
 }

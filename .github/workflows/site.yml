@@ -1,0 +1,32 @@
+name: site
+
+# shanejli.com/art-desk shows this repo's desk/, and the website changes without this repo. So the live
+# page is opened in a real Chrome after each push and once a day, and every drawing with frames has to
+# show, for each frame, its number, what it is for, how long it lasts and the example over it
+# (scripts/site-test.mjs). Reads only.
+
+on:
+  push:
+    branches: [main]
+    paths: ['desk/**', 'lib/**', 'scripts/**', 'slots/**', 'classes.json', '.github/workflows/site.yml']
+  schedule:
+    - cron: '17 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site
+  cancel-in-progress: true
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node scripts/site-test.mjs
