@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
+import { request } from 'node:http';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -20,8 +21,26 @@ export async function until(check, what, seconds = 30) {
   throw new Error(`${what} did not come${last ? `: ${last.message}` : ''}`);
 }
 
-const freePort = () => new Promise(ok => {
-  const s = createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => ok(port)); });
+const given = new Set();
+async function freePort() {
+  for (;;) {
+    const port = await new Promise(ok => {
+      const s = createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => ok(port)); });
+    });
+    if (!given.has(port)) { given.add(port); return port; }
+  }
+}
+
+/**
+ * One question to a desk, over a connection of its own. A test stands still while it runs git or files a
+ * ticket, and a desk closes a line nobody used for five seconds: a press on that one would be lost.
+ */
+const ask = (url, { method = 'GET', headers = {} } = {}) => new Promise((ok, no) => {
+  const r = request(url, { method, headers, agent: false }, async res => {
+    let text = '';
+    try { for await (const part of res.setEncoding('utf8')) text += part; ok({ status: res.statusCode, text }); } catch (e) { no(e); }
+  });
+  r.on('error', no).end();
 });
 
 /**
@@ -87,12 +106,11 @@ export function copies(name, undrawn = []) {
       { cwd: computer.root, stdio: 'ignore', env: { ...process.env, ART_DESK_TODAY: '', DESK_ORIGINS: '', DESK_PORT: String(port), ASEPRITE: stub, ...env } });
     const d = {
       url, child,
-      state: async headers => (await fetch(`${url}/api/state`, { headers })).json(),
+      state: async headers => JSON.parse((await ask(`${url}/api/state`, { headers })).text),
       slot: async id => { const s = await d.state(); return [...s.slots, ...s.avatar.slots].find(x => x.id === id); },
       /** A press on the desk's own page, or as `from` says (null: a program that names no page). */
       async press(path, { from = url, status = 200, method = 'POST', headers = {} } = {}) {
-        const r = await fetch(`${url}/api/${path}`, { method, headers: { 'x-art-desk': '1', ...(from ? { origin: from } : {}), ...headers } });
-        const text = await r.text();
+        const r = await ask(`${url}/api/${path}`, { method, headers: { 'x-art-desk': '1', ...(from ? { origin: from } : {}), ...headers } }), { text } = r;
         if (status) assert.equal(r.status, status, `${path}: ${text}`);
         return status ? JSON.parse(text || '{}') : r.status;
       },

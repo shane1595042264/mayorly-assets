@@ -36,21 +36,27 @@ async function round(name, play) {
   } finally { await all.close(); }
 }
 
-/** Everything is on GitHub, its two generated files are what the rest comes to, and the page says so. */
+/**
+ * Everything is on GitHub, its two generated files are what the rest comes to, and the page says so.
+ * Looked at as a whole again and again, since the desk goes on between two looks; and for half a minute
+ * only, so that what the desk's own round every 100 seconds would mend is no pass.
+ */
 async function inStep({ all, mine, desk }, { done = [], open = [], wip = [] }, label) {
-  const state = await until(async () => {
+  await until(async () => {
     const { sync } = await desk.state();
-    return sync.state === 'ok' && all.onGitHub('rev-parse', 'main') === mine.git('rev-parse', 'HEAD') && sync;
+    assert.equal(sync.state, 'ok', label);
+    assert.deepEqual(sync.wip, wip, `${label}: what the page calls in progress`);
+    assert.equal(all.onGitHub('rev-parse', 'main'), mine.git('rev-parse', 'HEAD'), `${label}: main`);
+    const made = JSON.parse(all.github('main', 'desk.json')), on = id => made.slots.find(s => s.id === id);
+    for (const id of done) {
+      assert.equal(on(id)?.phase, 'done', `${label}: ${id}`);
+      assert.equal(JSON.parse(all.github('main', existsSync(mine.file(`tickets/${id}.json`)) ? `tickets/${id}.json` : `slots/${id}.json`)).status, 'done', label);
+      assert.ok(all.github('main', art(id)).equals(mine.read(art(id))), `${label}: the picture of ${id}`);
+    }
+    for (const id of open) assert.equal(on(id)?.status, 'open', `${label}: ${id}`);
+    for (const id of wip) assert.ok(all.github('desk-wip', art(id))?.equals(mine.read(art(id))), `${label}: ${id} in progress`);
+    return true;
   }, `${label}: in step`).catch(async e => { throw new Error(`${e.message}\n${JSON.stringify((await desk.state()).sync)}\n${desk.log()}`); });
-  const made = JSON.parse(all.github('main', 'desk.json')), on = id => made.slots.find(s => s.id === id);
-  for (const id of done) {
-    assert.equal(on(id)?.phase, 'done', `${label}: ${id}`);
-    assert.equal(JSON.parse(all.github('main', existsSync(mine.file(`tickets/${id}.json`)) ? `tickets/${id}.json` : `slots/${id}.json`)).status, 'done', label);
-    assert.ok(all.github('main', art(id)).equals(mine.read(art(id))), `${label}: the picture of ${id}`);
-  }
-  for (const id of open) assert.equal(on(id)?.status, 'open', `${label}: ${id}`);
-  for (const id of wip) assert.ok(all.github('desk-wip', art(id))?.equals(mine.read(art(id))), `${label}: ${id} in progress`);
-  assert.deepEqual(state.wip, wip, label);
   const fresh = all.clone(`fresh-${label.replace(/\W+/g, '-')}`);
   fresh.node(['scripts/readme-status.mjs']);
   fresh.node(['scripts/desk-state.mjs']);
