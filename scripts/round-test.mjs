@@ -16,7 +16,9 @@ import { readTickets } from '../lib/tickets.mjs';
 import { loadPalette, parsePNG } from '../lib/validate.mjs';
 
 const home = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const start = Date.now();
 const scratch = mkdtempSync(join(tmpdir(), 'art-desk-round-'));
+process.on('exit', () => rmSync(scratch, { recursive: true, force: true }));
 const root = join(scratch, 'artist'), github = join(scratch, 'github.git'), list = join(scratch, 'private', 'today.json');
 const SECRET = ['zebrawhy', 'zebranote', 'zebratip', 'zebracheck', 'zebraskill', 'today.json'];
 const said = (slot, n) => ({ slot, lesson: { number: n, skill: `zebraskill ${n}`, tip: `zebratip ${n}`, check: `zebracheck ${n}`, why: `zebrawhy ${n}` } });
@@ -47,10 +49,15 @@ for (const bad of ['{', '[]', '{"today":"a"}', '{"today":[{"lesson":{}}]}', 'nul
 }
 put([said('nobody', 1)]);
 assert.deepEqual(readToday(list, known), { slots: [], problem: 'Today\'s list names nobody, which this desk does not have, so this is the usual order.' });
-put([said('b', 1), said('nobody', 2), { slot: 'a' }, said('c', 4)]);
+put([said('b', 1), said('nobody', 2), { slot: 'a' }, said('c', 4), said('d', 5)]);
 const some = readToday(list, known);
-assert.deepEqual(some.slots.map(s => s.id), ['b', 'a']);
+assert.deepEqual(some.slots.map(s => s.id), ['b', 'a', 'c'], 'one that is not here takes nobody\'s place');
 assert.equal(some.problem, 'Today\'s list names nobody, which this desk does not have.');
+put([said('a', 1), said('a', 2), said('b', 3)]);
+assert.deepEqual(readToday(list, known).slots.map(s => [s.id, s.number]), [['a', 1], ['b', 3]], 'named twice: the first counts');
+put([...['no.a', 'no.b', 'no.c', 'no.d', 'no.a'].map(said), said('d', 6)]);
+const late = readToday(list, known);
+assert.deepEqual([late.slots.map(s => s.id), late.problem], [['d'], 'Today\'s list names no.a, no.b and no.c and 1 more, which this desk does not have.']);
 put(['a', 'b', 'c', 'd'].map(said));
 assert.deepEqual(readToday(list, known).slots.map(s => s.id), ['a', 'b', 'c']);
 assert.doesNotMatch(JSON.stringify(readToday(list, known)), /zebrawhy|zebranote/);
@@ -64,23 +71,37 @@ try {
   const pictures = new Set(readTickets(home).map(s => `art/${s.id}@1x.png`));
   for (const f of files) if (!/^tickets\/.*\.json$/.test(f) && !pictures.has(f)) cpSync(join(home, f), join(root, f));
   execFileSync('git', ['init', '--quiet', '--bare', '-b', 'main', github]);
+  there('config', 'gc.auto', '0');
+  there('config', 'gc.pruneExpire', 'never');
   git('init', '--quiet', '-b', 'main');
   git('config', 'user.name', 'Test');
   git('config', 'user.email', 'test@example.com');
   git('config', 'core.hooksPath', '.githooks');
+  execFileSync(process.execPath, ['scripts/desk-state.mjs'], { cwd: root, env: { ...process.env, ART_DESK_TODAY: '' } });
   git('add', '-A');
   git('-c', 'core.hooksPath=/dev/null', 'commit', '--quiet', '-m', 'A copy');
   git('remote', 'add', 'origin', github);
   git('push', '--quiet', '--no-verify', 'origin', 'main');
-  const file = (...args) => execFileSync(process.execPath, [join(root, 'scripts/ticket.mjs'), ...args], { cwd: scratch, encoding: 'utf8', env: { ...process.env, ART_DESK_TICKET_SELF: '1' } });
+  const file = (...args) => execFileSync(process.execPath, [join(root, 'scripts/ticket.mjs'), ...args], { cwd: scratch, encoding: 'utf8', env: { ...process.env, ART_DESK_TICKET_DIR: '' } });
 
+  // Keep the desk from reading drawings out of an installed app during this round.
+  const pets = join(scratch, 'pets.asar');
+  const header = Buffer.from(JSON.stringify({ files: { 'test-spritesheet-v1.ab.webp': { size: 0, offset: '0' } } }));
+  const lead = Buffer.alloc(16);
+  lead.writeUInt32LE(header.length + 8, 4);
+  lead.writeUInt32LE(header.length, 12);
+  writeFileSync(pets, Buffer.concat([lead, header]));
   const fake = join(scratch, 'aseprite'), opened = join(scratch, 'opened');
   writeFileSync(fake, `#!/bin/sh\nfor f in "$@"; do echo "$f"; done >> "${opened}"\n`, { mode: 0o755 });
   put([said('tomato.hands', 1), said('vt.body', 2)]);
   mkdirSync(join(root, '.desk'), { recursive: true });
   execFileSync(process.execPath, ['scripts/today.mjs', list], { cwd: root });
-  desk = spawn(process.execPath, ['scripts/desk.mjs', '--no-open', '--no-app', '--log', '.desk/desk.log'], { cwd: root, stdio: 'ignore', env: { ...process.env, ART_DESK_TODAY: '', DESK_PORT: String(port), DESK_ORIGINS: '', ASEPRITE: fake } });
+  const settingsList = join(scratch, 'private', 'settings-list.json');
+  writeFileSync(settingsList, JSON.stringify({ today: [said('site.door', 8)] }));
+  writeFileSync(join(root, '.desk/settings.json'), JSON.stringify({ today: settingsList }));
+  desk = spawn(process.execPath, ['scripts/desk.mjs', '--no-open', '--no-app', '--log', '.desk/desk.log'], { cwd: root, stdio: 'ignore', env: { ...process.env, CODEX_PETS: pets, ART_DESK_TODAY: list, DESK_PORT: String(port), DESK_ORIGINS: '', ASEPRITE: fake } });
   const first = await until(async () => { const s = await state(); return s.sync.state === 'ok' && s; }, 'the desk');
+  assert.deepEqual(first.today.slots.map(s => s.id), ['vt.body'], 'the environment list takes the place of the settings list');
   assert.equal(first.today.problem, 'Today\'s list names tomato.hands, which this desk does not have.');
 
   // Filed from another folder while the desk runs; here with the next pull, which comes by itself within two minutes.
@@ -109,6 +130,8 @@ try {
   assert.deepEqual([made.w, made.h, made.frames, made.ms], [32, 24, 2, [400, 300]]);
   const door = (await parsePNG(new Uint8Array(readFileSync(join(root, 'art/site.door@1x.png'))))).meta;
   assert.deepEqual([door.w, door.h], [24, 48]);
+  // A blank canvas is local work and is not part of the branch for drawings in progress.
+  rmSync(join(root, 'art/site.door@1x.png'));
   assert.match((await post('done/tomato.hands', 409)).error, /does not pass yet|Nothing drawn/);
 
   // Drawn here by a program, on a copy.
@@ -119,6 +142,13 @@ try {
   await post('sync');
   const names = ref => there('ls-tree', '-r', '--name-only', ref).toString().split('\n');
   assert.ok(names('desk-wip').includes('art/tomato.hands@1x.png') && !names('main').includes('art/tomato.hands@1x.png'), 'in progress it is on its own branch');
+  const firstWip = there('rev-parse', 'desk-wip').toString().trim();
+  px.set([174, 35, 52, 255], (5 * 32 + 21) * 4);
+  writeFileSync(doc, writeAse({ id: 'tomato.hands', w: 32, h: 24, ms: [400, 300], px, palette: pal }));
+  await until(async () => {
+    await post('sync');
+    return there('rev-parse', 'desk-wip').toString().trim() !== firstWip;
+  }, 'a new save on the branch');
   await post('done/tomato.hands');
   await until(async () => names('main').includes('art/tomato.hands@1x.png'), 'the finished drawing on GitHub');
   assert.equal(JSON.parse(there('show', 'main:tickets/tomato.hands.json')).status, 'done');
@@ -131,15 +161,40 @@ try {
   const site = await state({ origin: 'https://shanejli.com' });
   assert.ok(site.slots.length && !('today' in site));
   assert.equal((await fetch(`${url}/events`, { headers: { origin: 'https://shanejli.com' } })).status, 403);
-  // Every object GitHub was ever given, on every branch, read for the private words.
-  const objects = there('rev-list', '--objects', '--all').toString().trim().split('\n').map(l => l.split(' ')[0]);
-  const all = execFileSync('git', ['--git-dir', github, 'cat-file', '--batch'], { input: objects.join('\n'), maxBuffer: 1e9 }).toString('latin1');
+  // Every object GitHub was given, including old saves no branch names now.
+  const entries = there('cat-file', '--batch-all-objects', '--batch-check=%(objectname) %(objecttype)').toString().trim().split('\n').map(line => line.split(' '));
+  const objects = entries.map(([id]) => id);
+  const all = execFileSync('git', ['--git-dir', github, 'cat-file', '--batch'], { input: objects.join('\n') + '\n', maxBuffer: 1e9 }).toString('latin1');
   assert.ok(objects.length > 50 && all.includes('Both read at 1x beside the face.'));
-  // This test and the code name the file they read; no words of it may be there.
+  // The source of this test names the words, but no second copy of them may be sent.
   for (const word of SECRET.slice(0, -1)) assert.equal(all.split(word).length - 1, readFileSync(fileURLToPath(import.meta.url), 'latin1').split(word).length - 1, `"${word}" reached GitHub`);
   assert.ok(!all.includes(scratch), 'a path of this computer reached GitHub');
+  const clean = join(scratch, 'without-list');
+  execFileSync('git', ['clone', '--quiet', github, clean]);
+  const commits = entries.filter(([, type]) => type === 'commit').map(([id]) => id);
+  const reachable = new Set(there('rev-list', '--all').toString().trim().split('\n'));
+  assert.ok(commits.some(id => !reachable.has(id)), 'a save replaced on desk-wip is still read');
+  const messages = new Set(['A copy', 'Ticket: tomato.hands', 'Ticket: site.door', 'Art desk: tomato.hands done', 'Art desk, in progress: tomato.hands', 'Art desk: nothing in progress']);
+  for (const commit of commits) {
+    const message = there('log', '-1', '--format=%B', commit).toString().trim();
+    assert.ok(messages.has(message), `the desk sent an unknown message: ${message}`);
+    const actual = there('show', `${commit}:desk.json`);
+    const parsed = JSON.parse(actual);
+    execFileSync('git', ['checkout', '--quiet', '--detach', commit], { cwd: clean });
+    let extra = {};
+    if (Object.hasOwn(parsed, 'wip')) {
+      const base = there('rev-parse', `${commit}^`).toString().trim();
+      const wip = there('diff', '--name-only', base, commit, '--', 'art').toString().trim().split('\n')
+        .map(path => /^art\/(.+)@1x\.png$/.exec(path)?.[1]).filter(Boolean).sort();
+      extra = { wip, base };
+    }
+    const expected = execFileSync(process.execPath, ['--input-type=module', '-e',
+      "import { deskJson } from './lib/deskstate.mjs'; process.stdout.write(await deskJson(JSON.parse(process.argv[1])));", JSON.stringify(extra)],
+    { cwd: clean, env: { ...process.env, ART_DESK_TODAY: '' }, maxBuffer: 1e9 });
+    assert.ok(actual.equals(expected), `desk.json at ${commit} differs from a clone without a list`);
+  }
   for (const f of ['desk.json', 'README.md']) assert.doesNotMatch(readFileSync(join(root, f), 'utf8'), /zebra/);
-  console.log(`ok    nothing of the list for today in ${objects.length} objects on GitHub, nor in what the website is told`);
+  console.log(`ok    no words, chosen drawings or list order in ${objects.length} objects and ${commits.length} commits on GitHub`);
 
   // The list changes while the desk runs.
   put([said('site.door', 9)]);
@@ -164,6 +219,7 @@ try {
     assert.deepEqual(has.filter(f => /^(tomato|site)\./.test(f)), []);
     console.log(`ok    the Mayorly app's copier took ${has.length} of its own drawings and neither of these`);
   }
+  console.log(`ok    round checks in ${((Date.now() - start) / 1000).toFixed(1)} seconds`);
 } finally {
   desk?.kill();
   if (desk && desk.exitCode === null) await new Promise(ok => desk.once('exit', ok));

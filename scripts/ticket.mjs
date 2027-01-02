@@ -1,16 +1,16 @@
 // File a drawing through a fresh main. The artist's clone is only asked for its origin.
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { randomInt } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { delimiter, dirname, isAbsolute, join, resolve } from 'node:path';
+import { basename, delimiter, dirname, isAbsolute, join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+import { AUTHOR } from '../lib/author.mjs';
 import { FORMATS, LIMITS, PRODUCTS, TOOLS, UNITS, problems } from '../lib/tickets.mjs';
 
 const home = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
-const identity = { name: 'Juntao Li', email: '61711097+shane1595042264@users.noreply.github.com' };
 const env = { ...process.env };
 // A caller's index, work tree or author must not follow us into the new clone.
 for (const key of Object.keys(env)) if (/^GIT_/i.test(key)) delete env[key];
@@ -22,12 +22,49 @@ Object.assign(env, {
   GIT_OPTIONAL_LOCKS: '0', LC_ALL: 'C',
 });
 
+let stopped = false, workerChild = null, keeper = null;
+const parent = process.ppid;
+const linked = typeof process.send === 'function';
+// A killed caller cannot read the last line, but the child must still clear its clone.
+for (const stream of [process.stdout, process.stderr]) stream.on('error', error => { if (error.code !== 'EPIPE') throw error; });
+function stop(signal) {
+  stopped = true;
+  if (workerChild) workerChild.kill(signal);
+}
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => stop(signal));
+if (linked) process.on('disconnect', () => { stopped = true; });
+function checkParent() {
+  if (stopped || (process.env.ART_DESK_TICKET_DIR && (process.ppid !== parent || (linked && !process.connected)))) {
+    fail('Stopped. Nothing more filed.');
+  }
+}
+
+async function workerFolder(folder) {
+  const no = 'The ticket folder is not a fresh temp clone.';
+  let root;
+  try {
+    root = realpathSync(folder);
+    const scratch = dirname(root);
+    if (basename(root) !== 'repo' || !/^art-desk-ticket-.+/.test(basename(scratch))
+      || dirname(scratch) !== realpathSync(tmpdir()) || realpathSync(home) !== root
+      || realpathSync(fileURLToPath(import.meta.url)) !== join(root, 'scripts', 'ticket.mjs')) fail(no);
+  } catch { fail(no); }
+  const [about, changes] = await Promise.all([
+    must(root, ['rev-parse', '--show-toplevel', '--is-shallow-repository', 'HEAD', 'refs/remotes/origin/main'], no),
+    must(root, ['status', '--porcelain', '--untracked-files=all', '--ignored'], no),
+  ]);
+  const [top, shallow, head, main] = about.split('\n');
+  if (realpathSync(top) !== root || head !== main || shallow !== 'true' || changes) fail(no);
+  return root;
+}
+
 function run(command, words, cwd, extra = {}, timeout = 120_000) {
   return new Promise(ok => {
     const child = execFile(command, words, { cwd, env: { ...env, ...extra }, timeout,
       windowsHide: true, maxBuffer: 4 << 20, encoding: 'utf8' },
     (error, out, err) => ok({ code: error ? (typeof error.code === 'number' ? error.code : 3) : 0,
       out: String(out), err: String(err), failed: !!error }));
+    if (words.includes('clone')) keeper?.send({ pid: child.pid, clone: true });
     child.stdin.end();
   });
 }
@@ -61,7 +98,8 @@ Optional:
   --help             Show this use.
 
 Each option once except --frame. The date is today here. Tickets are public for good.
-Use only drawing words: no paths, addresses, prices, quotations, dates or private plans.
+The word net catches slips: prices, dates, paths, addresses, quotations and plans; it is not a guard.
+Whoever asks answers for the words, and a person at HQ reads each ticket before it is filed.
 Exit 0: filed, checked or help. Exit 1: refused. Exit 3: could not reach or push to GitHub.`);
 }
 
@@ -122,13 +160,17 @@ function checkId(root, id) {
 
 async function fileTicket(root, { ticket, dry }) {
   const json = JSON.stringify(ticket, null, 2) + '\n';
-  const name = (await git(root, ['config', '--local', 'user.name'])).out.trim();
-  const email = (await git(root, ['config', '--local', 'user.email'])).out.trim();
+  const [name, email] = await Promise.all(['user.name', 'user.email'].map(async key =>
+    (await git(root, ['config', '--local', key])).out.trim()));
   const who = {
-    GIT_AUTHOR_NAME: name && email ? name : identity.name, GIT_AUTHOR_EMAIL: name && email ? email : identity.email,
-    GIT_COMMITTER_NAME: name && email ? name : identity.name, GIT_COMMITTER_EMAIL: name && email ? email : identity.email,
+    GIT_AUTHOR_NAME: name && email ? name : AUTHOR.name, GIT_AUTHOR_EMAIL: name && email ? email : AUTHOR.email,
+    GIT_COMMITTER_NAME: name && email ? name : AUTHOR.name, GIT_COMMITTER_EMAIL: name && email ? email : AUTHOR.email,
   };
+  const filed = commit => console.log(`Filed tickets/${ticket.id}.json\nCommit: ${commit}\nThe desk shows it within two minutes.`);
+  const pause = Number(process.env.ART_DESK_TICKET_RETRY_MS ?? 1000);
+  const retryMs = Number.isFinite(pause) && pause >= 0 ? pause : 1000;
   for (let attempt = 0; attempt < 10; attempt++) {
+    checkParent();
     checkId(root, ticket.id);
     if (dry) { process.stdout.write(json); console.log('Checked main on GitHub. Nothing filed.'); return; }
     const base = await must(root, ['rev-parse', 'HEAD'], 'Could not read the base of the ticket.');
@@ -136,51 +178,113 @@ async function fileTicket(root, { ticket, dry }) {
     const path = `tickets/${ticket.id}.json`;
     writeFileSync(join(root, path), json, { flag: 'wx' });
     await must(root, ['add', '--', path], 'Could not stage the ticket.');
+    checkParent();
     await must(root, ['-c', 'commit.gpgSign=false', 'commit', '--quiet', '-m', `Ticket: ${ticket.id}`],
       'The repository hook or commit refused the ticket.', 1, who);
     const commit = await must(root, ['rev-parse', 'HEAD'], 'Could not read the ticket commit.');
-    const pushed = await git(root, ['push', '--porcelain', 'origin', 'HEAD:refs/heads/main']);
-    if (!pushed.failed) {
+    for (let retry = 0; ; retry++) {
+      // A push already under way must finish, even when the caller stops.
+      checkParent();
+      const pushed = await git(root, ['push', '--porcelain', 'origin', 'HEAD:refs/heads/main']);
       // Two identical tickets in the same second can have the same commit hash.
       if (/^=\t/m.test(pushed.out)) fail(`${ticket.id} already exists in tickets/`);
-      console.log(`Filed ${path}\nCommit: ${commit}\nThe desk shows it within two minutes.`);
-      return;
+      if (!pushed.failed) {
+        filed(commit);
+        return;
+      }
+      await must(root, ['fetch', '--quiet', '--depth=1', 'origin', 'main'], 'Could not reach GitHub after the push failed.', 3);
+      const next = await must(root, ['rev-parse', 'FETCH_HEAD'], 'Could not read main from GitHub.', 3);
+      // The reply may be lost after GitHub takes the commit, with more commits on top.
+      if (next !== base) {
+        await must(root, ['fetch', '--quiet', '--unshallow', 'origin', 'main'], 'Could not read the history from GitHub.', 3);
+        const own = await git(root, ['merge-base', '--is-ancestor', commit, 'FETCH_HEAD']);
+        if (!own.failed && !/^!\t/m.test(pushed.out)) { filed(commit); return; }
+        checkParent();
+        await must(root, ['reset', '--hard', next], 'Could not use the new main from GitHub.', 3);
+        await sleep(randomInt(30, 151));
+        break;
+      }
+      checkParent();
+      if (retry === 4) fail('Could not push the ticket to GitHub.', 3);
+      await sleep(retryMs * 2 ** retry);
     }
-    // A newer main means another agent got there first. Start again with its files and hooks.
-    await must(root, ['fetch', '--quiet', '--depth=1', 'origin', 'main'], 'Could not reach GitHub after the push failed.', 3);
-    const next = await must(root, ['rev-parse', 'FETCH_HEAD'], 'Could not read main from GitHub.', 3);
-    if (next === base) fail('Could not push the ticket to GitHub.', 3);
-    await must(root, ['reset', '--hard', next], 'Could not use the new main from GitHub.', 3);
-    checkId(root, ticket.id);
-    await sleep(randomInt(30, 151));
   }
   fail('Could not push the ticket to GitHub after ten tries.', 3);
 }
 
+function newest(root, script) {
+  return new Promise(ok => {
+    const child = spawn(process.execPath, [script, ...args], { cwd: root,
+      env: { ...env, ART_DESK_TICKET_DIR: root }, windowsHide: true, stdio: ['ignore', 'inherit', 'inherit', 'ipc'] });
+    workerChild = child;
+    keeper?.send({ pid: child.pid, clone: false });
+    child.on('error', () => ok(3));
+    child.on('close', code => { workerChild = null; ok(code ?? 1); });
+    if (stopped) child.kill('SIGTERM');
+  });
+}
+
+// The parent may be killed while cloning, before main's child can clear the folder itself.
+async function keepFolder(scratch) {
+  const child = spawn(process.execPath, ['--input-type=module', '-e', `
+    import { rmSync } from 'node:fs';
+    import { setTimeout as sleep } from 'node:timers/promises';
+    let active;
+    process.on('message', message => { active = message; });
+    process.on('disconnect', async () => {
+      if (active?.clone) { try { process.kill(active.pid, 'SIGTERM'); } catch {} }
+      while (active?.pid) {
+        try { process.kill(active.pid, 0); } catch { break; }
+        await sleep(25);
+      }
+      rmSync(process.argv[1], { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+    });
+    process.send('ready');
+  `, scratch], { env, windowsHide: true, stdio: ['ignore', 'ignore', 'ignore', 'ipc'] });
+  await new Promise((ok, no) => { child.once('message', ok); child.once('error', no); });
+  return child;
+}
+
 async function main() {
+  const worker = process.env.ART_DESK_TICKET_DIR;
+  // Refuse before parsing too, so a forged folder can never take any other path.
+  const checked = worker ? await workerFolder(worker) : null;
+  if (checked) {
+    try { const parsed = parse(); if (parsed) await fileTicket(checked, parsed); }
+    finally {
+      rmSync(dirname(checked), { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+      if (linked && process.connected) process.disconnect();
+    }
+    return;
+  }
   const parsed = parse();
   if (!parsed) return;
-  const worker = process.env.ART_DESK_TICKET_DIR;
-  if (worker) { await fileTicket(resolve(worker), parsed); return; }
+  checkParent();
   let origin = await must(home, ['remote', 'get-url', 'origin'], 'Could not reach GitHub: this clone has no origin.', 3);
   // Git permits a relative folder as a remote. It is relative to this clone, not to the caller.
   if (!isAbsolute(origin) && !/^[\w+.-]+:/.test(origin) && !/^[^/]+@[^/]+:/.test(origin)) origin = resolve(home, origin);
   const scratch = mkdtempSync(join(tmpdir(), 'art-desk-ticket-'));
   try {
+    keeper = await keepFolder(scratch);
     const root = join(scratch, 'repo');
     await must(scratch, ['clone', '--quiet', '--no-local', '--depth=1', '--single-branch', '--branch', 'main', '--', origin, root],
       'Could not reach GitHub or read main. Nothing filed.', 3);
-    const newest = join(root, 'scripts', 'ticket.mjs');
-    if (process.env.ART_DESK_TICKET_SELF === '1' || !existsSync(newest)) await fileTicket(root, parsed);
+    checkParent();
+    const script = join(root, 'scripts', 'ticket.mjs');
+    if (!existsSync(script)) await fileTicket(root, parsed);
     else {
-      const result = await run(process.execPath, [newest, ...args], root, { ART_DESK_TICKET_DIR: root }, 600_000);
-      process.stdout.write(result.out);
-      process.stderr.write(result.err);
-      if (result.failed) fail(result.code === 1 ? 'Main refused the ticket.' : 'Could not reach or push to GitHub with main\'s ticket command.', result.code === 1 ? 1 : 3);
+      const code = await newest(root, script);
+      if (code) process.exitCode = code === 1 ? 1 : 3;
     }
   } finally {
     rmSync(scratch, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+    if (keeper?.connected) {
+      const gone = new Promise(ok => keeper.once('exit', ok));
+      keeper.disconnect();
+      await gone;
+    }
   }
 }
 
-try { await main(); } catch (error) { console.error(error.message); process.exitCode = error.exitCode ?? 1; }
+try { await main(); } catch (error) { console.error(error.exitCode ? error.message : 'Could not file the ticket.'); process.exitCode = error.exitCode ?? 1; }
+finally { if (linked && process.connected) process.disconnect(); }

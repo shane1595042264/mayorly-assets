@@ -134,8 +134,12 @@ if (-not $node -or -not (Test-Path $node)) { Stop-With 'Node.js is not installed
 $email = (& git -C $repo config --local user.email) 2>$null
 if (-not $email) {
   # Commits from this clone are the founder's, whatever account this computer's git is set up for.
-  & git -C $repo config user.name 'Juntao Li'
-  & git -C $repo config user.email '61711097+shane1595042264@users.noreply.github.com'
+  # Who that is stands in lib/author.mjs alone.
+  $author = Get-Content -Raw (Join-Path $repo 'lib/author.mjs')
+  if ($author -match "name: '([^']+)', email: '([^']+)'") {
+    & git -C $repo config user.name $Matches[1]
+    & git -C $repo config user.email $Matches[2]
+  }
 }
 New-Item -ItemType Directory -Force (Join-Path $repo '.desk') | Out-Null
 
