@@ -304,9 +304,15 @@
       "strip": true,
       "framed": {
         "dir": "work/icon.coin.spin",
+        "file": "work/icon.coin.spin/icon.coin.spin.aseprite",
         "fps": 10,
         "ms": null,
-        "poses": null,
+        "poses": [
+          "front",
+          "three quarter",
+          "edge",
+          "three quarter from behind"
+        ],
         "turns": false
       },
       "letters": null,
@@ -670,6 +676,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.cheer",
+        "file": "work/pet.tomato.cheer/pet.tomato.cheer.aseprite",
         "fps": 4.8,
         "ms": [
           175,
@@ -751,6 +758,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.couch.loop",
+        "file": "work/pet.tomato.couch.loop/pet.tomato.couch.loop.aseprite",
         "fps": 2.9,
         "ms": [
           300,
@@ -802,6 +810,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.far",
+        "file": "work/pet.tomato.far/pet.tomato.far.aseprite",
         "fps": 1.7,
         "ms": [
           500,
@@ -889,6 +898,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.gaming.loop",
+        "file": "work/pet.tomato.gaming.loop/pet.tomato.gaming.loop.aseprite",
         "fps": 4.4,
         "ms": [
           200,
@@ -940,6 +950,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.held",
+        "file": "work/pet.tomato.held/pet.tomato.held.aseprite",
         "fps": 2,
         "ms": [
           500,
@@ -1015,6 +1026,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.hold.loop",
+        "file": "work/pet.tomato.hold.loop/pet.tomato.hold.loop.aseprite",
         "fps": 4,
         "ms": [
           225,
@@ -1066,6 +1078,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.idle",
+        "file": "work/pet.tomato.idle/pet.tomato.idle.aseprite",
         "fps": 0.6,
         "ms": [
           2010,
@@ -1117,6 +1130,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.look",
+        "file": "work/pet.tomato.look/pet.tomato.look.aseprite",
         "fps": 2.9,
         "ms": [
           350,
@@ -1180,6 +1194,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.oops",
+        "file": "work/pet.tomato.oops/pet.tomato.oops.aseprite",
         "fps": 3.3,
         "ms": [
           280,
@@ -1230,6 +1245,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.ready",
+        "file": "work/pet.tomato.ready/pet.tomato.ready.aseprite",
         "fps": 4,
         "ms": [
           225,
@@ -1311,6 +1327,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.rest.loop",
+        "file": "work/pet.tomato.rest.loop/pet.tomato.rest.loop.aseprite",
         "fps": 2.2,
         "ms": [
           420,
@@ -1362,6 +1379,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.run.down",
+        "file": "work/pet.tomato.run.down/pet.tomato.run.down.aseprite",
         "fps": 8.3,
         "ms": [
           120,
@@ -1414,6 +1432,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.run.down_left",
+        "file": "work/pet.tomato.run.down_left/pet.tomato.run.down_left.aseprite",
         "fps": 8.3,
         "ms": [
           120,
@@ -1466,6 +1485,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.run.down_right",
+        "file": "work/pet.tomato.run.down_right/pet.tomato.run.down_right.aseprite",
         "fps": 8.3,
         "ms": [
           120,
@@ -1518,6 +1538,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.run.left",
+        "file": "work/pet.tomato.run.left/pet.tomato.run.left.aseprite",
         "fps": 8.3,
         "ms": [
           120,
@@ -1569,6 +1590,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.run.right",
+        "file": "work/pet.tomato.run.right/pet.tomato.run.right.aseprite",
         "fps": 8.3,
         "ms": [
           120,
@@ -1620,6 +1642,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.run.up",
+        "file": "work/pet.tomato.run.up/pet.tomato.run.up.aseprite",
         "fps": 8.3,
         "ms": [
           120,
@@ -1671,6 +1694,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.run.up_left",
+        "file": "work/pet.tomato.run.up_left/pet.tomato.run.up_left.aseprite",
         "fps": 8.3,
         "ms": [
           120,
@@ -1723,6 +1747,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.run.up_right",
+        "file": "work/pet.tomato.run.up_right/pet.tomato.run.up_right.aseprite",
         "fps": 8.3,
         "ms": [
           120,
@@ -1775,6 +1800,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.think",
+        "file": "work/pet.tomato.think/pet.tomato.think.aseprite",
         "fps": 3.9,
         "ms": [
           225,
@@ -1826,6 +1852,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.wave",
+        "file": "work/pet.tomato.wave/pet.tomato.wave.aseprite",
         "fps": 5.7,
         "ms": [
           140,
@@ -1877,9 +1904,13 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.work",
+        "file": "work/pet.tomato.work/pet.tomato.work.aseprite",
         "fps": 2,
         "ms": null,
-        "poses": null,
+        "poses": [
+          "one hand on the keys",
+          "the other hand"
+        ],
         "turns": false
       },
       "letters": null,
@@ -1893,7 +1924,15 @@
       "use": "the pet while a focus block runs",
       "sketchNote": null,
       "sketch": false,
-      "like": null,
+      "like": {
+        "pet": "dewey",
+        "action": "running",
+        "frames": [
+          "running/0",
+          "running/1"
+        ],
+        "say": "A Codex pet while it works. Only the hands move."
+      },
       "base": "icon.tomato",
       "bays": null,
       "drawn": true,
@@ -1913,6 +1952,7 @@
       "strip": true,
       "framed": {
         "dir": "work/pet.tomato.work.loop",
+        "file": "work/pet.tomato.work.loop/pet.tomato.work.loop.aseprite",
         "fps": 4.9,
         "ms": [
           180,
@@ -2642,6 +2682,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.leaves",
+          "file": "work/vt.leaves/vt.leaves.aseprite",
           "fps": 1.1,
           "ms": [
             900,
@@ -3255,6 +3296,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.mouth.laugh",
+          "file": "work/vt.mouth.laugh/vt.mouth.laugh.aseprite",
           "fps": 11.1,
           "ms": [
             90,
@@ -3611,6 +3653,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.mouth.frown",
+          "file": "work/vt.mouth.frown/vt.mouth.frown.aseprite",
           "fps": 7.1,
           "ms": [
             140,
@@ -3669,6 +3712,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.leaves.droop",
+          "file": "work/vt.leaves.droop/vt.leaves.droop.aseprite",
           "fps": 0.9,
           "ms": [
             1100,
@@ -3728,6 +3772,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.tears.pool",
+          "file": "work/vt.tears.pool/vt.tears.pool.aseprite",
           "fps": 4.5,
           "ms": [
             220,
@@ -3790,6 +3835,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.tears.stream",
+          "file": "work/vt.tears.stream/vt.tears.stream.aseprite",
           "fps": 10,
           "ms": [
             100,
@@ -3934,6 +3980,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.mark.vein",
+          "file": "work/vt.mark.vein/vt.mark.vein.aseprite",
           "fps": 6.3,
           "ms": [
             160,
@@ -4035,6 +4082,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.eyes.shock",
+          "file": "work/vt.eyes.shock/vt.eyes.shock.aseprite",
           "fps": 14.3,
           "ms": [
             70,
@@ -4093,6 +4141,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.leaves.up",
+          "file": "work/vt.leaves.up/vt.leaves.up.aseprite",
           "fps": 2.5,
           "ms": [
             90,
@@ -4152,6 +4201,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.mark.exclaim",
+          "file": "work/vt.mark.exclaim/vt.mark.exclaim.aseprite",
           "fps": 4.2,
           "ms": [
             80,
@@ -4214,6 +4264,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.mark.sweat",
+          "file": "work/vt.mark.sweat/vt.mark.sweat.aseprite",
           "fps": 4.5,
           "ms": [
             260,
@@ -4359,6 +4410,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.eyes.star",
+          "file": "work/vt.eyes.star/vt.eyes.star.aseprite",
           "fps": 6.7,
           "ms": [
             150,
@@ -4425,6 +4477,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.mark.sparkle",
+          "file": "work/vt.mark.sparkle/vt.mark.sparkle.aseprite",
           "fps": 9.1,
           "ms": [
             110,
@@ -4487,6 +4540,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.eyes.heart",
+          "file": "work/vt.eyes.heart/vt.eyes.heart.aseprite",
           "fps": 5.6,
           "ms": [
             180,
@@ -4553,6 +4607,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.mark.hearts",
+          "file": "work/vt.mark.hearts/vt.mark.hearts.aseprite",
           "fps": 6.7,
           "ms": [
             150,
@@ -4615,6 +4670,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.mark.question",
+          "file": "work/vt.mark.question/vt.mark.question.aseprite",
           "fps": 3.3,
           "ms": [
             300,
@@ -4681,6 +4737,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.eyes.dizzy",
+          "file": "work/vt.eyes.dizzy/vt.eyes.dizzy.aseprite",
           "fps": 11.1,
           "ms": [
             90,
@@ -4789,6 +4846,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.mouth.yawn",
+          "file": "work/vt.mouth.yawn/vt.mouth.yawn.aseprite",
           "fps": 2.1,
           "ms": [
             260,
@@ -4899,6 +4957,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.mark.zzz",
+          "file": "work/vt.mark.zzz/vt.mark.zzz.aseprite",
           "fps": 3.1,
           "ms": [
             320,
@@ -4969,6 +5028,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.mark.dots",
+          "file": "work/vt.mark.dots/vt.mark.dots.aseprite",
           "fps": 3.7,
           "ms": [
             220,
@@ -5039,6 +5099,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.leaves.spin",
+          "file": "work/vt.leaves.spin/vt.leaves.spin.aseprite",
           "fps": 11.1,
           "ms": [
             90,
@@ -5106,6 +5167,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.mark.ear",
+          "file": "work/vt.mark.ear/vt.mark.ear.aseprite",
           "fps": 5,
           "ms": [
             200,
@@ -5175,6 +5237,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.mark.notes",
+          "file": "work/vt.mark.notes/vt.mark.notes.aseprite",
           "fps": 6.7,
           "ms": [
             150,
@@ -5241,6 +5304,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.eyes.glitch",
+          "file": "work/vt.eyes.glitch/vt.eyes.glitch.aseprite",
           "fps": 12,
           "ms": [
             70,
@@ -5310,6 +5374,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.mark.reboot",
+          "file": "work/vt.mark.reboot/vt.mark.reboot.aseprite",
           "fps": 3,
           "ms": [
             250,
@@ -5468,6 +5533,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.arm.wave",
+          "file": "work/vt.arm.wave/vt.arm.wave.aseprite",
           "fps": 9.1,
           "ms": [
             110,
@@ -5580,6 +5646,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.arms.up",
+          "file": "work/vt.arms.up/vt.arms.up.aseprite",
           "fps": 9.1,
           "ms": [
             110,
@@ -5815,6 +5882,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.body.breathe",
+          "file": "work/vt.body.breathe/vt.body.breathe.aseprite",
           "fps": 1.9,
           "ms": [
             900,
@@ -5892,6 +5960,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.body.hop",
+          "file": "work/vt.body.hop/vt.body.hop.aseprite",
           "fps": 12.5,
           "ms": [
             70,
@@ -5961,6 +6030,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.body.lean",
+          "file": "work/vt.body.lean/vt.body.lean.aseprite",
           "fps": 2.9,
           "ms": [
             90,
@@ -6024,6 +6094,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.body.lean.left",
+          "file": "work/vt.body.lean.left/vt.body.lean.left.aseprite",
           "fps": 2.9,
           "ms": [
             90,
@@ -6091,6 +6162,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.body.nod",
+          "file": "work/vt.body.nod/vt.body.nod.aseprite",
           "fps": 9.7,
           "ms": [
             90,
@@ -6163,6 +6235,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.body.hit",
+          "file": "work/vt.body.hit/vt.body.hit.aseprite",
           "fps": 10.9,
           "ms": [
             60,
@@ -6287,6 +6360,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.body.dance",
+          "file": "work/vt.body.dance/vt.body.dance.aseprite",
           "fps": 8,
           "ms": [
             125,
@@ -6358,6 +6432,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.body.sleep",
+          "file": "work/vt.body.sleep/vt.body.sleep.aseprite",
           "fps": 1.7,
           "ms": [
             700,
@@ -6447,6 +6522,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.body.in",
+          "file": "work/vt.body.in/vt.body.in.aseprite",
           "fps": 11.9,
           "ms": [
             90,
@@ -6519,6 +6595,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.body.out",
+          "file": "work/vt.body.out/vt.body.out.aseprite",
           "fps": 14.3,
           "ms": [
             90,
@@ -6628,6 +6705,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.prop.mug",
+          "file": "work/vt.prop.mug/vt.prop.mug.aseprite",
           "fps": 4.5,
           "ms": [
             220,
@@ -6688,6 +6766,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.prop.pad",
+          "file": "work/vt.prop.pad/vt.prop.pad.aseprite",
           "fps": 7.7,
           "ms": [
             130,
@@ -6746,6 +6825,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.prop.tablet",
+          "file": "work/vt.prop.tablet/vt.prop.tablet.aseprite",
           "fps": 2.5,
           "ms": [
             400,
@@ -7014,6 +7094,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.wear.scarf",
+          "file": "work/vt.wear.scarf/vt.wear.scarf.aseprite",
           "fps": 2,
           "ms": [
             500,
@@ -7587,6 +7668,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.emote.wave",
+          "file": "work/vt.emote.wave/vt.emote.wave.aseprite",
           "fps": 9.1,
           "ms": [
             110,
@@ -7822,6 +7904,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.emote.bonk",
+          "file": "work/vt.emote.bonk/vt.emote.bonk.aseprite",
           "fps": 5.7,
           "ms": [
             220,
@@ -7924,6 +8007,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.emote.panic",
+          "file": "work/vt.emote.panic/vt.emote.panic.aseprite",
           "fps": 14.3,
           "ms": [
             70,
@@ -9264,6 +9348,7 @@
         "strip": true,
         "framed": {
           "dir": "work/vt.stream.wipe",
+          "file": "work/vt.stream.wipe/vt.stream.wipe.aseprite",
           "fps": 16.7,
           "ms": [
             60,

@@ -1,16 +1,13 @@
-// The art desk's page: renders what scripts/desk.mjs pushes over /events, every time a file changes.
-import { createStage } from '/alive.js';
-import { example, lettersExample, turnExamples } from '/examples.js';
-import { esc, still, pic, framesHtml, exampleHtml, savedLine, checksHtml, sheetHtml } from '/panes.js';
-import { createStudio } from '/studio.js';
-import { firstSlot, layerHelp, renderLevels, tally } from '/levels.js';
+// The same lists, stages and drawing panes for both sources.
+import { action, connect, embedded, picked, store } from './source.js';
+import { setup, mark, starting } from './setup.js';
+import { createStage } from './alive.js';
+import { example, lettersExample, turnExamples } from './examples.js';
+import { esc, still, pic, framesHtml, exampleHtml, savedLine, checksHtml, sheetHtml } from './panes.js';
+import { createStudio } from './studio.js';
+import { firstSlot, layerHelp, renderLevels, tally } from './levels.js';
 
 const $ = (id) => document.getElementById(id);
-const store = {
-  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window: forget it */ } },
-};
-
 let data, state = null;
 let avatar = location.hash === '#avatar' || (!location.hash && store.get('desk.place') === 'avatar');
 const selection = () => avatar ? 'desk.avatar.sel' : 'desk.sel';
@@ -33,7 +30,7 @@ const PHASE = {
 function groups(slots) {
   const by = (f) => slots.filter(f);
   const now = by((s) => s.phase === 'blank' || s.phase === 'drawing' || s.phase === 'passing')
-    .sort((a, b) => (b.id === state.working) - (a.id === state.working) || b.mtime - a.mtime);
+    .sort((a, b) => (b.id === state.working) - (a.id === state.working) || b.modified - a.modified);
   const rank = (a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9) || (a.order ?? 999) - (b.order ?? 999) || a.id.localeCompare(b.id);
   const next = by((s) => s.phase === 'todo' && s.blocks === 'today').sort(rank);
   const pet = next.filter((s) => s.id.startsWith('pet.')), font = next.filter((s) => s.id.startsWith('font.'));
@@ -80,16 +77,14 @@ function wordsHtml() {
 let fontAt = null;
 /** The font file as it is now, under the name the specimen asks for; a save changes it on the page at once. */
 async function loadFont() {
-  if (!state.font.have || fontAt === state.font.at) return;
+  if (!state.font?.have || fontAt === state.font.at) return;
   fontAt = state.font.at;
   try {
-    const face = await new FontFace('Yours', `url(/font.ttf?v=${fontAt})`).load();
+    const face = await new FontFace('Yours', `url(${state.font.url})`).load();
     for (const f of [...document.fonts]) if (f.family === 'Yours') document.fonts.delete(f);
     document.fonts.add(face);
   } catch { /* nothing drawn yet: the specimen is all dim */ }
 }
-
-const artUrl = (s) => (s.mtime ? `/art/${s.id}.png?v=${s.mtime}` : null);
 
 function primary(s) {
   if (s.error) return { verb: 'start', label: 'Open in Aseprite', cls: 'ghost' };
@@ -108,10 +103,10 @@ function rowHtml(s, n) {
   const size = `<span class="none">${dimensions(s)}</span>`;
   const thumb = avatar && (ex?.one || (!ex && s.w > 72)) ? size
     : ex?.all ? `<div class="thumb-ex">${ex.all(66)}</div>`
-    : face && s.mtime && s.phase !== 'blank' ? `<span class="yours-thumb">${face}</span>`
+    : face && state.font && s.art && s.phase !== 'blank' ? `<span class="yours-thumb">${face}</span>`
     : s.letters ? `<span class="none">${s.letters.total}<br>letters</span>`
-    : s.mtime && (s.phase !== 'blank' || s.base) ? pic(artUrl(s), s, 64, { play: true }).html
-    : s.sketch ? pic(`/sketch/${s.id}.png`, s, 64).html : size;
+    : s.art && (s.phase !== 'blank' || s.base) ? pic(s.art, s, 64, { play: true }).html
+    : s.sketchUrl ? pic(s.sketchUrl, s, 64).html : size;
   const p = primary(s);
   // A sheet with letters still to draw has nothing wrong with it.
   const going = s.letters && s.phase === 'drawing';
@@ -127,6 +122,7 @@ function rowHtml(s, n) {
           <span class="chip ${s.error ? 'bad' : going ? 'blank' : cls}">${s.error ? 'check file' : esc(bad)}</span>
           <span class="chip">${esc(s.class)} ${dimensions(s)}${s.frames > 1 ? `, ${s.frames} frames` : ''}</span>
           ${s.framed ? '<span class="chip">frame by frame</span>' : ''}
+          ${s.wip ? '<span class="chip drawing">in progress</span>' : ''}
           ${s.inApp === false ? '<span class="chip">not in the app yet</span>' : s.inApp ? '<span class="chip done">in the app</span>' : ''}
         </div>
       </div>
@@ -154,19 +150,24 @@ function renderDetail() {
   const [label, cls] = PHASE[s.phase];
   const p = primary(s);
   const box = avatar ? ($('detail').clientWidth >= 505 ? 192 : 128) : s.letters ? 236 : s.framed ? 200 : 220;
-  const drawn = s.mtime ? pic(artUrl(s), s, box, { bays: showBays, play: true }) : null;
-  const sketch = s.sketch ? pic(`/sketch/${s.id}.png`, s, box, { bays: showBays }) : null;
+  const drawn = s.art ? pic(s.art, s, box, { bays: showBays, play: true }) : null;
+  const sketch = s.sketchUrl ? pic(s.sketchUrl, s, box, { bays: showBays }) : null;
   const k = drawn?.k ?? sketch?.k;
   const looping = drawn && s.framed && !still;
   const ex = example(s, state, still);
-  const framesPane = s.framed
-    ? `<div class="pane wide"><div class="pane-label"><span>${s.framed.turns ? 'Each way' : 'Each frame'}${ex?.one ? drawn ? ': the example over yours' : ': what to draw' : ''}</span></div><div class="pane-box">${framesHtml(drawn && artUrl(s), s, ex)}</div></div>`
-    : '';
+  const framesPane = s.framed ? framesHtml(s, ex) : '';
+  const beside = ex?.hint && framesPane ? null : ex;
   const fh = s.h / s.frames;
   const extra = s.framed?.extra?.length
     ? `<p class="note bad">${s.framed.extra.map(esc).join(', ')} ${s.framed.extra.length === 1 ? 'is' : 'are'} beyond this slot's ${s.frames} frames and left out of the strip. Delete the extra frame in Aseprite's timeline, then save.</p>`
     : '';
-  const framed = avatar ? layerHelp(s, SAVE, esc) : s.framed
+  const framed = avatar ? layerHelp(s, SAVE, esc) : s.framed?.file
+    ? `<div class="d-section"><h3>One file in Aseprite</h3>
+        <p>${s.phase === 'todo' ? 'Start working' : 'Open in Aseprite'} opens <code>${esc(s.framed.file)}</code>.
+        Every frame is on the timeline with its time set and a tag naming the pose.
+        <kbd>F3</kbd> turns on onion skin and <kbd>Enter</kbd> plays the loop.
+        Save with <kbd>${SAVE}</kbd>. The desk puts the frames into <code>art/${esc(s.id)}@1x.png</code> and checks it.</p>${extra}</div>`
+    : s.framed
     ? `<div class="d-section"><h3>Drawn one frame at a time</h3>
         <p>${s.phase === 'todo' ? 'Start working' : 'Open in Aseprite'} opens <code>${esc(s.framed.dir)}/frame-1.png</code>, one ${s.w}x${fh} frame with its middle at the canvas's middle. Aseprite asks to load the ${s.frames} numbered frames as an animation: <b>Agree</b>, and they sit on one timeline. <kbd>F3</kbd> shows the other frames faintly while you draw, <kbd>Enter</kbd> plays the loop. Save with <kbd>${SAVE}</kbd> and Agree to write the ${s.frames} files: the desk stacks them into <code>art/${esc(s.id)}@1x.png</code> at once, top to bottom, and checks it here.</p>${extra}</div>`
     : '';
@@ -186,28 +187,29 @@ function renderDetail() {
           <span class="chip ${s.letters && s.phase === 'drawing' ? 'blank' : cls}">${esc(s.letters && s.phase === 'drawing' ? `${s.letters.drawn} of ${s.letters.total} letters` : label)}</span>
           <span class="chip">${esc(s.class)} ${dimensions(s)}${s.frames > 1 ? `, ${s.frames} frames` : ''}</span>
           <span class="chip">up to ${s.colors} colours</span>
+          ${s.wip ? '<span class="chip drawing">in progress</span>' : ''}
           ${s.inApp === false ? '<span class="chip">not in the app yet</span>' : s.inApp ? '<span class="chip done">in the app</span>' : ''}
         </div>
       </div>
       <div class="d-actions">${actions}</div>
     </div>
     ${avatar ? `<div class="d-section"><h3>The brief</h3><p>${esc(s.brief)}</p></div>` : ''}
-    <div class="stage ${avatar && (s.w > 128 || (s.like.pet && box < 192)) ? 'one' : sketch || framesPane || ex || s.id.startsWith('font.') ? '' : 'one'}">
+    <div class="stage ${avatar && (s.w > 128 || (s.like?.pet && box < 192)) ? 'one' : sketch || beside || s.id.startsWith('font.') ? '' : 'one'}">
       <div class="pane">
         <div class="pane-label"><span>Your drawing${k ? `, ${k}x` : ''}${looping && !avatar ? (s.framed.turns ? ', turning round' : ', at the app\'s own speed') : ''}</span></div>
         <div class="pane-box">${drawn ? drawn.html : avatar ? pic(null, s, box).html : '<span class="dim">No canvas yet</span>'}</div>
         ${savedLine(s)}
       </div>
-      ${exampleHtml(ex, box)}
+      ${exampleHtml(beside, box)}
       ${lettersExample(s)}
       ${avatar ? '' : framesPane}
       ${ex?.others ? `<div class="pane wide"><div class="pane-label"><span>The other pets doing the same, every frame of theirs</span></div><div class="pane-box others">${ex.others}</div></div>` : ''}
       ${sketch ? `<div class="pane"><div class="pane-label"><span>The layout sketch</span>${s.bays ? `<label class="toggle" title="Outline the areas the app draws on"><input type="checkbox" id="bays" ${showBays ? 'checked' : ''}> areas</label>` : ''}</div><div class="pane-box">${sketch.html}</div></div>` : ''}
     </div>
-    ${avatar ? studio.detail(s) + (framesPane ? `<div class="stage one ${s.like.pet ? 'pets' : ''}">${framesPane}</div>` : '') : ''}
+    ${avatar ? studio.detail(s) + (framesPane ? `<div class="stage one ${s.like?.pet ? 'pets' : ''}">${framesPane}</div>` : '') : ''}
     ${framed}
     ${s.letters ? sheetHtml(s) : ''}
-    ${s.id.startsWith('font.') ? wordsHtml() : ''}
+    ${state.font && s.id.startsWith('font.') ? wordsHtml() : ''}
     <div class="d-section"><h3>Where it shows</h3><p>${esc(s.use)}</p></div>
     ${s.base ? `<div class="d-section"><h3>Starts from</h3><p>${esc(s.base)}, your drawing, placed on every new canvas where it sits in this one, so you draw over it.</p></div>` : ''}
     ${avatar ? '' : `<div class="d-section"><h3>The brief</h3><p>${esc(s.brief)}</p></div>`}
@@ -224,8 +226,9 @@ function renderTop() {
   const later = n((s) => s.phase !== 'done' && s.blocks !== 'today');
   const done = n((s) => s.phase === 'done');
   $('tally').innerHTML = avatar ? tally(state.slots) : `<span class="today"><b>${today}</b>to draw today</span><span><b>${later}</b>later</span><span><b>${done}</b>done</span>`;
-  $('app').hidden = avatar;
+  $('app').hidden = avatar && !embedded;
   for (const tab of document.querySelectorAll('[data-place]')) tab.setAttribute('aria-pressed', (tab.dataset.place === 'avatar') === avatar);
+  if ($('local').hidden) return;
   $('aseprite').textContent = state.aseprite ? 'Aseprite found' : 'Aseprite not found';
   $('aseprite').classList.toggle('off', !state.aseprite);
   $('app').textContent = state.app ? 'Copying into the app' : 'Not copying into the app';
@@ -244,7 +247,7 @@ function renderTop() {
 $('sync').addEventListener('click', async () => {
   toast('Syncing with GitHub');
   try {
-    const res = await fetch('/api/sync', { method: 'POST', headers: { 'X-Art-Desk': '1' } });
+    const res = await action('sync');
     const body = await res.json();
     toast(res.ok && body.state !== 'error' ? 'In step with GitHub' : body.message ?? body.error ?? 'That did not work.', !(res.ok && body.state !== 'error'));
   } catch {
@@ -252,18 +255,19 @@ $('sync').addEventListener('click', async () => {
   }
 });
 
-function changePlace(next) {
+function changePlace(next, id) {
   if (!data || avatar === next) return;
   avatar = next;
   const place = avatar ? 'avatar' : 'app';
   store.set('desk.place', place);
-  history.replaceState(null, '', avatar ? '#avatar' : '#app');
-  sel = store.get(selection());
+  if (!embedded) history.replaceState(null, '', avatar ? '#avatar' : '#app');
+  sel = id ?? store.get(selection());
   $('list').replaceChildren();
   delete $('list').dataset.first;
   render(true);
   $('detail').scrollTop = 0;
   window.scrollTo(0, 0);
+  if (!id && sel) picked(place, sel);
 }
 document.querySelectorAll('[data-place]').forEach(tab => tab.addEventListener('click', () => changePlace(tab.dataset.place === 'avatar')));
 window.addEventListener('hashchange', () => changePlace(location.hash === '#avatar'));
@@ -297,11 +301,16 @@ function pick(id, scroll = false) {
   if (!id) return;
   sel = id;
   store.set(selection(), id);
+  picked(avatar ? 'avatar' : 'app', id);
   if (avatar) studio.select(id);
   document.querySelectorAll('.row').forEach((r) => r.classList.toggle('sel', r.dataset.id === id));
   renderDetail();
   $('detail').scrollTop = 0;
-  if (scroll) {
+  // On a phone the list sits below the detail. Bring the picked drawing
+  // back into view instead of leaving the user at a row far down the page.
+  if (embedded && matchMedia('(max-width: 874px)').matches) {
+    $('detail').scrollIntoView({ block: 'start' });
+  } else if (scroll) {
     const row = document.querySelector(`.row[data-id="${CSS.escape(id)}"]`);
     const level = row?.closest('details');
     if (level) level.open = true;
@@ -321,12 +330,15 @@ function toast(text, bad = false) {
 
 async function act(verb, id) {
   const say = { start: `Opening ${id} in Aseprite`, done: `Marking ${id} done`, reopen: `Putting ${id} back on the list` }[verb];
-  toast(say);
   try {
-    const res = await fetch(`/api/${verb}/${encodeURIComponent(id)}`, { method: 'POST', headers: { 'X-Art-Desk': '1' } });
+    const request = action(verb, id);
+    if (!request) return;
+    toast(say);
+    const res = await request;
     const body = await res.json();
     if (!res.ok) return toast(body.error ?? 'That did not work.', true);
-    if (body.layered) toast(`Opening ${id}. Draw on “draw here” and save with ${SAVE}.`);
+    if (verb === 'start' && body.one === true) toast(`Opening ${id} in Aseprite with every frame on one timeline. Save with ${SAVE}.`);
+    else if (body.layered) toast(`Opening ${id}. Draw on “draw here” and save with ${SAVE}.`);
     else if (verb === 'start' && body.frames) toast(`${id}: opening frame-1.png in Aseprite. Agree to load the ${body.frames} frames as an animation${body.split ? ' (the strip was newer, so the frames were made from it again)' : ''}`);
     else if (verb === 'start') toast(body.created ? `${id}: a fresh canvas, opening in Aseprite` : `${id}: opening in Aseprite`);
     if (verb === 'start' && !body.opened) toast('Aseprite was not found, so it opened with the default app. Set ASEPRITE to its path.', true);
@@ -373,29 +385,46 @@ document.addEventListener('keydown', (e) => {
   e.preventDefault();
 });
 
-function connect() {
-  const live = $('live');
-  const es = new EventSource('/events');
-  let gone = 0;
-  es.onopen = () => { clearTimeout(gone); gone = 0; live.classList.add('on'); live.lastElementChild.textContent = 'live'; };
-  es.onmessage = (m) => {
-    const initial = !data;
-    data = JSON.parse(m.data);
-    if (initial) store.set('desk.place', avatar ? 'avatar' : 'app');
-    render(initial);
-  };
-  es.onerror = () => {
-    live.classList.remove('on');
-    if (gone) return;
-    live.lastElementChild.textContent = 'reconnecting';
-    // Still gone a few seconds on: the desk stopped (it does by itself ten minutes after its last page closed).
-    gone = setTimeout(() => {
-      live.lastElementChild.textContent = 'stopped';
-      toast('The desk has stopped. Open it again from the Art desk shortcut, or npm run desk.', true);
-    }, 5000);
-  };
+// The parent can restore a selection and replay an action before the first
+// snapshot arrives. Resolve both against actual slots, including the other tab.
+let pendingPick, pendingAct;
+function select(place, id, verb) {
+  if (!data) {
+    if (verb) pendingAct = { id, verb };
+    else pendingPick = { place, id };
+    return;
+  }
+  const inAvatar = place ? place === 'avatar' : data.avatar.slots.some(s => s.id === id);
+  const slot = (inAvatar ? data.avatar : data).slots.find(s => s.id === id);
+  if (!slot || (verb === 'done' && (slot.phase !== 'passing' || slot.error)) ||
+      (verb === 'reopen' && slot.phase !== 'done')) return;
+  changePlace(inAvatar, id);
+  pick(id, true);
+  if (verb) void act(verb, id);
+}
+
+function update(snapshot) {
+  const initial = !data;
+  data = snapshot;
+  if (initial) store.set('desk.place', avatar ? 'avatar' : 'app');
+  render(initial);
+  if (pendingPick) select(pendingPick.place, pendingPick.id);
+  if (pendingAct) select(null, pendingAct.id, pendingAct.verb);
+  pendingPick = pendingAct = null;
+}
+
+function live(status) {
+  $('local').hidden = false;
+  $('live').classList.toggle('on', status === 'live');
+  $('live').lastElementChild.textContent = status;
+  if (status === 'stopped') toast('The desk has stopped. Open it again from the Art desk shortcut, or npm run desk.', true);
+}
+
+if (embedded) {
+  document.body.classList.add('embedded');
+  for (const a of document.links) { a.target = '_blank'; a.rel = 'noreferrer'; }
 }
 const stage = createStage($('alive'));
 const studio = createStudio($('studio'), { pick, still, store });
 setInterval(tick, 40);
-connect();
+connect({ update, live, setup: () => setup(toast), mark, starting, select });

@@ -5,10 +5,8 @@
  * beside its sketch, ready to draw. With the app checked out beside this repo, every passing save is
  * also copied into it (the app's `npm run art -- --watch`), so the app shows it straight away.
  *
- * A strip of frames (a pet state that moves, the coin turning) is drawn one frame at a time: Start
- * working opens work/<id>/frame-1.png, Aseprite loads the frames as one animation, and every save is
- * stacked back into the strip in art/ (lib/frames.mjs). The page plays it at the app's speed and shows
- * each frame.
+ * A strip opens as one timed Aseprite document. The visible layers of every frame
+ * go to art/ on save. An older numbered PNG tab can still save there too.
  *
  * It keeps this clone and GitHub in step while it runs (lib/sync.mjs): pulls at start and every two
  * minutes, commits and pushes what is finished (Mark done, Reopen, a done slot's art) to main, and
@@ -27,7 +25,7 @@
  * Node standard library only, like the rest of this repo. It listens on this computer alone.
  */
 import { createServer } from 'node:http';
-import { appendFileSync, existsSync, readFileSync, statSync, truncateSync, watch, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, statSync, truncateSync, writeFileSync } from 'node:fs';
 import { execFile, spawn } from 'node:child_process';
 import { hostname } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -38,9 +36,11 @@ import { checkSlot } from '../lib/check.mjs';
 import { isBaseOnly, newCanvas } from '../lib/base.mjs';
 import { petNames, petSheet } from '../lib/codexpets.mjs';
 import { FONT_SLOTS, NEEDED, buildFont, loadFont } from '../lib/font.mjs';
-import { extraFrames, frameFile, isFramed, syncFrames, watchFrames } from '../lib/frames.mjs';
+import { extraFrames, isFramed } from '../lib/frames.mjs';
+import { prepareStrip, saveStrip, watchStrips } from '../lib/strip-work.mjs';
+import { aseFile, observe, strip } from '../lib/work.mjs';
 import { readSlots } from '../lib/queue.mjs';
-import { aseFile, prepareAvatar, saveAvatar, watchDocuments } from '../lib/avatar-work.mjs';
+import { prepareAvatar, saveAvatar, watchDocuments } from '../lib/avatar-work.mjs';
 import { slotStates } from '../lib/deskstate.mjs';
 import { createSync } from '../lib/sync.mjs';
 import { findAseprite, openAseprite, openFile } from '../lib/open.mjs';
@@ -92,12 +92,13 @@ async function snapshot() {
     const file = `art/${s.id}@1x.png`;
     const has = existsSync(file);
     const doc = documents.get(s.id);
-    const extra = s.section ? doc?.extra ?? [] : s.framed && extraFrames(s.id, classes[s.class]);
+    const extra = s.section ? doc?.extra ?? [] : s.framed && [...(doc?.extra ?? []), ...extraFrames(s.id, classes[s.class])];
     return {
       ...s,
       // Any frame beyond the class's, sitting in work/ and left out of the strip.
       framed: s.framed ? { ...s.framed, extra } : null,
-      ...(s.section ? { extra, error: doc?.error } : {}),
+      ...(s.section ? { extra } : {}),
+      error: doc?.error,
       mtime: has ? Math.round(statSync(file).mtimeMs) : 0,
       saved: saved.get(s.id) ?? null,
       inApp: !s.section && withApp && (s.phase === 'passing' || s.phase === 'done') ? same(file, join(APP_ART, `${s.id}.png`)) : null,
@@ -136,46 +137,30 @@ function refresh(delay = 160) {
   }, delay);
 }
 
-function watchDir(dir, onFile) {
+function watchDir(dir, onFile, files = [dir]) {
   if (!existsSync(dir)) return;
-  try {
-    watch(dir, (_, name) => {
-      if (name && !String(name).startsWith('.')) onFile?.(String(name));
-      refresh();
-    });
-  } catch (e) {
-    log(`not watching ${dir}: ${e.message}`);
-  }
+  observe(dir, files, name => {
+    if (name && !String(name).startsWith('.')) onFile?.(String(name));
+    refresh();
+  });
 }
 
+const appSlots = readSlots(), avatarSlots = readSlots('avatar');
 watchDir('art', (name) => {
   const m = /^(.+)@1x\.png$/.exec(name);
   if (m) saved.set(m[1], Date.now());
   lastSeen = Date.now();
   // Sent to GitHub once the saving stops for half a minute.
   sync?.saveSoon(30_000);
-});
+}, [...appSlots, ...avatarSlots].map(s => strip(s.id)));
 watchDir('slots');
-watchDir('.', (name) => name === 'classes.json');
+watchDir('.', null, ['classes.json']);
 if (withApp) watchDir(APP_ART);
 
-/** Each strip's frames, stacked into it on every save while the desk runs (one watcher a slot). */
-const framing = new Map();
-function watchSlotFrames(id, cls) {
-  if (framing.has(id)) return;
-  framing.set(id, watchFrames(id, cls, {
-    onJoin: () => { log(`${id}: frames saved, stacked into art/${id}@1x.png`); lastSeen = Date.now(); },
-    onError: (e) => log(`\x1b[31m${id}: frames not stacked:\x1b[0m ${e.message}`),
-  }));
-}
-
-/**
- * At start: every strip with frames on disk is stacked if they were saved while no desk ran, and
- * watched. Never split here: Aseprite may have the frames open, and only Start working splits.
- */
+/** Export saves made while the desk was closed. Only Start working writes a document. */
 async function watchAllFrames() {
   const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
-  await watchDocuments(readSlots('avatar'), classes, {
+  const callbacks = {
     onSave(id, { extra, joined }) {
       if (joined) log(`${id} saved to art/${id}@1x.png`);
       documents.set(id, { extra });
@@ -186,17 +171,9 @@ async function watchAllFrames() {
       documents.set(id, { error: error.message });
       refresh();
     },
-  });
-  for (const s of readSlots()) {
-    const cls = classes[s.class];
-    if (!isFramed(cls) || !existsSync(frameFile(s.id, 0)) || !existsSync(`art/${s.id}@1x.png`)) continue;
-    try {
-      if ((await syncFrames(s.id, cls, { split: false })) === 'joined') log(`${s.id}: frames saved while the desk was closed, stacked into the strip`);
-    } catch (e) {
-      log(`\x1b[31m${s.id}: frames not stacked:\x1b[0m ${e.message}`);
-    }
-    watchSlotFrames(s.id, cls);
-  }
+  };
+  await watchDocuments(callbacks);
+  await watchStrips(callbacks);
 }
 
 // ---------------------------------------------------------------- actions
@@ -208,26 +185,25 @@ function slotOf(id) {
   return { slot, classes, cls: classes[slot.class], file: `art/${id}@1x.png` };
 }
 
-/**
- * Make the canvas if there is none (indexed, the palette built in, its base placed: the tomato for a
- * pet state), draw the sketch, open both. An empty canvas made before the slot had a base is made
- * again with it; anything with a pixel drawn on it is never touched. A strip of frames opens as its
- * frames: work/<id>/ put in step with the strip, frame-1.png opened (Aseprite offers the rest as one
- * animation), and watched.
- */
 async function start(id) {
   const found = slotOf(id);
   if (!found) return { status: 404, body: { error: `no slot "${id}"` } };
   const { slot, classes, cls, file } = found;
-  if (slot.section === 'avatar') {
+  if (slot.section === 'avatar' || isFramed(cls)) {
     try {
-      const { file: target, created, extra } = await prepareAvatar(slot, cls);
+      const avatar = slot.section === 'avatar';
+      const { file: target, created, extra } = await (avatar ? prepareAvatar : prepareStrip)(slot, cls);
       documents.set(id, { extra });
       const opened = openAseprite([target]);
-      avatarWorking = id;
+      if (avatar) avatarWorking = id;
+      else working = id;
       refresh(0);
-      return { status: 200, body: { created, opened, layered: true } };
+      return { status: 200, body: avatar ? { created, opened, layered: true }
+        : { created, opened, frames: cls.frames, file: target, split: false, one: true } };
     } catch (e) {
+      documents.set(id, { error: e.message });
+      refresh(0);
+      if (e.open) openAseprite([e.open]);
       return { status: 409, body: { error: e.message } };
     }
   }
@@ -247,25 +223,12 @@ async function start(id) {
       created = true;
     }
   }
-  let target = file;
-  let frames = null;
-  if (isFramed(cls)) {
-    try {
-      frames = await syncFrames(id, cls);
-    } catch (e) {
-      return { status: 409, body: { error: `The frames could not be made: ${e.message}` } };
-    }
-    if (frames === 'joined') log(`${id}: frames saved while the desk was closed, stacked into the strip`);
-    if (frames === 'split') log(`${id}: the strip was newer than its frames, split again (the old frames are in work/${id}/replaced-*)`);
-    watchSlotFrames(id, cls);
-    target = frameFile(id, 0);
-  }
   const ref = slot.sketch ? await renderSketch(slot, classes) : null;
-  const opened = openAseprite(ref ? [ref, target] : [target]);
+  const opened = openAseprite(ref ? [ref, file] : [file]);
   working = id;
-  log(`${created ? 'started' : 'opened'} ${id}${frames ? `, frame by frame from ${target}` : ''}${opened ? ' in Aseprite' : ' (Aseprite not found: opened with the default app)'}`);
+  log(`${created ? 'started' : 'opened'} ${id}${opened ? ' in Aseprite' : ' (Aseprite not found: opened with the default app)'}`);
   refresh(0);
-  return { status: 200, body: { created, opened, frames: frames ? cls.frames : 0, split: frames === 'split' } };
+  return { status: 200, body: { created, opened, frames: 0, split: false } };
 }
 
 const gh = (...a) => new Promise((ok) => execFile('gh', a, { timeout: 8000, windowsHide: true }, (err, out) => ok(err ? null : String(out).trim())));
@@ -275,9 +238,13 @@ async function done(id) {
   const found = slotOf(id);
   if (!found) return { status: 404, body: { error: `no slot "${id}"` } };
   const { slot, cls, file } = found;
-  if (slot.section && existsSync(aseFile(id))) {
-    try { documents.set(id, await saveAvatar(slot, cls)); }
-    catch (e) { return { status: 409, body: { error: e.message } }; }
+  if (slot.section ? existsSync(aseFile(id)) : isFramed(cls)) {
+    try { documents.set(id, await (slot.section ? saveAvatar : saveStrip)(slot, cls)); }
+    catch (e) {
+      documents.set(id, { error: e.message });
+      refresh(0);
+      return { status: 409, body: { error: e.message } };
+    }
   }
   if (!existsSync(file)) return { status: 409, body: { error: 'Nothing drawn yet.' } };
   const master = loadPalette(readFileSync('palette/resurrect-64.hex', 'utf8'));
@@ -321,6 +288,7 @@ function reopen(id) {
 const TYPES = { '.ttf': 'font/ttf', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png' };
 
 function send(res, status, body, type = 'application/json; charset=utf-8', cache = 'no-store') {
+  if (type === TYPES['.html']) res.setHeader('content-security-policy', `frame-ancestors 'self' ${[...ORIGINS].join(' ')}`);
   res.writeHead(status, { 'content-type': type, 'cache-control': cache });
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 }

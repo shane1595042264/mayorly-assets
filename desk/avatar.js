@@ -118,6 +118,8 @@ export function avatarAt(slots, options = {}) {
     if (!id) return false;
     if (guide && id === slot) return true;
     const s = slots.get(id);
+    // Browser slots have a resolved image. The offline guide builder uses drawn.
+    if (s?.art === null) return false;
     return s?.phase ? s.phase !== 'todo' && s.phase !== 'blank' : !!s?.drawn;
   };
   const at = (id, elapsed = t) => {

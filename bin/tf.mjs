@@ -22,7 +22,7 @@ if (!verb || verb === 'help' || !CMDS[verb]) {
   console.log(`tf <command>\n
   desk              every slot on one page, live; Start working opens one in Aseprite
   shortcut          an Art desk shortcut on the desktop and in Start (Windows): the desk with no terminal
-  frames   <slot>   a strip as one PNG per frame, opened in Aseprite, stacked back on every save
+  frames   <slot>   open one timed Aseprite file and update its PNG strip on every save
   scaffold [slot]   next canvas, asks first if you finished the current one
   brief    [slot]   what it is, the brief, and the sketch
   sketch   [slot]   the same, plus a PNG opened beside your editor

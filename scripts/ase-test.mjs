@@ -1,12 +1,13 @@
-/** Test the avatar's working document with blocks of colour. Only Aseprite's batch check needs files. */
+/** Test the working documents with blocks of colour. Only Aseprite's batch check needs files. */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import { readAse, renewAse, writeAse } from '../lib/ase.mjs';
+import { samePixels } from '../lib/frames.mjs';
 import { findAseprite } from '../lib/open.mjs';
-import { loadPalette } from '../lib/validate.mjs';
+import { loadPalette, parsePNG } from '../lib/validate.mjs';
 
 const palette = [...loadPalette(readFileSync('palette/resurrect-64.hex', 'utf8'))];
 const rgba = (i) => [palette[i] >> 16, palette[i] >> 8 & 255, palette[i] & 255, 255];
@@ -140,7 +141,7 @@ const at = (px, x, y) => [...px.subarray((y * w + x) * 4, (y * w + x + 1) * 4)];
 }
 console.log('ok    Aseprite links, clipping, groups, raw cels, grey, old and new palettes, unknown chunks');
 
-function batch() {
+async function batch() {
   const app = findAseprite();
   if (!app) return console.log('skip  Aseprite is not installed');
   const exe = app.endsWith('.app') ? join(app, 'Contents', 'MacOS', 'aseprite') : app;
@@ -168,8 +169,21 @@ function batch() {
     assert.deepEqual(saved.px, data.px);
     assert.deepEqual(saved.ms, data.ms);
     console.log('ok    Aseprite in batch opens on draw here and saves all five frames intact');
+
+    const tag = '1 first   2 second   3 third   4 fourth   5 fifth';
+    const strip = writeAse({ id, w, h, tag, palette, px: data.px, ms: data.ms });
+    writeFileSync(join(dir, 'strip.aseprite'), strip);
+    run('strip.aseprite', '--list-tags', '--list-layers', '--format', 'json-array', '--data', 'out.json',
+      '--sheet-type', 'vertical', '--sheet', 'out.png');
+    const { frames, meta } = JSON.parse(readFileSync(join(dir, 'out.json')));
+    assert.deepEqual(frames.map(f => f.duration), data.ms);
+    assert.deepEqual(meta.layers.map(l => l.name), ['draw here']);
+    assert.deepEqual(meta.frameTags.map(t => [t.name, t.from, t.to, t.direction]), [[tag, 0, 4, 'forward']]);
+    const sheet = await parsePNG(readFileSync(join(dir, 'out.png')));
+    assert.ok(samePixels(sheet.px, data.px));
+    console.log('ok    Aseprite exports one indexed strip with the right tag, timing and pixels');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
 }
-batch();
+await batch();

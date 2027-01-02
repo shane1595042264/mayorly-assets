@@ -15,5 +15,5 @@ sketches/
 # the art desk's launch files for Aseprite (scripts/desk.mjs)
 .desk/
 
-# a strip split into one PNG per frame while it is drawn (scripts/frames.mjs); the strip in art/ is the drawing
+# Local Aseprite documents and old frame PNGs. Only the strip in art/ travels.
 work/

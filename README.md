@@ -24,9 +24,9 @@ The name is not decoration. The tooling matches the filename against `slots/<slo
 
 ## What format
 
-**PNG. Only PNG.** JPG is rejected on sight, because it cannot hold a real alpha channel and it destroys hard pixel edges.
+**Only PNGs go in `art/`.** JPG is rejected on sight, because it cannot hold a real alpha channel and it destroys hard pixel edges.
 
-**You should never have to think about format.** `tf scaffold` creates an **indexed PNG with the palette built in**, Aseprite opens it already in Indexed mode with Resurrect 64 loaded, you draw, you save. That is the whole thing, on any machine, with no Load Palette step.
+`tf scaffold` opens a PNG for a still picture or one **timed Aseprite file** for an animation. New canvases start in Indexed mode with Resurrect 64 loaded. Leave the desk or `tf watch` running and just save.
 
 | rule | what it means when you are drawing |
 |---|---|
@@ -149,9 +149,15 @@ Every slot on one page, live: what you are drawing now, what is up next in the o
 
 **What to draw** is shown, not only told: beside every slot is an example of what it should show, and beside a strip one for each of its frames, with the same number, over your own frame once there is one. The tomato's are the pets of OpenAI's Codex doing the same thing, playing at your slot's speed, with the other pets under them for comparison. Where Codex has no such action, the page says that it is the nearest thing and what differs. They are OpenAI's drawings: the desk reads them out of the ChatGPT app on this computer each time (`lib/codexpets.mjs`) and shows them on its own page alone, so they are not in this repository nor on the website, and a computer without that app has the words only. `like` in a slot says which.
 
-**Start working** makes the canvas (the right size, indexed, the palette built in; a pet state's already has your tomato on it, where it sits, in every frame) and opens it in Aseprite with the sketch as a second tab, ready to draw. **Open in Aseprite** does the same for one you have started.
+**Start working** makes a canvas at the right size with the palette built in. A new pet state starts with your tomato in every frame. For a still picture with a sketch, Aseprite opens the sketch in a second tab. **Open in Aseprite** returns to a drawing you have started.
 
-A strip of frames (a pet state that moves, the coin turning) is drawn one frame at a time, the way animators draw: Start working opens `work/<id>/frame-1.png`, a canvas the size of one frame with its middle at the middle, and Aseprite asks to load the numbered frames as one animation (Agree: every frame on one timeline, F3 for onion skin, Enter to play). Save, Agree to write each frame's file, and the desk stacks them into `art/<id>@1x.png` at once, top to bottom, which is what is checked, committed and copied into the app. The page plays the strip at the speed the app plays it (`fps` in `classes.json`) and shows each frame. `work/` is ignored by git; whichever side was saved last wins when they differ (frames saved with no desk running are stacked when it starts; a strip changed since, by a pull, is split again on Open, the old frames kept in `work/<id>/replaced-*`). `tf watch` stacks frames too, and `npm run frames -- <id>` does it for one slot with no desk. **Mark done** appears once it passes. Keys: j and k (or the arrows) to move, Enter to open, d to mark done.
+For a moving pet or a spinning coin, **Start working** opens just `work/<id>/<id>.aseprite`. Draw on **draw here**. Each frame fills the canvas and already lasts as long as it does in the app. The tag above the timeline lists the poses in order. Press **F3** for onion skin and **Enter** to play the whole loop.
+
+Save normally. The desk stacks the visible layers of each frame into `art/<id>@1x.png`, top to bottom. That PNG is checked, committed and copied into the app. **Mark done** appears once it passes. Without the desk, run `tf watch` for every animation or `npm run frames -- <id>` to open and watch just one.
+
+The layered document stays on this computer. Old numbered PNGs stay where they are, and saving an old tab still counts. The most recent save wins, even while the desk is closed. Close old tabs when you switch. If another computer sent a newer picture, close the document and reopen it from the desk at least two minutes after your last save. The previous file stays beside it as `replaced-<time>.aseprite`.
+
+Desk keys are **j** and **k** (or the arrows) to move, **Enter** to open and **d** to mark done.
 
 **Your tomato, alive** is the box at the top of the page. It does what the app will have the tomato do, with the drawings there are: drag it and it runs that way, bring the pointer near and it looks at it, press a state or a moment to see it. The line beside it names the drawing you are looking at, or the one that is still missing. A save shows there at once.
 
@@ -186,7 +192,7 @@ The desk makes a real font file out of them on every save (`lib/font.mjs`, serve
 
 ### On any computer, from the website
 
-[shanejli.com/art-desk](https://shanejli.com/art-desk) is this desk, read from GitHub: every slot, every drawing and every check, on any computer or phone, the desk running or not. On a Windows computer you draw on, set it up once, in PowerShell:
+[shanejli.com/art-desk](https://shanejli.com/art-desk) is this desk, on any computer or phone: every slot, every drawing and every check. It is the very page in `desk/`, not a copy of it. While the desk runs on the computer you are at, the site shows that one, and everywhere else the same files from GitHub. On a Windows computer you draw on, set it up once, in PowerShell:
 
 ```powershell
 irm https://shanejli.com/art-desk/install.ps1 | iex
@@ -201,7 +207,7 @@ On a Mac the same **Start** works once Art Desk is installed with `npm run app`:
 ## The four commands
 
 ```bash
-tf scaffold        # next slot: correctly sized empty PNG, opened for you
+tf scaffold        # open the next canvas or timed animation
 tf watch           # leave running beside your editor; every save is checked
 tf done            # validates, closes the issue, ticks the tracker
 tf brief           # what it is, the brief, and the sketch, for what you are on
@@ -292,11 +298,7 @@ Read **[ASEPRITE.md](ASEPRITE.md)** before your first sprite. Three settings, on
 
 ### The pro move on colour mode
 
-Draw in **Indexed** colour mode, then switch to **Sprite &rarr; Color Mode &rarr; RGB** just before exporting.
-
-Indexed mode stores one palette slot per pixel, so a half-transparent pixel is *structurally impossible*. It makes the anti-aliasing rule enforce itself while you work. But an Indexed sprite exports as a palette PNG, which we reject, so the conversion before export is not optional.
-
-If that feels like one step too many to remember, just work in RGB. It is the safe default and `tf watch` will catch you.
+Stay in **Indexed** mode for app drawings. The transparent swatch comes first, followed by Resurrect 64. The desk also accepts RGBA and keeps existing colours outside the palette. There is no conversion step before saving.
 
 ### The palette
 

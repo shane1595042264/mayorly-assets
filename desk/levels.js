@@ -6,7 +6,7 @@ export const tally = slots => `<span><b>${slots.filter(finished).length}</b>of $
 export const firstSlot = slots => slots.find(current) ?? slots.find(s => !finished(s)) ?? slots[0];
 
 export function renderLevels(list, slots, working, row) {
-  const now = slots.filter(current).sort((a, b) => (b.id === working) - (a.id === working) || b.mtime - a.mtime);
+  const now = slots.filter(current).sort((a, b) => (b.id === working) - (a.id === working) || b.modified - a.modified);
   const rows = group => group.map(s => row(s, s.order)).join('');
   const active = now.length ? `<section class="group"><h2>Drawing now <span>${now.length}</span></h2><div class="rows">${rows(now)}</div></section>` : '';
   // Keep the artist's folds across live saves. When a level is finished, open the next one too.

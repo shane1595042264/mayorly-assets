@@ -3,6 +3,7 @@
  * Run: node scripts/next.mjs [count]
  */
 import { canvasOf } from '../lib/validate.mjs';
+import { isFramed } from '../lib/frames.mjs';
 import { loadQueue } from '../lib/queue.mjs';
 
 const want = Number(process.argv[2]) || 3;
@@ -34,12 +35,12 @@ if (!queue.length) { console.log(G('Everything is drawn. In the app: npm run art
 console.log(B(`Next ${Math.min(want, queue.length)}:`));
 console.log(D("today's first, in the order they show most: the pet, the coin, then the icons.\n"));
 for (const { s, st } of queue.slice(0, want)) {
-  const c = classes[s.class], d = canvasOf(c);
+  const c = classes[s.class], d = isFramed(c) ? c : canvasOf(c);
   console.log(`${B(s.id)}  ${s.blocks === 'today' ? R('[today]') : D('[later]')}` +
     (st === 'started' ? Y('  [started]') : ''));
   const cell = c.grid ? `  ${D(`= a ${c.grid.replace(' dirs x ', ' x ')} grid of ${c.w / 4}x${c.h / 4} cells`)}` : '';
   console.log(`  ${B(d.w + 'x' + d.h)}${cell}`);
-  console.log(`  ${c.frames > 1 ? c.frames + ' frames' + (c.strip ? ', stacked top to bottom' : '') + '  ' : ''}` +
+  console.log(`  ${c.frames > 1 ? c.frames + ' frames' + (c.strip ? ' in one timed .aseprite file' : '') + '  ' : ''}` +
     `max ${c.colors} colours  anchor ${c.anchor}`);
   console.log(D('  ' + s.brief.replace(/(.{78}\s)/g, '$1\n  ')));
   console.log(D(`  tf scaffold${queue[0]?.s.id === s.id ? '' : ' ' + s.id}\n`));

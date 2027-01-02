@@ -15,6 +15,22 @@ permissions:
   contents: read
 
 jobs:
+  # What the desk does with a drawing, and what its page shows of each frame.
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node scripts/slots-test.mjs
+      - run: node scripts/avatar-test.mjs
+      - run: node scripts/ase-test.mjs
+      - run: node scripts/work-test.mjs
+      - run: node scripts/strip-test.mjs
+      - run: node scripts/page-test.mjs
+
   validate:
     runs-on: ubuntu-latest
     steps:

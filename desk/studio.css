@@ -19,14 +19,14 @@
   #app { display: none; }
 }
 @media (min-width: 875px) and (max-width: 1080px) {
-  .avatar .desk { grid-template-columns: minmax(415px, 1fr) minmax(395px, 1fr); padding-inline: 14px; gap: 14px; }
-  .avatar .detail { position: sticky !important; padding: 14px; }
+  .avatar .desk, .embedded .desk { grid-template-columns: minmax(415px, 1fr) minmax(395px, 1fr); padding-inline: 14px; gap: 14px; }
+  .avatar .detail, .embedded .detail { position: sticky !important; padding: 14px; }
 }
 @media (max-width: 874px) {
-  .avatar .desk { display: flex; flex-direction: column; padding-inline: 12px; }
-  .avatar .left { display: contents; }
-  .avatar #list { order: 3; width: 100%; }
-  .avatar #studio, .avatar .detail { width: 100%; max-height: none; }
+  .desk { display: flex; flex-direction: column; padding-inline: 12px; }
+  .left { display: contents; }
+  #list { order: 3; width: 100%; }
+  #alive, #studio, .detail { width: 100%; max-height: none; }
   .top { position: static; }
 }
 @media (max-width: 960px) {
@@ -34,7 +34,7 @@
   .brand h1 { font-size: 16px; }
 }
 
-/* Keep the stage at six or eight whole pixels, also in the Mac desk's split view. */
+/* Keep each pixel at a whole scale, including in split view and on a phone. */
 #studio { container-type: inline-size; margin-bottom: 18px; }
 .studio-inner { --pixel: 6px; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; display: grid; align-items: start; gap: 16px; }
 .rehearsal { min-width: 0; }
@@ -70,8 +70,7 @@
   .studio-inner { --pixel: 8px; }
 }
 @container (max-width: 409px) {
-  .studio-inner { padding-inline: 6px; overflow-x: auto; }
-  .backdrop { min-width: 384px; }
+  .studio-inner { --pixel: 5px; padding-inline: 6px; grid-template-columns: minmax(0, 1fr); }
 }
 
 /* The levels and the picked part. */
@@ -82,18 +81,16 @@
 .level summary:hover h2 { color: var(--accent); }
 .level summary p { color: var(--dim); font-size: 13px; margin: 2px 0 0 18px; }
 .level .rows { margin-top: 10px; }
-.avatar .row-id { overflow-wrap: anywhere; }
-.avatar .left { container-type: inline-size; }
+.list { container-type: inline-size; }
 @container (max-width: 600px) {
-  .avatar .row { grid-template-columns: 72px minmax(0, 1fr); gap: 6px 10px; }
-  .avatar .row .btn { grid-column: 2; justify-self: start; padding-block: 4px; }
-  .avatar .thumb { grid-row: span 2; }
+  .row { grid-template-columns: 72px minmax(0, 1fr); gap: 6px 10px; }
+  .row .btn { grid-column: 2; justify-self: start; padding-block: 4px; }
+  .thumb { grid-row: span 2; }
 }
 .emoji { font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; line-height: 1.2; }
 .cells { display: grid; background: #9babb2; }
 .cells i { box-shadow: inset 0 0 0 0.5px rgb(11 12 14 / 0.24); }
-.avatar .detail { container-type: inline-size; }
-.avatar .pane-box { padding: 9px; overflow: auto; }
+.avatar .pane-box { padding: 9px; }
 .avatar .stage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .avatar .stage.one { grid-template-columns: minmax(0, 1fr); }
 .avatar .frames figure { width: auto; min-width: 90px; }
@@ -102,7 +99,6 @@
 .avatar .pane-label { gap: 8px; align-items: center; flex-wrap: wrap; }
 .avatar .toggle { text-transform: none; font-weight: 400; letter-spacing: 0; }
 .avatar input { accent-color: var(--accent); }
-.avatar .d-section code { overflow-wrap: anywhere; }
 .context { --pixel: 3px; display: flex; align-items: center; gap: 14px; margin-top: 6px; }
 .context .rig { flex: none; border-radius: 5px; }
 .context p { font-size: 12px; line-height: 1.5; }
@@ -110,10 +106,31 @@
 .context b { color: var(--dim); margin-right: 4px; }
 @container (max-width: 460px) {
   .context { --pixel: 2px; gap: 10px; }
-  .avatar .d-head { flex-wrap: wrap; }
-  .avatar .d-actions { margin: 0; }
+  .d-head { flex-wrap: wrap; }
+  .d-actions { margin: 0; justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
   .avatar .row, .avatar .btn { transition: none; }
   .avatar .btn:active { transform: none; }
+}
+
+.embedded #app, .embedded #aseprite:not(.off) { display: inline-block; }
+.embedded .status { flex-wrap: wrap; }
+@media (min-width: 875px) and (max-width: 1170px) {
+  .embedded .top { position: static; }
+  .embedded .detail { top: 10px; max-height: calc(100vh - 20px); }
+}
+@media (max-width: 620px) {
+  .detail { padding: 12px; }
+  .chip { white-space: normal; overflow-wrap: anywhere; }
+  .context { flex-wrap: wrap; }
+}
+@container (max-width: 435px) {
+  .avatar .stage { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 333px) {
+  .studio-inner { --pixel: 4px; }
+}
+@container (max-width: 340px) {
+  .avatar .pane-box { padding-inline: 0; }
 }

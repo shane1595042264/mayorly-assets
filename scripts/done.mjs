@@ -8,6 +8,8 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { loadPalette, summarise } from '../lib/validate.mjs';
 import { checkSlot } from '../lib/check.mjs';
+import { isFramed } from '../lib/frames.mjs';
+import { saveStrip } from '../lib/strip-work.mjs';
 import { loadQueue } from '../lib/queue.mjs';
 
 const gh = (...a) => execFileSync('gh', a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
@@ -21,13 +23,14 @@ export async function openIssues() {
 export async function finish(id) {
   const file = `art/${id}@1x.png`;
   if (!existsSync(`slots/${id}.json`)) throw new Error(`no slot "${id}"`);
-  if (!existsSync(file)) throw new Error(`${file} does not exist yet`);
   const { classes } = JSON.parse(readFileSync('classes.json', 'utf8'));
   const slot = JSON.parse(readFileSync(`slots/${id}.json`, 'utf8'));
   if (slot.section) {
     console.log('Use Mark done on the VTuber avatar tab. These slots have no issues.');
     return false;
   }
+  if (isFramed(classes[slot.class])) await saveStrip(slot, classes[slot.class]);
+  if (!existsSync(file)) throw new Error(`${file} does not exist yet`);
   const master = existsSync('palette/resurrect-64.hex') ? loadPalette(readFileSync('palette/resurrect-64.hex', 'utf8')) : null;
   const r = await checkSlot(new Uint8Array(readFileSync(file)), slot, classes[slot.class], { master });
   console.log(summarise(r, file));

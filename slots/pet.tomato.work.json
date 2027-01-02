@@ -12,5 +12,18 @@
   "blocks": "app",
   "brief": "Working: the tomato with its arms at it, a pencil or typing. Two frames that loop about twice a second. It replaces the breathing the pet does today while a block runs.",
   "use": "the pet while a focus block runs",
-  "submissions": []
+  "poses": [
+    "one hand on the keys",
+    "the other hand"
+  ],
+  "submissions": [],
+  "like": {
+    "pet": "dewey",
+    "action": "running",
+    "frames": [
+      "running/0",
+      "running/1"
+    ],
+    "say": "A Codex pet while it works. Only the hands move."
+  }
 }

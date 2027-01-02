@@ -9,12 +9,13 @@
  *
  * Run: node scripts/watch.mjs
  */
-import { readFileSync, readdirSync, existsSync, watch, statSync } from 'fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'fs';
 import { basename } from 'path';
 import { isUntouched } from '../lib/validate.mjs';
 import { checkSlot } from '../lib/check.mjs';
 import { isBaseOnly } from '../lib/base.mjs';
-import { frameFile, isFramed, syncFrames, watchFrames } from '../lib/frames.mjs';
+import { observe, strip } from '../lib/work.mjs';
+import { watchStrips } from '../lib/strip-work.mjs';
 import { loadPalette } from '../lib/validate.mjs';
 import { readSlots } from '../lib/queue.mjs';
 import { watchDocuments } from '../lib/avatar-work.mjs';
@@ -87,24 +88,18 @@ console.log(D('save from Aseprite and the result appears here. ctrl-c to stop.\n
 for (const f of readdirSync('art').filter(f => f.endsWith('.png') && !f.startsWith('.')))
   await check(`art/${f}`);
 
-watch('art', (_evt, name) => {
+const avatar = readSlots('avatar');
+const watched = [...app, ...avatar].map(s => strip(s.id));
+observe('art', watched, name => {
   if (name && name.endsWith('.png') && !name.startsWith('.')) bounce(`art/${name}`);
 });
 
-await watchDocuments(readSlots('avatar'), classes, {
+const callbacks = {
   onSave(id, { extra }) {
     if (extra.length) console.log(`${id}  ${extra.join(', ')} left out of the strip`);
   },
   onError: (id, e) => console.log(`${time()} ${R('x')} ${B(id)}  ${e.message}`),
-});
-
-// A strip drawn one frame at a time (lib/frames.mjs): each save of a frame is stacked into the strip,
-// which the watch on art/ then checks. Frames saved while nothing watched are stacked first.
-for (const slot of app) {
-  const cls = classes[slot.class];
-  if (!isFramed(cls) || !existsSync(frameFile(slot.id, 0)) || !existsSync(`art/${slot.id}@1x.png`)) continue;
-  try { await syncFrames(slot.id, cls, { split: false }); }
-  catch (e) { console.log(`${time()} ${R('x')} ${B(slot.id)}  ${e.message}`); }
-  watchFrames(slot.id, cls, { onError: e => console.log(`${time()} ${R('x')} ${B(slot.id)}  frames not stacked: ${e.message}`) });
-  console.log(D(`stacking work/${slot.id}/frame-*.png into art/${slot.id}@1x.png on every save`));
-}
+};
+await watchDocuments(callbacks);
+await watchStrips(callbacks);
+console.log(D('Watching animations in work/. Saves update the PNG strips in art/.'));

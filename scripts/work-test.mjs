@@ -92,7 +92,7 @@ try {
   try {
     let saved, failed;
     const joined = new Promise((resolve, reject) => { saved = resolve; failed = reject; });
-    close = await watchDocuments([args(eyes)[0]], classes, {
+    close = await watchDocuments({
       onSave: (id, result) => { if (result.joined) saved(id); },
       onError: (_, error) => failed(error),
     });

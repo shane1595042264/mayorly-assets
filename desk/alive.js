@@ -75,7 +75,7 @@ export function createStage(root) {
     const t = performance.now();
     let n = now(t);
     const s = n.s ?? slots.get('icon.tomato');
-    if (!s?.mtime) return;
+    if (!s?.art) return;
     const ms = s.framed?.ms ?? (s.framed ? Array(s.frames).fill(1000 / s.framed.fps) : [1000]);
     // The first two frames of working were made to go on as they are.
     let f = n.frame ?? (still ? 0 : frameAt(ms, s.id === 'pet.tomato.work' ? 'loop' : n.after, n.t));
@@ -85,10 +85,10 @@ export function createStage(root) {
     const fh = s.h / s.frames;
     const up = hop ? Math.round(6 * Math.sin(Math.min(1, (t - hop) / 320) * Math.PI)) : 0;
     if (hop && t - hop > 320) hop = 0;
-    const key = [s.id, s.mtime, f, at.x, at.y, up].join();
+    const key = [s.art, f, at.x, at.y, up].join();
     if (key !== shown) {
       shown = key;
-      pet.style.cssText = `left:${at.x - (s.w * K) / 2}px;top:${at.y - (fh * K) / 2 - up}px;width:${s.w * K}px;height:${fh * K}px;background-image:url('/art/${s.id}.png?v=${s.mtime}');background-size:${s.w * K}px ${s.h * K}px;background-position:0 ${-f * fh * K}px`;
+      pet.style.cssText = `left:${at.x - (s.w * K) / 2}px;top:${at.y - (fh * K) / 2 - up}px;width:${s.w * K}px;height:${fh * K}px;background-image:url('${s.art}');background-size:${s.w * K}px ${s.h * K}px;background-position:0 ${-f * fh * K}px`;
     }
     const id = `pet.tomato.${n.want}`;
     const line = s.id === id ? `<b>${id}</b>${s.frames > 1 ? `, frame ${f + 1}` : ''}` : `<b>${id}</b> is not drawn yet: this is ${s.id}`;
@@ -98,12 +98,14 @@ export function createStage(root) {
 
   const point = (e) => { const r = stage.getBoundingClientRect(); return { x: Math.round(e.clientX - r.left), y: Math.round(e.clientY - r.top) }; };
   stage.addEventListener('pointerdown', (e) => {
+    if (!at) return;
     const p = point(e);
     if (Math.hypot(p.x - at.x, p.y - at.y) > 36) return;
     try { stage.setPointerCapture(e.pointerId); } catch { /* gone already: the moves still arrive over the stage */ }
     grab = { from: p, start: at, last: p, moved: false, way: 2, at: 0, since: performance.now() };
   });
   stage.addEventListener('pointermove', (e) => {
+    if (!at) return;
     const p = point(e), t = performance.now();
     if (grab) {
       const r = stage.getBoundingClientRect();

@@ -1,5 +1,5 @@
 /**
- * Create a correctly sized empty PNG for a slot and open it.
+ * Create a correctly sized canvas for a slot and open it.
  *
  * With no slot id it is the front door of the whole loop: it first asks
  * whether anything you were working on is finished, marks it done if you say
@@ -15,7 +15,8 @@ import { loadPalette } from '../lib/validate.mjs';
 import { canvasOf } from '../lib/validate.mjs';
 import { loadQueue } from '../lib/queue.mjs';
 import { openAseprite } from '../lib/open.mjs';
-import { frameFile, isFramed, syncFrames } from '../lib/frames.mjs';
+import { isFramed } from '../lib/frames.mjs';
+import { prepareStrip } from '../lib/strip-work.mjs';
 import { printSlot } from '../lib/print.mjs';
 import { compose, renderSketch } from '../lib/sketch.mjs';
 import { finish, openIssues } from './done.mjs';
@@ -71,8 +72,9 @@ const slot = JSON.parse(readFileSync(`slots/${id}.json`, 'utf8'));
 const cls = classes[slot.class], { w, h } = canvasOf(cls);
 const file = `art/${id}@1x.png`;
 
-if (slot.section === 'avatar') {
-  const { file: target } = await prepareAvatar(slot, cls);
+if (slot.section === 'avatar' || isFramed(cls)) {
+  const prepare = slot.section === 'avatar' ? prepareAvatar : prepareStrip;
+  const { file: target } = await prepare(slot, cls);
   printSlot(slot, classes);
   console.log(`  ${target} opens on the drawing layer. Leave tf watch or the desk running to update ${file}.`);
   if (!process.argv.includes('--no-open')) openAseprite([target]);
@@ -88,22 +90,12 @@ else {
   console.log(`${file}  ${w}x${h}, indexed with the palette built in${slot.base ? `, ${slot.base.from} placed to draw from` : ', transparent'}`);
 }
 
-// A strip of frames is drawn one frame at a time (lib/frames.mjs): its frames, in step with the strip.
-let target = file;
-if (isFramed(cls)) {
-  const did = await syncFrames(id, cls);
-  target = frameFile(id, 0);
-  console.log(`work/${id}/frame-1.png...  ${cls.frames} frames of ${w}x${h / cls.frames}${did === 'split' ? ' (the strip was newer: split again, the old frames kept in replaced-*)' : did === 'joined' ? ' (newer than the strip: stacked into it)' : ''}`);
-  console.log(D(`  Aseprite asks to load them as an animation: Agree. While \`tf watch\` or the desk runs,`));
-  console.log(D(`  every save is stacked into ${file}.`));
-}
-
 // The brief and the sketch, right here, so you can start without another command.
 printSlot(slot, classes, { grid: compose(slot, classes) });
 const ref = slot.sketch ? await renderSketch(slot, classes) : null;
 console.log(ref ? `\n  ${ref}   the reference. it opens as a second tab; your canvas is the active one.` : '');
 console.log('  leave `tf watch` running and every save is checked.');
 if (!process.argv.includes('--no-open')) {
-  const ok = openAseprite(ref ? [ref, target] : [target]);
+  const ok = openAseprite(ref ? [ref, file] : [file]);
   if (!ok) console.log('  (Aseprite not found; opened with the default app instead. Set ASEPRITE=/path/to/Aseprite.app)');
 }

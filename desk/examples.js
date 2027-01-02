@@ -1,9 +1,11 @@
 // An example of what a drawing should show, beside each slot (`like` in its file). The pet's come from
-// the Codex pets inside the ChatGPT app on this computer (/codex/<name>.webp, lib/codexpets.mjs), the
+// the Codex pets inside the ChatGPT app on this computer (lib/codexpets.mjs), the
 // icons' are the stock ones the app shows meanwhile, the letters' a few cells filled in here.
 //
 // A Codex sheet is 192x208 a cell, eight to a row. A frame is told as action/number, counted from 0,
 // with a ~ after it for its mirror.
+
+import { petUrl, stockUrl } from './source.js';
 
 const W = 192, H = 208;
 const ROW = { idle: [0, 6], 'running-right': [1, 8], 'running-left': [2, 8], waving: [3, 4], jumping: [4, 5], failed: [5, 8], waiting: [6, 6], running: [7, 6], review: [8, 6], gaze: [9, 16] };
@@ -26,11 +28,11 @@ function petHtml(pet, refs, box, ms = null) {
   const k = box / H, w = Math.round(W * k);
   const at = refs.map(cell).map((c) => `${-c.col * w} ${-c.row * box} ${c.flip ? -1 : 1}`);
   const [x, y, f] = at[0].split(' ');
-  return `<div class="ex"${ms && refs.length > 1 ? ` data-ms="${ms.join()}" data-at="${at.join()}"` : ''} style="width:${w}px;height:${box}px;background-image:url('/codex/${pet}.webp');background-size:${8 * w}px auto;background-position:${x}px ${y}px;transform:scaleX(${f})"></div>`;
+  return `<div class="ex"${ms && refs.length > 1 ? ` data-ms="${ms.join()}" data-at="${at.join()}"` : ''} style="width:${w}px;height:${box}px;background-image:url('${petUrl(pet)}');background-size:${8 * w}px auto;background-position:${x}px ${y}px;transform:scaleX(${f})"></div>`;
 }
 /** Your own coin and the like, squeezed to so much of its width. */
-const turnHtml = (id, wide, box, ms = null) =>
-  `<div class="ex is-own"${ms ? ` data-ms="${ms.join()}" data-wide="${wide.join()}"` : ''} style="width:${box}px;height:${box}px;background-image:url('/art/${id}.png');background-size:100% 100%;transform:scaleX(${wide[0]})"></div>`;
+const turnHtml = (art, wide, box, ms = null) =>
+  `<div class="ex is-own"${ms ? ` data-ms="${ms.join()}" data-wide="${wide.join()}"` : ''} style="width:${box}px;height:${box}px;background-image:url('${art}');background-size:100% 100%;transform:scaleX(${wide[0]})"></div>`;
 
 /** What there is to show for a slot on this computer: `one(f, box)` a frame, `all(box)` the whole of it, playing. Null without any. */
 export function example(s, state, still) {
@@ -44,16 +46,21 @@ export function example(s, state, still) {
   }
   if (l.cells) return { title: 'Cell by cell', say: l.say, all: box => diagram(l.cells, box) };
   if (l.own) {
-    const own = state.appSlots.find(o => o.id === l.own && o.mtime && (o.phase === 'done' || o.phase === 'passing'));
+    const own = (state.appSlots ?? state.slots).find(o => o.id === l.own && o.art && (o.phase === 'done' || o.phase === 'passing'));
     if (!own) return null;
     return { title: 'From the app', say: l.say, all: box => {
       const k = Math.max(1, Math.floor(box / Math.max(own.w, own.h)));
-      return `<img class="px" width="${own.w * k}" height="${own.h * k}" src="/art/${own.id}.png?v=${own.mtime}" alt="${esc(own.id)}">`;
+      return `<img class="px" width="${own.w * k}" height="${own.h * k}" crossorigin="anonymous" src="${own.art}" alt="${esc(own.id)}">`;
     } };
   }
-  if (l.icon) return state.stock ? { title: 'What the app shows now', say: l.say, one: () => '', all: (box) => `<img class="ex-icon" src="/stock/${l.icon}.svg" width="${box * 0.7}" height="${box * 0.7}" alt="">` } : null;
-  if (l.turn) return { title: 'For example', say: l.say, one: (f, box) => turnHtml(l.turn, [l.wide[f]], box * 0.8), all: (box) => turnHtml(l.turn, l.wide, box * 0.7, ms) };
+  if (l.icon) return state.stock ? { title: 'What the app shows now', say: l.say, all: (box) => `<img class="ex-icon" src="${stockUrl(l.icon)}" width="${box * 0.7}" height="${box * 0.7}" alt="">` } : null;
+  if (l.turn) {
+    const art = state.slots.find(o => o.id === l.turn)?.art;
+    if (!art) return null;
+    return { title: 'For example', say: l.say, one: (f, box) => turnHtml(art, [l.wide[f]], box * 0.8), all: box => turnHtml(art, l.wide, box * 0.7, ms) };
+  }
   if (!l.pet) return null;
+  if (state.petHint) return { missing: true, hint: state.petHint, title: 'For example' };
   if (!state.codex?.length) return { missing: true, title: "Codex's, for example", say: l.say };
   const pet = state.codex.includes(l.pet) ? l.pet : state.codex[0];
   if (s.section === 'avatar') return {

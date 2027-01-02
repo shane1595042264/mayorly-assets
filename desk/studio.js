@@ -5,9 +5,9 @@ import { FACES, STATES, MOVES } from './expressions.js';
 const groups = { face: FACES, state: STATES, move: MOVES };
 const titles = { face: 'Faces', state: 'States', move: 'Moves' };
 const sentences = ['Hello, chat.', ALL_SOUNDS, '你好，今天怎么样？'];
-const drawn = s => s && s.phase !== 'todo' && s.phase !== 'blank';
+const drawn = s => s?.art && s.phase !== 'todo' && s.phase !== 'blank';
 const links = ids => ids.map(id => `<button class="jump" data-jump="${id}">${id}</button>`).join(' ');
-const src = s => `url('/art/${s.id}.png?v=${s.mtime}')`;
+const src = s => `url('${s.art}')`;
 const button = (attr, name) => `<button class="alive-btn" ${attr}>${name}</button>`;
 
 function controls() {
@@ -22,7 +22,7 @@ function paint(box, pose, slots, tomato, outline) {
   if (!box) return;
   const unit = n => `calc(${n} * var(--pixel))`;
   let html = '';
-  if (!drawn(slots.get('vt.body')) && tomato?.mtime) {
+  if (!drawn(slots.get('vt.body')) && tomato?.art) {
     html = `<i class="px" style="left:${unit(8)};top:${unit(12)};width:${unit(48)};height:${unit(48)};background-image:${src(tomato)};background-size:100% 100%"></i>`;
   } else {
     for (const { id, x, y, frame, half } of pose.pieces) {
